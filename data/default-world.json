@@ -1,0 +1,7194 @@
+{
+  "schemaVersion": 1,
+  "game": "Neverfade",
+  "source": {
+    "repository": "EvaLin510/wilderness-survival-2d",
+    "file": "data/balance.json",
+    "campSource": "index.html",
+    "importedAt": "2026-12-10"
+  },
+  "map": {
+    "width": 1200,
+    "height": 544,
+    "gridSize": 32
+  },
+  "sharedStageLayout": {
+    "nodeSpots": [
+      {
+        "x": 260,
+        "y": 223
+      },
+      {
+        "x": 370,
+        "y": 223
+      },
+      {
+        "x": 510,
+        "y": 163
+      },
+      {
+        "x": 610,
+        "y": 163
+      },
+      {
+        "x": 770,
+        "y": 218
+      },
+      {
+        "x": 870,
+        "y": 218
+      },
+      {
+        "x": 180,
+        "y": 308
+      },
+      {
+        "x": 430,
+        "y": 308
+      },
+      {
+        "x": 650,
+        "y": 308
+      },
+      {
+        "x": 980,
+        "y": 308
+      },
+      {
+        "x": 1100,
+        "y": 308
+      },
+      {
+        "x": 320,
+        "y": 163
+      },
+      {
+        "x": 1040,
+        "y": 218
+      }
+    ],
+    "enemyRanges": [
+      {
+        "minX": 360,
+        "maxX": 520
+      },
+      {
+        "minX": 600,
+        "maxX": 820
+      },
+      {
+        "minX": 900,
+        "maxX": 1120
+      },
+      {
+        "minX": 200,
+        "maxX": 340
+      },
+      {
+        "minX": 430,
+        "maxX": 640
+      }
+    ],
+    "bossRange": {
+      "minX": 800,
+      "maxX": 1140
+    },
+    "platforms": [
+      {
+        "id": "ground",
+        "x": 0,
+        "y": 340,
+        "w": 1200,
+        "h": 70
+      },
+      {
+        "id": "upper_left",
+        "x": 240,
+        "y": 268,
+        "w": 170,
+        "h": 14
+      },
+      {
+        "id": "upper_mid",
+        "x": 470,
+        "y": 196,
+        "w": 190,
+        "h": 14
+      },
+      {
+        "id": "upper_right",
+        "x": 740,
+        "y": 268,
+        "w": 180,
+        "h": 14
+      },
+      {
+        "id": "lower_mid",
+        "x": 530,
+        "y": 304,
+        "w": 140,
+        "h": 14
+      },
+      {
+        "id": "lower_right",
+        "x": 1030,
+        "y": 304,
+        "w": 140,
+        "h": 14
+      }
+    ],
+    "props": [
+      {
+        "id": "long_table",
+        "type": "table",
+        "x": 790,
+        "y": 340,
+        "width": 108,
+        "slots": 4,
+        "maxLoad": 4,
+        "interactionRadius": 28
+      },
+      {
+        "id": "trash_can",
+        "type": "trash",
+        "x": 930,
+        "y": 340,
+        "interactionRadius": 36
+      }
+    ]
+  },
+  "camp": {
+    "id": "camp",
+    "name": "營地",
+    "objects": [
+      {
+        "id": "ground",
+        "type": "platform",
+        "x": 0,
+        "y": 340,
+        "w": 1200,
+        "h": 70,
+        "label": "營地主地面"
+      },
+      {
+        "id": "upper_left",
+        "type": "platform",
+        "x": 240,
+        "y": 268,
+        "w": 170,
+        "h": 14,
+        "label": "upper_left"
+      },
+      {
+        "id": "upper_mid",
+        "type": "platform",
+        "x": 470,
+        "y": 196,
+        "w": 190,
+        "h": 14,
+        "label": "upper_mid"
+      },
+      {
+        "id": "upper_right",
+        "type": "platform",
+        "x": 740,
+        "y": 268,
+        "w": 180,
+        "h": 14,
+        "label": "upper_right"
+      },
+      {
+        "id": "lower_mid",
+        "type": "platform",
+        "x": 530,
+        "y": 304,
+        "w": 140,
+        "h": 14,
+        "label": "lower_mid"
+      },
+      {
+        "id": "lower_right",
+        "type": "platform",
+        "x": 1030,
+        "y": 304,
+        "w": 140,
+        "h": 14,
+        "label": "lower_right"
+      },
+      {
+        "id": "ladder_1",
+        "type": "ladder",
+        "x": 315,
+        "y": 268,
+        "w": 28,
+        "h": 72,
+        "label": "梯子 1"
+      },
+      {
+        "id": "ladder_2",
+        "type": "ladder",
+        "x": 550,
+        "y": 196,
+        "w": 28,
+        "h": 144,
+        "label": "梯子 2"
+      },
+      {
+        "id": "ladder_3",
+        "type": "ladder",
+        "x": 810,
+        "y": 268,
+        "w": 28,
+        "h": 72,
+        "label": "梯子 3"
+      },
+      {
+        "id": "ladder_4",
+        "type": "ladder",
+        "x": 585,
+        "y": 304,
+        "w": 28,
+        "h": 36,
+        "label": "梯子 4"
+      },
+      {
+        "id": "ladder_5",
+        "type": "ladder",
+        "x": 1085,
+        "y": 304,
+        "w": 28,
+        "h": 36,
+        "label": "梯子 5"
+      },
+      {
+        "id": "campfire",
+        "type": "bonfire",
+        "x": 444,
+        "y": 273,
+        "w": 132,
+        "h": 66,
+        "label": "營火"
+      },
+      {
+        "id": "tent",
+        "type": "tent",
+        "x": 383,
+        "y": 282,
+        "w": 88,
+        "h": 58,
+        "label": "帳篷"
+      },
+      {
+        "id": "mirror",
+        "type": "mirror",
+        "x": 532,
+        "y": 121,
+        "w": 64,
+        "h": 74,
+        "label": "魔鏡・關卡"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "s1_1",
+      "name": "關卡1",
+      "timeSec": 480,
+      "goals": {
+        "stewed_chicken": 2,
+        "roast_beef": 2,
+        "roast_pork": 2
+      },
+      "nodes": {
+        "berry": 4,
+        "herb": 4,
+        "ore": 1
+      },
+      "enemies": [
+        {
+          "id": "mob_1a",
+          "count": 2
+        },
+        {
+          "id": "mob_1b",
+          "count": 2
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s1_2",
+      "name": "關卡2",
+      "timeSec": 480,
+      "goals": {
+        "stewed_chicken": 2,
+        "roast_beef": 2,
+        "roast_pork": 2
+      },
+      "nodes": {
+        "berry": 8,
+        "herb": 8,
+        "ore": 1
+      },
+      "enemies": [
+        {
+          "id": "mob_1a",
+          "count": 4
+        },
+        {
+          "id": "mob_1b",
+          "count": 2
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s1_3",
+      "name": "關卡3",
+      "timeSec": 480,
+      "goals": {
+        "killElite": 1
+      },
+      "nodes": {
+        "berry": 4,
+        "herb": 3,
+        "ore": 1
+      },
+      "enemies": [
+        {
+          "id": "mob_1a",
+          "count": 2
+        },
+        {
+          "id": "mob_1elite",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s1_4",
+      "name": "關卡4",
+      "timeSec": 480,
+      "goals": {
+        "herb": 3
+      },
+      "nodes": {
+        "berry": 4,
+        "herb": 3,
+        "ore": 1
+      },
+      "enemies": [
+        {
+          "id": "mob_1a",
+          "count": 2
+        },
+        {
+          "id": "mob_1b",
+          "count": 2
+        },
+        {
+          "id": "mob_1elite",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s1_5",
+      "name": "關卡5",
+      "timeSec": 480,
+      "goals": {
+        "killBoss": 1
+      },
+      "nodes": {
+        "berry": 4,
+        "herb": 3,
+        "ore": 1
+      },
+      "enemies": [
+        {
+          "id": "mob_1b",
+          "count": 2
+        },
+        {
+          "id": "mob_1boss",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s2_1",
+      "name": "關卡6",
+      "timeSec": 480,
+      "goals": {
+        "ore": 3
+      },
+      "nodes": {
+        "berry": 2,
+        "herb": 4,
+        "ore": 3
+      },
+      "enemies": [
+        {
+          "id": "mob_2a",
+          "count": 2
+        },
+        {
+          "id": "mob_2b",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s2_2",
+      "name": "關卡7",
+      "timeSec": 480,
+      "goals": {
+        "herb": 1
+      },
+      "nodes": {
+        "berry": 2,
+        "herb": 4,
+        "ore": 3
+      },
+      "enemies": [
+        {
+          "id": "mob_2a",
+          "count": 2
+        },
+        {
+          "id": "mob_2b",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s2_3",
+      "name": "關卡8",
+      "timeSec": 480,
+      "goals": {
+        "killElite": 1
+      },
+      "nodes": {
+        "berry": 2,
+        "herb": 4,
+        "ore": 3
+      },
+      "enemies": [
+        {
+          "id": "mob_2a",
+          "count": 2
+        },
+        {
+          "id": "mob_2elite",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s2_4",
+      "name": "關卡9",
+      "timeSec": 480,
+      "goals": {
+        "herb": 1
+      },
+      "nodes": {
+        "berry": 2,
+        "herb": 4,
+        "ore": 3
+      },
+      "enemies": [
+        {
+          "id": "mob_2a",
+          "count": 2
+        },
+        {
+          "id": "mob_2b",
+          "count": 2
+        },
+        {
+          "id": "mob_2elite",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s2_5",
+      "name": "關卡10",
+      "timeSec": 480,
+      "goals": {
+        "killBoss": 1
+      },
+      "nodes": {
+        "berry": 2,
+        "herb": 4,
+        "ore": 3
+      },
+      "enemies": [
+        {
+          "id": "mob_2b",
+          "count": 2
+        },
+        {
+          "id": "mob_2boss",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s3_1",
+      "name": "關卡11",
+      "timeSec": 480,
+      "goals": {
+        "ore": 4
+      },
+      "nodes": {
+        "berry": 2,
+        "herb": 4,
+        "ore": 4
+      },
+      "enemies": [
+        {
+          "id": "mob_3a",
+          "count": 2
+        },
+        {
+          "id": "mob_3b",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s3_2",
+      "name": "關卡12",
+      "timeSec": 480,
+      "goals": {
+        "berry": 4
+      },
+      "nodes": {
+        "berry": 4,
+        "herb": 4,
+        "ore": 3
+      },
+      "enemies": [
+        {
+          "id": "mob_3a",
+          "count": 2
+        },
+        {
+          "id": "mob_3b",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s3_3",
+      "name": "關卡13",
+      "timeSec": 480,
+      "goals": {
+        "killElite": 1
+      },
+      "nodes": {
+        "berry": 2,
+        "herb": 4,
+        "ore": 3
+      },
+      "enemies": [
+        {
+          "id": "mob_3a",
+          "count": 2
+        },
+        {
+          "id": "mob_3elite",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s3_4",
+      "name": "關卡14",
+      "timeSec": 480,
+      "goals": {
+        "berry": 4
+      },
+      "nodes": {
+        "berry": 4,
+        "herb": 4,
+        "ore": 3
+      },
+      "enemies": [
+        {
+          "id": "mob_3a",
+          "count": 2
+        },
+        {
+          "id": "mob_3b",
+          "count": 2
+        },
+        {
+          "id": "mob_3elite",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s3_5",
+      "name": "關卡15",
+      "timeSec": 480,
+      "goals": {
+        "killBoss": 1
+      },
+      "nodes": {
+        "berry": 2,
+        "herb": 4,
+        "ore": 3
+      },
+      "enemies": [
+        {
+          "id": "mob_3b",
+          "count": 2
+        },
+        {
+          "id": "mob_3boss",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s4_1",
+      "name": "關卡16",
+      "timeSec": 480,
+      "goals": {
+        "ore": 5
+      },
+      "nodes": {
+        "berry": 2,
+        "herb": 4,
+        "ore": 5
+      },
+      "enemies": [
+        {
+          "id": "mob_4a",
+          "count": 2
+        },
+        {
+          "id": "mob_4b",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s4_2",
+      "name": "關卡17",
+      "timeSec": 480,
+      "goals": {
+        "herb": 5
+      },
+      "nodes": {
+        "berry": 2,
+        "herb": 6,
+        "ore": 3
+      },
+      "enemies": [
+        {
+          "id": "mob_4a",
+          "count": 2
+        },
+        {
+          "id": "mob_4b",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s4_3",
+      "name": "關卡18",
+      "timeSec": 480,
+      "goals": {
+        "killElite": 1
+      },
+      "nodes": {
+        "berry": 2,
+        "herb": 4,
+        "ore": 3
+      },
+      "enemies": [
+        {
+          "id": "mob_4a",
+          "count": 2
+        },
+        {
+          "id": "mob_4elite",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s4_4",
+      "name": "關卡19",
+      "timeSec": 480,
+      "goals": {
+        "herb": 5
+      },
+      "nodes": {
+        "berry": 2,
+        "herb": 6,
+        "ore": 3
+      },
+      "enemies": [
+        {
+          "id": "mob_4a",
+          "count": 2
+        },
+        {
+          "id": "mob_4b",
+          "count": 2
+        },
+        {
+          "id": "mob_4elite",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    },
+    {
+      "id": "s4_5",
+      "name": "關卡20",
+      "timeSec": 480,
+      "goals": {
+        "killBoss": 1
+      },
+      "nodes": {
+        "berry": 2,
+        "herb": 4,
+        "ore": 3
+      },
+      "enemies": [
+        {
+          "id": "mob_4b",
+          "count": 2
+        },
+        {
+          "id": "mob_4boss",
+          "count": 1
+        }
+      ],
+      "processingStations": [
+        {
+          "id": "station_main",
+          "x": 600,
+          "y": 304,
+          "interactionRadius": 58
+        }
+      ],
+      "deliveryBox": {
+        "x": 1100,
+        "y": 304,
+        "interactionRadius": 58
+      },
+      "objects": [
+        {
+          "id": "ground",
+          "type": "platform",
+          "x": 0,
+          "y": 340,
+          "w": 1200,
+          "h": 70,
+          "label": "主地面"
+        },
+        {
+          "id": "upper_left",
+          "type": "platform",
+          "x": 240,
+          "y": 268,
+          "w": 170,
+          "h": 14,
+          "label": "upper_left"
+        },
+        {
+          "id": "upper_mid",
+          "type": "platform",
+          "x": 470,
+          "y": 196,
+          "w": 190,
+          "h": 14,
+          "label": "upper_mid"
+        },
+        {
+          "id": "upper_right",
+          "type": "platform",
+          "x": 740,
+          "y": 268,
+          "w": 180,
+          "h": 14,
+          "label": "upper_right"
+        },
+        {
+          "id": "lower_mid",
+          "type": "platform",
+          "x": 530,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_mid"
+        },
+        {
+          "id": "lower_right",
+          "type": "platform",
+          "x": 1030,
+          "y": 304,
+          "w": 140,
+          "h": 14,
+          "label": "lower_right"
+        },
+        {
+          "id": "ladder_1",
+          "type": "ladder",
+          "x": 315,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 1"
+        },
+        {
+          "id": "ladder_2",
+          "type": "ladder",
+          "x": 550,
+          "y": 196,
+          "w": 28,
+          "h": 144,
+          "label": "梯子 2"
+        },
+        {
+          "id": "ladder_3",
+          "type": "ladder",
+          "x": 810,
+          "y": 268,
+          "w": 28,
+          "h": 72,
+          "label": "梯子 3"
+        },
+        {
+          "id": "ladder_4",
+          "type": "ladder",
+          "x": 585,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 4"
+        },
+        {
+          "id": "ladder_5",
+          "type": "ladder",
+          "x": 1085,
+          "y": 304,
+          "w": 28,
+          "h": 36,
+          "label": "梯子 5"
+        },
+        {
+          "id": "resource_1",
+          "type": "resource",
+          "x": 236,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 1"
+        },
+        {
+          "id": "resource_2",
+          "type": "resource",
+          "x": 346,
+          "y": 199,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 2"
+        },
+        {
+          "id": "resource_3",
+          "type": "resource",
+          "x": 486,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 3"
+        },
+        {
+          "id": "resource_4",
+          "type": "resource",
+          "x": 586,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 4"
+        },
+        {
+          "id": "resource_5",
+          "type": "resource",
+          "x": 746,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 5"
+        },
+        {
+          "id": "resource_6",
+          "type": "resource",
+          "x": 846,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 6"
+        },
+        {
+          "id": "resource_7",
+          "type": "resource",
+          "x": 156,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 7"
+        },
+        {
+          "id": "resource_8",
+          "type": "resource",
+          "x": 406,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 8"
+        },
+        {
+          "id": "resource_9",
+          "type": "resource",
+          "x": 626,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 9"
+        },
+        {
+          "id": "resource_10",
+          "type": "resource",
+          "x": 956,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 10"
+        },
+        {
+          "id": "resource_11",
+          "type": "resource",
+          "x": 1076,
+          "y": 284,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 11"
+        },
+        {
+          "id": "resource_12",
+          "type": "resource",
+          "x": 296,
+          "y": 139,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 12"
+        },
+        {
+          "id": "resource_13",
+          "type": "resource",
+          "x": 1016,
+          "y": 194,
+          "w": 48,
+          "h": 48,
+          "label": "資源候選點 13"
+        },
+        {
+          "id": "enemy_range_1",
+          "type": "monsterRange",
+          "x": 360,
+          "y": 308,
+          "w": 160,
+          "h": 32,
+          "label": "怪物活動範圍 1"
+        },
+        {
+          "id": "enemy_range_2",
+          "type": "monsterRange",
+          "x": 600,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 2"
+        },
+        {
+          "id": "enemy_range_3",
+          "type": "monsterRange",
+          "x": 900,
+          "y": 308,
+          "w": 220,
+          "h": 32,
+          "label": "怪物活動範圍 3"
+        },
+        {
+          "id": "enemy_range_4",
+          "type": "monsterRange",
+          "x": 200,
+          "y": 308,
+          "w": 140,
+          "h": 32,
+          "label": "怪物活動範圍 4"
+        },
+        {
+          "id": "enemy_range_5",
+          "type": "monsterRange",
+          "x": 430,
+          "y": 308,
+          "w": 210,
+          "h": 32,
+          "label": "怪物活動範圍 5"
+        },
+        {
+          "id": "boss_range",
+          "type": "monsterRange",
+          "x": 800,
+          "y": 300,
+          "w": 340,
+          "h": 40,
+          "label": "Boss 活動範圍"
+        },
+        {
+          "id": "long_table",
+          "type": "longtable",
+          "x": 790,
+          "y": 292,
+          "w": 108,
+          "h": 48,
+          "label": "長桌"
+        },
+        {
+          "id": "trash_can",
+          "type": "trash",
+          "x": 906,
+          "y": 292,
+          "w": 48,
+          "h": 48,
+          "label": "垃圾桶"
+        },
+        {
+          "id": "processing_station_main",
+          "type": "processing",
+          "x": 568,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "加工台"
+        },
+        {
+          "id": "delivery_box",
+          "type": "delivery",
+          "x": 1068,
+          "y": 256,
+          "w": 64,
+          "h": 48,
+          "label": "交付台"
+        }
+      ]
+    }
+  ]
+}
