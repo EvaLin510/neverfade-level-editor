@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "format": "neverfade-published-map",
+  "mapId": "camp",
+  "kind": "camp",
+  "layout": {
+    "width": 800,
+    "height": 544,
+    "gridSize": 32,
+    "platforms": [
+      {
+        "id": "ground",
+        "x": 0,
+        "y": 340,
+        "w": 800,
+        "h": 70
+      },
+      {
+        "id": "upper_left",
+        "x": 160,
+        "y": 268,
+        "w": 113,
+        "h": 14
+      },
+      {
+        "id": "upper_mid",
+        "x": 313,
+        "y": 196,
+        "w": 127,
+        "h": 14
+      },
+      {
+        "id": "upper_right",
+        "x": 493,
+        "y": 268,
+        "w": 120,
+        "h": 14
+      },
+      {
+        "id": "lower_mid",
+        "x": 353,
+        "y": 304,
+        "w": 93,
+        "h": 14
+      },
+      {
+        "id": "lower_right",
+        "x": 687,
+        "y": 304,
+        "w": 93,
+        "h": 14
+      }
+    ],
+    "ladders": [
+      {
+        "id": "ladder_1",
+        "x": 210,
+        "y": 268,
+        "w": 28,
+        "h": 72
+      },
+      {
+        "id": "ladder_2",
+        "x": 367,
+        "y": 196,
+        "w": 28,
+        "h": 144
+      },
+      {
+        "id": "ladder_3",
+        "x": 540,
+        "y": 268,
+        "w": 28,
+        "h": 72
+      },
+      {
+        "id": "ladder_4",
+        "x": 390,
+        "y": 304,
+        "w": 28,
+        "h": 36
+      },
+      {
+        "id": "ladder_5",
+        "x": 723,
+        "y": 304,
+        "w": 28,
+        "h": 36
+      }
+    ],
+    "objects": [
+      {
+        "id": "campfire",
+        "type": "bonfire",
+        "x": 296,
+        "y": 273,
+        "w": 132,
+        "h": 66,
+        "label": "營火"
+      },
+      {
+        "id": "tent",
+        "type": "tent",
+        "x": 255,
+        "y": 282,
+        "w": 88,
+        "h": 58,
+        "label": "帳篷"
+      },
+      {
+        "id": "mirror",
+        "type": "mirror",
+        "x": 355,
+        "y": 121,
+        "w": 64,
+        "h": 74,
+        "label": "魔鏡・關卡"
+      }
+    ],
+    "playerSpawn": {
+      "x": 600,
+      "y": 340
+    }
+  }
+}
