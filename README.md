@@ -35,7 +35,7 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 The **匯出正式設定片段** action supports both camp and stage production patches:
 
 - Camp exports `config.campLayout`: world width/height/grid, fixed platforms, ladders, bonfire, tent, mirror, and player spawn. It is isolated from all stage layouts.
-- A stage exports its own `config.stageLayouts[stageId]`: fixed platforms, resource candidate positions, enemy patrol ranges, boss range, ladders, long table / trash props, and delivery box.
+- A stage exports its own `config.stageLayouts[stageId]`: fixed platforms, resource candidate positions, enemy patrol ranges, boss range, ladders, long table / trash props, delivery box, and player spawn.
 - Stage objectives, resource counts, enemy definitions, time, and processing stations remain under `stages[stageId]`.
 
 Runtime compatibility:
