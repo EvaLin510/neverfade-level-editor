@@ -64,6 +64,6 @@ The private game's CI checks out this public repository read-only, validates the
 
 The editor now has **發布目前地圖到 GitHub**. Create a GitHub fine-grained personal access token restricted to this repository only, with `Contents: Read and write`, paste it into the password field, and publish the current camp or stage. The editor writes only the map JSON and its manifest entry. The token stays in the page's memory, is not included in drafts or `localStorage`, and is cleared after a successful publish. Never grant this token access to the private game repository.
 
-Publishing updates the public map repository. The private game's next CI build checks out the latest public commit and imports the validated map data; the currently deployed Cloudflare Worker still requires a successful game build and deployment before it serves the new map.
+Publishing updates the public map repository. Both GitHub Actions CI and the private game's Cloudflare Workers Builds production build now fetch the latest public commit read-only and run the same validated map importer before building. Cloudflare deploys only after the production build command succeeds; the currently deployed Worker remains unchanged until that happens.
 
 The `maps.stages` allow-list is currently empty. Single-player and multiplayer now resolve isolated layouts by stage ID, and the private importer supports validated stage JSON. Add a stage file under `published/stages/` and its exact path to the manifest only after that stage's layout has been reviewed.
