@@ -60,8 +60,8 @@ The public `published/` directory contains only production map configuration con
 - `published/manifest.json` is the allow-listed map manifest.
 - `published/camp.json` is the published camp layout.
 
-The private game's CI checks out this public repository read-only, validates the manifest and camp schema, and imports the camp layout into both `data/balance.json` and embedded `DEFAULT_DATA` before tests/build. The CI artifact includes `published-map-version.json`, which records the exact public repository commit used.
+The private game's CI checks out this public repository read-only, validates the manifest, camp schema, and every allow-listed stage JSON, then imports them into `data/balance.json` and embedded `DEFAULT_DATA` before tests/build. Stage JSON can update only `config.stageLayouts[stageId]` and that stage's `processingStations`. The CI artifact includes `published-map-version.json`, which records the exact public repository commit and imported stage map paths.
 
 The editor's current formal-export action still downloads a config patch. It does not authenticate or commit changes to GitHub yet. To publish an edited camp layout today, the validated `published/camp.json` must be updated in this repository. Do not put a GitHub token in the public editor source or browser localStorage.
 
-Stage maps are not in the public manifest yet. Single-player and multiplayer now resolve isolated layouts by stage ID, but the private import script still validates and imports only the camp JSON. Stage JSON publishing will be enabled after that importer adds per-stage schema validation, allow-listing, and safe merge behavior.
+The `maps.stages` allow-list is currently empty. Single-player and multiplayer now resolve isolated layouts by stage ID, and the private importer supports validated stage JSON. Add a stage file under `published/stages/` and its exact path to the manifest only after that stage's layout has been reviewed.
