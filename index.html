@@ -15,7 +15,7 @@ main{display:grid;grid-template-columns:210px minmax(360px,1fr) 330px;height:cal
 </style>
 </head>
 <body>
-<header><div><strong>🔥 不滅火｜關卡編輯器</strong><span class="muted">v0.5 · 縮放比例鎖定＋一鍵貼地</span></div><div class="actions"><button class="btn" id="newBtn">新增關卡</button><button class="btn" id="saveBtn">儲存草稿</button><button class="btn primary" id="exportBtn">匯出 JSON</button></div></header>
+<header><div><strong>🔥 不滅火｜關卡編輯器</strong><span class="muted">v0.5 · 縮放比例鎖定＋一鍵貼地</span></div><div class="actions"><button class="btn" id="undoBtn" disabled title="Ctrl+Z">↶ 復原</button><button class="btn" id="redoBtn" disabled title="Ctrl+Y">↷ 重做</button><button class="btn" id="newBtn">新增關卡</button><button class="btn" id="saveBtn">儲存草稿</button><button class="btn primary" id="exportBtn">匯出 JSON</button></div></header>
 <main>
 <aside class="panel">
 <div class="section"><h3>關卡設定</h3><div class="field"><label>載入既有配置</label><select id="presetSelect" style="width:100%"><option value="stage:s1_1">載入中…</option></select></div><div class="field"><label>關卡 ID（正式資料用）</label><input id="stageId" value="s1_1" placeholder="例如 s1_1"></div><div class="field"><label>關卡名稱</label><input id="stageName" value="第一關"></div><div class="row"><div class="field"><label>地圖寬度 px</label><input id="mapW" type="number" min="320" max="2400" step="32" value="960"></div><div class="field"><label>地圖高度 px</label><input id="mapH" type="number" min="240" max="1200" step="32" value="544"></div></div><div class="field"><label>網格間距</label><select id="gridSize"><option>16</option><option selected>32</option><option>64</option></select></div></div>
@@ -36,6 +36,14 @@ const defs=[['platform','🟩','固定地面',160,24],['movingPlatform','↔️'
 let objects=[],selected=null,activeTool=null,grid=true,nextId=1,preview=false,raf=0,previewStart=0;
 let defaultWorld=null,currentPreset='stage:s1_1',workingPresets={},hasActivePreset=false;
 let stageMeta=null;
+const undoStack=[],redoStack=[];let pointerUndoSnapshot=null,historyRestoring=false;
+function historySnapshot(){return JSON.stringify({objects,ingredients,dishes,stageMeta,workingPresets,currentPreset,hasActivePreset,nextId,stage:{id:$('stageId').value,name:$('stageName').value,w:$('mapW').value,h:$('mapH').value,grid:$('gridSize').value}})}
+function historyCommit(before){if(!before||historyRestoring)return;const after=historySnapshot();if(before===after)return;undoStack.push(before);if(undoStack.length>100)undoStack.shift();redoStack.length=0;updateHistoryButtons()}
+function updateHistoryButtons(){$('undoBtn').disabled=!undoStack.length;$('redoBtn').disabled=!redoStack.length}
+function restoreHistory(raw){const v=JSON.parse(raw);historyRestoring=true;objects=v.objects||[];ingredients=v.ingredients||[];dishes=v.dishes||[];stageMeta=v.stageMeta||null;workingPresets=v.workingPresets||{};currentPreset=v.currentPreset||'stage:s1_1';hasActivePreset=!!v.hasActivePreset;nextId=v.nextId||1;$('stageId').value=v.stage.id;$('stageName').value=v.stage.name;$('mapW').value=v.stage.w;$('mapH').value=v.stage.h;$('gridSize').value=v.stage.grid;selected=null;saveCurrentPreset();renderPresetSelector();renderStageMeta();render();historyRestoring=false;updateHistoryButtons()}
+function undo(){if(!undoStack.length)return;const current=historySnapshot(),previous=undoStack.pop();redoStack.push(current);restoreHistory(previous);toast('已復原（Ctrl+Z）')}
+function redo(){if(!redoStack.length)return;const current=historySnapshot(),next=redoStack.pop();undoStack.push(current);restoreHistory(next);toast('已重做（Ctrl+Y）')}
+
 let ingredients=['生雞肉','烤雞','生豬肉','烤豬','生牛肉','烤牛'];
 let dishes=[{name:'烤雞',price:120,target:4,reserve:3,recipe:[{ingredient:'烤雞',qty:1}]},{name:'烤豬',price:180,target:2,reserve:1,recipe:[{ingredient:'烤豬',qty:1}]},{name:'烤牛',price:220,target:2,reserve:1,recipe:[{ingredient:'烤牛',qty:1}]}];
 const def=t=>defs.find(d=>d[0]===t)||defs[0];
@@ -121,6 +129,24 @@ $('exportProductionBtn').onclick=()=>{try{let payload=productionPatch(),blob=new
 $('importBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{loadData(JSON.parse(await f.text()));toast('匯入成功')}catch(err){alert('匯入失敗：'+err.message)}e.target.value=''};
 $('newBtn').onclick=()=>{if(!confirm('建立新關卡？目前未匯出的變更會遺失。'))return;objects=[];selected=null;nextId=1;$('stageName').value='新關卡';dishes=[];render()};
 document.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&selected!==null){objects=objects.filter(o=>o.id!==selected);selected=null;render()}});
+
+// Capture completed user edits as one undo step; pointer drags are grouped from press to release.
+['click','change','drop','dblclick','keydown'].forEach(type=>document.addEventListener(type,e=>{
+ if(historyRestoring||['undoBtn','redoBtn'].includes(e.target?.id))return;
+ if(type==='keydown'&&((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())))return;
+ if(type==='keydown'&&!['Delete','Backspace'].includes(e.key))return;
+ if(type==='keydown'&&['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;
+ const before=historySnapshot();queueMicrotask(()=>historyCommit(before));
+},true));
+document.addEventListener('pointerdown',e=>{if(e.target.closest?.('.item')&&!preview)pointerUndoSnapshot=historySnapshot()},true);
+document.addEventListener('pointerup',()=>{if(pointerUndoSnapshot){historyCommit(pointerUndoSnapshot);pointerUndoSnapshot=null}},true);
+$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;
+document.addEventListener('keydown',e=>{
+ if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
+ if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;
+ const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();if(e.shiftKey)redo();else undo()}else if(k==='y'){e.preventDefault();redo()}
+});
+updateHistoryButtons();
 try{let saved=localStorage.getItem('neverfade-level-editor');if(saved){let v=JSON.parse(saved);$('stageId').value=v.stage.id||'s1_1';$('stageName').value=v.stage.name;$('mapW').value=v.stage.width;$('mapH').value=v.stage.height;objects=(v.objects||[]).map(o=>({...o,id:nextId++}));ingredients=v.ingredients||ingredients;dishes=(v.menu||dishes).map(d=>({...d,recipe:Array.isArray(d.recipe)?d.recipe:[]}))}}catch(e){}
 renderPalette();render();
 </script></body></html>
