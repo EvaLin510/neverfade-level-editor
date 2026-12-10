@@ -21,6 +21,7 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 
 ## Editing
 
+- Use **↶ 復原** or `Ctrl+Z` to undo the last editing operation; use **↷ 重做** or `Ctrl+Y` to restore an undone operation. History groups a full drag into one step and keeps up to 100 steps.
 - Drag objects on the canvas or edit exact X/Y/width/height in the inspector.\n- Enable **鎖定縮放比** to preserve the selected object's current width-to-height ratio when resizing either dimension. The setting is saved with the object.\n- Use **一鍵貼地** to align the selected object's bottom edge with the nearest platform top beneath it that overlaps horizontally. It works with fixed and moving platforms; platform objects themselves are excluded.
 - Edit stage time, objective counts, and resource counts in the configuration panel.
 - Enemy definitions and processing stations can be edited as JSON.
