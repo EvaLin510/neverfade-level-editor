@@ -34,18 +34,18 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 
 The **匯出正式設定片段** action supports both camp and stage production patches:
 
-- Camp exports `config.campLayout`: world width/height/grid, fixed platforms, ladders, bonfire, tent, mirror, and player spawn. The game runtime uses this layout only in the lobby; it does not modify `config.stageLayout`.
-- A stage exports its editable goals, resources, enemies, time, processing stations, plus the shared stage layout patch.
+- Camp exports `config.campLayout`: world width/height/grid, fixed platforms, ladders, bonfire, tent, mirror, and player spawn. It is isolated from all stage layouts.
+- A stage exports its own `config.stageLayouts[stageId]`: fixed platforms, resource candidate positions, enemy patrol ranges, boss range, ladders, long table / trash props, and delivery box.
+- Stage objectives, resource counts, enemy definitions, time, and processing stations remain under `stages[stageId]`.
 
-Important runtime constraints:
+Runtime compatibility:
 
-- The current game reads `config.stageLayout` as a shared global layout for solo and multiplayer. Applying platform, resource, enemy-range, prop, or delivery-box changes affects every stage using that shared layout.
-- Per-stage editor layouts are kept separately in editor JSON. The production runtime does not yet support isolated per-stage geometry.
-- Stage ladder positions are still derived from the runtime's `PLATFORM_LADDER_LINKS`; camp ladders are exported through `config.campLayout.ladders` and are read directly by the lobby runtime.
+- Single-player and multiplayer now resolve the same stage layout by `stageId`.
+- A stage-specific field overrides the matching field in `config.stageLayout`; unspecified fields inherit the legacy shared defaults. This preserves existing stages until their own maps are published.
+- New stage maps must not be written back into the shared `config.stageLayout`.
 - Moving-ground character carry-along, collision, jump behavior, and multiplayer synchronization are not implemented in the production runtime. The editor can preview the platform path, but production export is blocked while moving platforms are present.
-- Camp production export is supported through `config.campLayout`; the game reads camp geometry and object positions while in the lobby.
 
-Review the exported warnings and merge only the intended keys into `data/balance.json`.
+The production patch is a config fragment. Review its warnings and merge only the intended keys into `data/balance.json`.
 
 ## GitHub Pages
 
@@ -64,4 +64,4 @@ The private game's CI checks out this public repository read-only, validates the
 
 The editor's current formal-export action still downloads a config patch. It does not authenticate or commit changes to GitHub yet. To publish an edited camp layout today, the validated `published/camp.json` must be updated in this repository. Do not put a GitHub token in the public editor source or browser localStorage.
 
-Stage maps are intentionally not in the manifest yet. The production runtime still uses one shared `config.stageLayout`; per-stage map publishing will be enabled only after single-player and multiplayer both resolve isolated layouts by stage ID.
+Stage maps are not in the public manifest yet. Single-player and multiplayer now resolve isolated layouts by stage ID, but the private import script still validates and imports only the camp JSON. Stage JSON publishing will be enabled after that importer adds per-stage schema validation, allow-listing, and safe merge behavior.
