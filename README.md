@@ -1,49 +1,49 @@
 # Neverfade Level Editor
 
-Standalone single-file HTML level-planning tool.
+Standalone HTML editor for the Neverfade camp and stage layouts.
 
-## Run
+## Open
 
-Open `index.html` in a modern desktop browser (Chrome or Brave). No build step or server is required.
+https://evalin510.github.io/neverfade-level-editor/
 
-## v0.2 features
+The editor loads the imported production defaults from `data/default-world.json`. No build step is required.
 
-- Drag-and-drop level objects and equipment placement
-- Map dimensions and precise object position/size editing
-- Equipment count summary
-- Custom ingredient library
-- Custom dishes with price, target quantity, reserve quantity, and per-dish ingredient recipe
-- Automatic ingredient demand totals based on target + reserve servings
-- Moving-ground objects with start/end coordinates, speed, endpoint dwell time, and ping-pong / loop / one-way preview modes
-- JSON import/export and browser-local draft saving
+## Imported production configuration
 
-## Moving ground integration note
+The initial dataset is sourced from the private game repository's current `data/balance.json` and `index.html`:
 
-A moving platform is exported as a ground/support-surface object with a path definition. The editor preview animates the platform itself. Character carry-along behavior, collision resolution, jump behavior, and multiplayer synchronization are **not implemented by this standalone editor**; they must be integrated into Neverfade's shared movement and physics systems and validated in-game.
+- Camp: existing terrain, ladders, bonfire, tent, and stage mirror positions.
+- All 20 stages: `s1_1` through `s4_5`.
+- Shared stage map: platforms, ladders, resource candidate positions, enemy patrol ranges, boss range, long table, and trash can.
+- Per-stage data: name, time limit, objectives, resource counts, enemy definitions, processing station positions, and delivery box position.
 
-## Data compatibility
+Use the **載入既有配置** selector to switch between the camp and any stage. Each preset keeps its own working copy while you switch, so edits to one stage do not overwrite another stage's editor draft.
 
-The exported JSON is the editor's v2 planning schema. It is not yet guaranteed to match the live game's production level schema; an explicit adapter/migration is required before using it to drive production stages.
+## Editing
 
+- Drag objects on the canvas or edit exact X/Y/width/height in the inspector.
+- Edit stage time, objective counts, and resource counts in the configuration panel.
+- Enemy definitions and processing stations can be edited as JSON.
+- Add custom ingredients and dishes, with price, target quantity, reserve quantity, and per-dish recipes.
+- Add fixed or moving platforms. Moving platforms support start/end coordinates, speed, dwell time, and ping-pong / loop / one-way preview.
+- Export JSON to preserve the full editor workspace, including every preset's edits.
 
-## v0.3 production config adapter
+## Production export limitations
 
-The editor now has a separate **Export production config fragment** action. It converts only the currently verified production fields:
+The **匯出正式設定片段** action exports the selected stage's editable goals, resources, enemies, time, processing stations, plus the current layout patch.
 
-- Fixed platforms -> `config.stageLayout.platforms`
-- Resource markers -> `config.stageLayout.nodeSpots`
-- Processing stations -> `stages[stageId].processingStations`
-- Long tables / trash cans -> `config.stageLayout.props`
+Important runtime constraints:
 
-The adapter intentionally blocks production-fragment export whenever a moving platform exists. Current runtime support surfaces are static geometry; the multiplayer and single-player runtime do not yet implement moving-ground carry-along, collision, or synchronization.
+- The current game reads `config.stageLayout` as a shared global layout for solo and multiplayer. Applying platform, resource, enemy-range, prop, or delivery-box changes affects every stage using that shared layout.
+- Per-stage editor layouts are kept separately in editor JSON. The production runtime does not yet support isolated per-stage geometry.
+- Ladder positions are still derived from the runtime's `PLATFORM_LADDER_LINKS`; editing ladder objects is currently an editor-side layout change only.
+- Moving-ground character carry-along, collision, jump behavior, and multiplayer synchronization are not implemented in the production runtime. The editor can preview the platform path, but production export is blocked while moving platforms are present.
+- Camp object placement is imported for visual editing; the production config adapter does not write camp layout changes into the game runtime.
 
-The exported patch includes `warnings`, `ignoredObjects`, and `mergeStrategy: deep-merge-only-listed-keys`. When applying it, merge only the listed keys; preserve existing `config.stageLayout.enemyRanges`, `bossRange`, and other fields. The selected `stageId` must already exist in `stages`; this patch does not create goals, recipes, enemy definitions/counts, or resource quantities. Ladder, delivery, monster spawn, player spawn, and bonfire markers are not silently mapped because their production configuration is handled elsewhere or requires additional runtime/schema work.
-
-**Important scope limitation:** the current production runtime reads `config.stageLayout` as a shared global layout for solo and multiplayer. Applying the exported platform / resource / prop arrays changes that shared layout, not only the selected `stageId`. Review the patch before merging it into `data/balance.json`. Resource marker positions are candidates; actual node counts remain controlled by `stages[stageId].nodes`.
-
+Review the exported warnings and merge only the intended keys into `data/balance.json`.
 
 ## GitHub Pages
 
-Public site: https://evalin510.github.io/neverfade-level-editor/
+Public editor repository: https://github.com/EvaLin510/neverfade-level-editor
 
-The site is deployed from the `main` branch by GitHub Actions whenever files are pushed. The editor is a standalone HTML file and does not include the private Neverfade game repository.
+The site deploys from `main` through GitHub Actions. The private Neverfade game repository remains separate and is not published by this editor repository.
