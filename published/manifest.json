@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "game": "Neverfade",
+  "maps": {
+    "camp": "published/camp.json"
+  },
+  "notes": "Only validated public map configuration. Stage maps will be added after per-stage runtime isolation is implemented."
+}
