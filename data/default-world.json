@@ -166,59 +166,59 @@
         "type": "platform",
         "x": 0,
         "y": 340,
-        "w": 1200,
+        "w": 800,
         "h": 70,
         "label": "營地主地面"
       },
       {
         "id": "upper_left",
         "type": "platform",
-        "x": 240,
+        "x": 160,
         "y": 268,
-        "w": 170,
+        "w": 113,
         "h": 14,
         "label": "upper_left"
       },
       {
         "id": "upper_mid",
         "type": "platform",
-        "x": 470,
+        "x": 313,
         "y": 196,
-        "w": 190,
+        "w": 127,
         "h": 14,
         "label": "upper_mid"
       },
       {
         "id": "upper_right",
         "type": "platform",
-        "x": 740,
+        "x": 493,
         "y": 268,
-        "w": 180,
+        "w": 120,
         "h": 14,
         "label": "upper_right"
       },
       {
         "id": "lower_mid",
         "type": "platform",
-        "x": 530,
+        "x": 353,
         "y": 304,
-        "w": 140,
+        "w": 93,
         "h": 14,
         "label": "lower_mid"
       },
       {
         "id": "lower_right",
         "type": "platform",
-        "x": 1030,
+        "x": 687,
         "y": 304,
-        "w": 140,
+        "w": 93,
         "h": 14,
         "label": "lower_right"
       },
       {
         "id": "ladder_1",
         "type": "ladder",
-        "x": 315,
+        "x": 210,
         "y": 268,
         "w": 28,
         "h": 72,
@@ -227,7 +227,7 @@
       {
         "id": "ladder_2",
         "type": "ladder",
-        "x": 550,
+        "x": 367,
         "y": 196,
         "w": 28,
         "h": 144,
@@ -236,7 +236,7 @@
       {
         "id": "ladder_3",
         "type": "ladder",
-        "x": 810,
+        "x": 540,
         "y": 268,
         "w": 28,
         "h": 72,
@@ -245,7 +245,7 @@
       {
         "id": "ladder_4",
         "type": "ladder",
-        "x": 585,
+        "x": 390,
         "y": 304,
         "w": 28,
         "h": 36,
@@ -254,7 +254,7 @@
       {
         "id": "ladder_5",
         "type": "ladder",
-        "x": 1085,
+        "x": 723,
         "y": 304,
         "w": 28,
         "h": 36,
@@ -263,7 +263,7 @@
       {
         "id": "campfire",
         "type": "bonfire",
-        "x": 444,
+        "x": 296,
         "y": 273,
         "w": 132,
         "h": 66,
@@ -272,7 +272,7 @@
       {
         "id": "tent",
         "type": "tent",
-        "x": 383,
+        "x": 255,
         "y": 282,
         "w": 88,
         "h": 58,
@@ -281,13 +281,14 @@
       {
         "id": "mirror",
         "type": "mirror",
-        "x": 532,
+        "x": 355,
         "y": 121,
         "w": 64,
         "h": 74,
         "label": "魔鏡・關卡"
       }
-    ]
+    ],
+    "width": 800
   },
   "stages": [
     {
