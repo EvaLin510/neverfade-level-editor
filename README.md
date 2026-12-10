@@ -41,9 +41,9 @@ Important runtime constraints:
 
 - The current game reads `config.stageLayout` as a shared global layout for solo and multiplayer. Applying platform, resource, enemy-range, prop, or delivery-box changes affects every stage using that shared layout.
 - Per-stage editor layouts are kept separately in editor JSON. The production runtime does not yet support isolated per-stage geometry.
-- Ladder positions are still derived from the runtime's `PLATFORM_LADDER_LINKS`; editing ladder objects is currently an editor-side layout change only.
+- Stage ladder positions are still derived from the runtime's `PLATFORM_LADDER_LINKS`; camp ladders are exported through `config.campLayout.ladders` and are read directly by the lobby runtime.
 - Moving-ground character carry-along, collision, jump behavior, and multiplayer synchronization are not implemented in the production runtime. The editor can preview the platform path, but production export is blocked while moving platforms are present.
-- Camp object placement is imported for visual editing; the production config adapter does not write camp layout changes into the game runtime.
+- Camp production export is supported through `config.campLayout`; the game reads camp geometry and object positions while in the lobby.
 
 Review the exported warnings and merge only the intended keys into `data/balance.json`.
 
