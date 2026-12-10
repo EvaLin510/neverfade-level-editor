@@ -32,7 +32,10 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 
 ## Production export limitations
 
-The **匯出正式設定片段** action exports the selected stage's editable goals, resources, enemies, time, processing stations, plus the current layout patch.
+The **匯出正式設定片段** action supports both camp and stage production patches:
+
+- Camp exports `config.campLayout`: world width/height/grid, fixed platforms, ladders, bonfire, tent, mirror, and player spawn. The game runtime uses this layout only in the lobby; it does not modify `config.stageLayout`.
+- A stage exports its editable goals, resources, enemies, time, processing stations, plus the shared stage layout patch.
 
 Important runtime constraints:
 
