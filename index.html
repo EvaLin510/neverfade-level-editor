@@ -73,7 +73,7 @@ function productionPatch(){
   const moving=objects.filter(o=>o.type==='movingPlatform');
   if(moving.length)throw Error('營地含有移動地面；目前遊戲端尚未支援營地移動平台的碰撞與角色支撐，請先移除移動地面。');
   const width=Math.max(320,Math.round(+$('mapW').value||800)),height=Math.max(240,Math.round(+$('mapH').value||544)),gridSize=Math.max(1,Math.round(+$('gridSize').value||32));
-  const platformObjects=objects.filter(o=>o.type==='platform').slice().sort((a,b)=>b.y-a.y);
+  const platformObjects=objects.filter(o=>o.type==='platform').slice();
   if(!platformObjects.length)throw Error('營地至少需要一個固定地面。');
   const ground=platformObjects.find(o=>String(o.id)==='ground')||platformObjects[0];
   const platforms=platformObjects.map(o=>({id:String(o.id)==='ground'||o===ground?'ground':String(o.id),x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w),h:Math.round(o.h)}));
