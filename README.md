@@ -52,3 +52,16 @@ Review the exported warnings and merge only the intended keys into `data/balance
 Public editor repository: https://github.com/EvaLin510/neverfade-level-editor
 
 The site deploys from `main` through GitHub Actions. The private Neverfade game repository remains separate and is not published by this editor repository.
+
+
+## Published map data
+
+The public `published/` directory contains only production map configuration consumed by the private game's build:
+- `published/manifest.json` is the allow-listed map manifest.
+- `published/camp.json` is the published camp layout.
+
+The private game's CI checks out this public repository read-only, validates the manifest and camp schema, and imports the camp layout into both `data/balance.json` and embedded `DEFAULT_DATA` before tests/build. The CI artifact includes `published-map-version.json`, which records the exact public repository commit used.
+
+The editor's current formal-export action still downloads a config patch. It does not authenticate or commit changes to GitHub yet. To publish an edited camp layout today, the validated `published/camp.json` must be updated in this repository. Do not put a GitHub token in the public editor source or browser localStorage.
+
+Stage maps are intentionally not in the manifest yet. The production runtime still uses one shared `config.stageLayout`; per-stage map publishing will be enabled only after single-player and multiplayer both resolve isolated layouts by stage ID.
