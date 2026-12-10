@@ -28,7 +28,7 @@ main{display:grid;grid-template-columns:210px minmax(360px,1fr) 330px;height:cal
 <div class="section"><h3>設備數量統計</h3><div id="counts" class="hint">尚未放置設備</div></div>
 <div class="section"><h3>食材資料庫</h3><div id="ingredientList"></div><button class="btn" id="addIngredient" style="width:100%;margin-top:5px">＋ 新增食材</button><p class="hint">食材名稱可自訂，菜色配方會從此資料庫選取。</p></div>
 <div class="section"><h3>菜色與關卡目標</h3><div class="menu-head"><span>菜色</span><span>售價</span><span>目標</span><span>備用</span><span></span></div><div id="menuList"></div><button class="btn" id="addDish" style="width:100%;margin-top:6px">＋ 新增菜色</button><div class="stats"><div class="stat"><b id="totalTarget">0</b><span>目標道數</span></div><div class="stat"><b id="totalReserve">0</b><span>備用道數</span></div><div class="stat"><b id="totalRevenue">0</b><span>目標全額</span></div></div><p class="hint">目標全額＝各菜色售價 × 目標數量。食材需求會依配方與（目標＋備用）自動計算。</p><div id="ingredientNeeds" class="hint"></div></div>
-<div class="section"><h3>資料管理</h3><button class="btn" id="importBtn" style="width:100%">匯入 JSON</button><input type="file" id="fileInput" accept=".json,application/json" hidden><button class="btn primary" id="exportProductionBtn" style="width:100%;margin-top:6px">匯出正式設定片段</button><p class="hint">僅輸出目前正式資料結構已支援的固定地面、資源點、加工台、長桌與垃圾桶。移動地面尚未接入遊戲物理系統，存在移動地面時會阻止匯出。</p><p class="hint">匯出包含地圖物件、移動路徑、菜色售價、配方及食材需求資料。</p></div>
+<div class="section"><h3>資料管理</h3><button class="btn" id="importBtn" style="width:100%">匯入 JSON</button><input type="file" id="fileInput" accept=".json,application/json" hidden><button class="btn primary" id="exportProductionBtn" style="width:100%;margin-top:6px">匯出正式設定片段</button><p class="hint">營地可匯出 config.campLayout（地形、梯子、營火、帳篷、魔鏡與出生點）；關卡可匯出固定地面、資源點、加工台、長桌與垃圾桶。移動地面尚未接入遊戲物理系統，存在移動地面時會阻止正式匯出。</p><p class="hint">匯出包含地圖物件、移動路徑、菜色售價、配方及食材需求資料。</p></div>
 </aside></main><div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id),stage=$('stage');
@@ -69,7 +69,26 @@ function renderIngredients(){$('ingredientList').innerHTML='';ingredients.forEac
 function renderMenu(){$('menuList').innerHTML='';dishes.forEach((d,i)=>{let row=document.createElement('div');row.className='dish-row';row.innerHTML='<input aria-label="菜色名稱" value="'+esc(d.name)+'" data-k="name"><input aria-label="售價" type="number" min="0" value="'+(d.price||0)+'" data-k="price"><input aria-label="目標數量" type="number" min="0" value="'+(d.target||0)+'" data-k="target"><input aria-label="備用數量" type="number" min="0" value="'+(d.reserve||0)+'" data-k="reserve"><button title="刪除">×</button><div class="recipe-box"><label>食材配方（每道菜）</label><div class="recipe-lines"></div><button class="btn addRecipe">＋ 加入食材</button></div>';row.querySelectorAll('input[data-k]').forEach(inp=>inp.onchange=()=>{let k=inp.dataset.k;d[k]=k==='name'?inp.value:Math.max(0,+inp.value||0);updateMenuTotals()});row.querySelector('button[title="刪除"]').onclick=()=>{dishes.splice(i,1);renderMenu()};let lines=row.querySelector('.recipe-lines');d.recipe=d.recipe||[];d.recipe.forEach((r,j)=>{let line=document.createElement('div');line.className='ingredient-line';let options=ingredients.map(n=>'<option '+(n===r.ingredient?'selected':'')+' value="'+esc(n)+'">'+esc(n)+'</option>').join('');line.innerHTML='<select>'+options+'</select><input type="number" min="1" value="'+r.qty+'"><button>×</button>';line.querySelector('select').onchange=e=>{r.ingredient=e.target.value;updateMenuTotals()};line.querySelector('input').onchange=e=>{r.qty=Math.max(1,+e.target.value||1);updateMenuTotals()};line.querySelector('button').onclick=()=>{d.recipe.splice(j,1);renderMenu()};lines.append(line)});row.querySelector('.addRecipe').onclick=()=>{if(!ingredients.length){toast('請先建立食材');return}d.recipe.push({ingredient:ingredients[0],qty:1});renderMenu()};$('menuList').append(row)});updateMenuTotals()}
 function updateMenuTotals(){let target=dishes.reduce((s,d)=>s+(+d.target||0),0),reserve=dishes.reduce((s,d)=>s+(+d.reserve||0),0),revenue=dishes.reduce((s,d)=>s+(+d.target||0)*(+d.price||0),0);$('totalTarget').textContent=target;$('totalReserve').textContent=reserve;$('totalRevenue').textContent=revenue;let needs={};dishes.forEach(d=>d.recipe.forEach(r=>needs[r.ingredient]=(needs[r.ingredient]||0)+Math.max(0,+r.qty||0)*((+d.target||0)+(+d.reserve||0))));$('ingredientNeeds').innerHTML='<b>食材總需求（目標＋備用）</b><br>'+(Object.keys(needs).length?Object.entries(needs).map(([n,q])=>esc(n)+'：<b>'+q+'</b>').join('　｜　'):'尚未設定配方')}
 function productionPatch(){
- if(currentPreset==='camp:camp')throw Error('目前選取的是營地；請切換至正式關卡再匯出關卡設定。');
+ if(currentPreset==='camp:camp'){
+  const moving=objects.filter(o=>o.type==='movingPlatform');
+  if(moving.length)throw Error('營地含有移動地面；目前遊戲端尚未支援營地移動平台的碰撞與角色支撐，請先移除移動地面。');
+  const width=Math.max(320,Math.round(+$('mapW').value||800)),height=Math.max(240,Math.round(+$('mapH').value||544)),gridSize=Math.max(1,Math.round(+$('gridSize').value||32));
+  const platformObjects=objects.filter(o=>o.type==='platform').slice().sort((a,b)=>b.y-a.y);
+  if(!platformObjects.length)throw Error('營地至少需要一個固定地面。');
+  const ground=platformObjects.find(o=>String(o.id)==='ground')||platformObjects[0];
+  const platforms=platformObjects.map(o=>({id:String(o.id)==='ground'||o===ground?'ground':String(o.id),x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w),h:Math.round(o.h)}));
+  const ladders=objects.filter(o=>o.type==='ladder').map(o=>({id:String(o.id),x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w),h:Math.round(o.h)}));
+  const campObjects=objects.filter(o=>['bonfire','tent','mirror'].includes(o.type)).map(o=>({id:String(o.id),type:o.type,x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w),h:Math.round(o.h),label:String(o.label||o.type)}));
+  const spawn=objects.find(o=>o.type==='spawn');
+  const playerSpawn=spawn?{x:Math.round(spawn.x+spawn.w/2),y:Math.round(spawn.y+spawn.h)}:{x:Math.min(600,width-13),y:Math.round(ground.y)};
+  const ignored=objects.filter(o=>!['platform','movingPlatform','ladder','bonfire','tent','mirror','spawn'].includes(o.type)).map(o=>({id:o.id,type:o.type,label:o.label||o.type}));
+  const warnings=['此片段只更新 config.campLayout；不會修改關卡共用的 config.stageLayout。','營地固定地形、梯子、營火、帳篷、魔鏡與玩家出生點會由遊戲端營地場景直接讀取。'];
+  if(!campObjects.some(o=>o.type==='bonfire'))warnings.push('目前沒有營火物件；營火恢復與互動位置將無法顯示。');
+  if(!campObjects.some(o=>o.type==='tent'))warnings.push('目前沒有帳篷物件；倉庫互動位置將無法顯示。');
+  if(!campObjects.some(o=>o.type==='mirror'))warnings.push('目前沒有魔鏡物件；關卡入口互動位置將無法顯示。');
+  if(ignored.length)warnings.push('以下物件不會寫入營地正式設定，已列在 ignoredObjects：'+ignored.map(o=>o.type+'#'+o.id).join('、'));
+  return {schemaVersion:1,format:'neverfade-production-config-patch',target:'data/balance.json',mergeStrategy:'deep-merge-only-listed-keys',scope:'config.campLayout 僅控制營地大廳；與關卡共用 stageLayout 完全分離。',patch:{config:{campLayout:{width,height,gridSize,platforms,ladders,objects:campObjects,playerSpawn}}},ignoredObjects:ignored,warnings};
+ }
  const moving=objects.filter(o=>o.type==='movingPlatform');
  if(moving.length)throw Error('正式遊戲目前沒有動態地面支撐／碰撞／同步功能。請先移除移動地面，再匯出固定地形設定；移動路徑仍可用一般編輯器 JSON 保存。');
  const stageId=($('stageId').value||'').trim();
@@ -91,7 +110,7 @@ function productionPatch(){
  const processingStations=objects.filter(o=>o.type==='processing').map((o,i)=>({id:'station_'+(i+1),x:Math.round(o.x+o.w/2),y:Math.round(o.y+o.h),interactionRadius:58}));
  const ignored=objects.filter(o=>!['platform','resource','longtable','trash','processing','delivery','monsterRange'].includes(o.type)).map(o=>({id:o.id,type:o.type,label:o.label||o.type}));
  const warnings=[];
- if(+$('mapW').value!==1200)warnings.push('地圖寬度目前為 '+$('mapW').value+'px；正式遊戲世界寬度按 1200px 計算，請確認座標與邊界。');
+ if(+$('mapW').value!==1200)warnings.push('地圖寬度目前為 '+$('mapW').value+'px；正式關卡世界寬度按 1200px 計算，請確認座標與邊界。');
  if(platforms.length>0&&ground.y!==340)warnings.push('最低固定平台頂部 Y='+ground.y+'；現有遊戲預設地面頂部為 Y=340，請確認跳躍與地圖基準。');
  if(ignored.length)warnings.push('以下物件不會轉成正式設定，已列在 ignoredObjects：'+ignored.map(o=>o.type+'#'+o.id).join('、'));
  warnings.push('正式遊戲目前將 config.stageLayout 作為單人／多人共用的全域地圖設定；套用 platforms、nodeSpots、props 會影響所有使用此設定的關卡。');
