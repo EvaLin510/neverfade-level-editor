@@ -60,7 +60,7 @@ The public `published/` directory contains only production map configuration con
 - `published/manifest.json` is the allow-listed map manifest.
 - `published/camp.json` is the published camp layout.
 
-The private game's CI checks out this public repository read-only, validates the manifest, camp schema, and every allow-listed stage JSON, then imports them into `data/balance.json` and embedded `DEFAULT_DATA` before tests/build. Stage JSON can update only `config.stageLayouts[stageId]` and that stage's `processingStations`. The CI artifact includes `published-map-version.json`, which records the exact public repository commit and imported stage map paths.
+The private game's CI checks out this public repository read-only, validates the manifest, camp schema, and every allow-listed stage JSON, then imports them into `data/balance.json` and embedded `DEFAULT_DATA` before tests/build. Stage JSON can now be published individually for any existing stage and updates only `config.stageLayouts[stageId]` and that stage's `processingStations`. Unlisted stages continue using the legacy shared layout. The CI artifact includes `published-map-version.json`, which records the exact public repository commit and imported stage map paths.
 
 The editor now has **發布目前地圖到 GitHub**. Create a GitHub fine-grained personal access token restricted to this repository only, with `Contents: Read and write`, paste it into the password field, and publish the current camp or stage. The editor writes only the map JSON and its manifest entry. The token stays in the page's memory, is not included in drafts or `localStorage`, and is cleared after a successful publish. Never grant this token access to the private game repository.
 
