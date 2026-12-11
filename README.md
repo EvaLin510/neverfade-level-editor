@@ -62,14 +62,13 @@ The public `published/` directory contains only production map configuration con
 
 The private game's CI checks out this public repository read-only, validates the manifest, camp schema, and every allow-listed stage JSON, then imports them into `data/balance.json` and embedded `DEFAULT_DATA` before tests/build. Stage JSON can now be published individually for any existing stage and updates only `config.stageLayouts[stageId]` and that stage's `processingStations`. Unlisted stages continue using the legacy shared layout. The CI artifact includes `published-map-version.json`, which records the exact public repository commit and imported stage map paths.
 
-The editor does not use a GitHub token and cannot write to any repository. Use the two export actions in **資料管理**:
+The editor publishes maps directly through a dedicated Cloudflare Worker. In **資料管理**, enter the publisher password and select **直接發布到 GitHub**. The Worker validates the map type and ID, writes the map JSON to the correct path, then updates `published/manifest.json`. No local download or manual upload is involved.
 
-1. Select **匯出發布地圖 JSON**. The editor validates the production map and downloads the exact map document. Camp maps target `published/camp.json`; stage maps target `published/stages/<stageId>.json`.
-2. Select **匯出更新後的 manifest.json**. The editor reads the current public manifest, adds the selected map to its allow-list, and downloads the updated manifest.
-3. Open the public repository on GitHub and upload/replace both files at the exact paths above. For a stage map, create `published/stages/` if it does not exist.
-4. Wait for the GitHub Pages deployment to finish. The map is now publicly available to the private game's read-only build process.
+The GitHub fine-grained token and publisher password are stored as Cloudflare Worker Secrets; neither is embedded in the public editor. The GitHub token should be restricted to this repository with **Contents: Read and write**. The Worker accepts requests only from the published GitHub Pages origin and only writes the supported map paths. Configure these Worker Secrets before publishing:
+- `GITHUB_TOKEN`: fine-grained token with Contents read/write access to this repository.
+- `PUBLISH_PASSWORD`: a strong password chosen by the repository owner and entered in the editor when publishing.
 
-Publishing is a two-file manual upload because the public editor intentionally has no repository write credential. The editor itself never receives a token and never calls GitHub's write API.
+Worker endpoint: `https://neverfade-map-publisher.eva5107911.workers.dev`.
 
 Both GitHub Actions CI and the private game's Cloudflare Workers Builds production build fetch the latest public commit read-only and run the validated map importer before building. Cloudflare deploys only after the production build command succeeds; the currently deployed Worker remains unchanged until that happens.
 
