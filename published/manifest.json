@@ -5,5 +5,5 @@
     "camp": "published/camp.json",
     "stages": {}
   },
-  "notes": "Only validated public map configuration. Stage maps will be added after per-stage runtime isolation is implemented."
+  "notes": "Stage maps may be published individually after review. The private game imports only manifest-listed map JSON during CI and Cloudflare builds; unlisted stages continue using the legacy shared layout."
 }
