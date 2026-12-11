@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "format": "neverfade-production-config-patch",
+  "target": "data/balance.json",
+  "mergeStrategy": "deep-merge-only-listed-keys",
+  "scope": "config.campLayout 僅控制營地大廳；與關卡共用 stageLayout 完全分離。",
+  "patch": {
+    "config": {
+      "campLayout": {
+        "width": 800,
+        "height": 544,
+        "gridSize": 32,
+        "platforms": [
+          {
+            "id": "ground",
+            "x": 0,
+            "y": 340,
+            "w": 800,
+            "h": 70
+          },
+          {
+            "id": "48",
+            "x": 370,
+            "y": 196,
+            "w": 127,
+            "h": 14
+          },
+          {
+            "id": "49",
+            "x": 534,
+            "y": 268,
+            "w": 120,
+            "h": 14
+          },
+          {
+            "id": "50",
+            "x": 83,
+            "y": 304,
+            "w": 93,
+            "h": 14
+          },
+          {
+            "id": "51",
+            "x": 687,
+            "y": 304,
+            "w": 93,
+            "h": 14
+          }
+        ],
+        "ladders": [
+          {
+            "id": "52",
+            "x": 458,
+            "y": 196,
+            "w": 28,
+            "h": 144
+          },
+          {
+            "id": "53",
+            "x": 623,
+            "y": 268,
+            "w": 28,
+            "h": 72
+          },
+          {
+            "id": "54",
+            "x": 89,
+            "y": 304,
+            "w": 28,
+            "h": 36
+          },
+          {
+            "id": "55",
+            "x": 690,
+            "y": 304,
+            "w": 28,
+            "h": 36
+          }
+        ],
+        "objects": [
+          {
+            "id": "56",
+            "type": "bonfire",
+            "x": 267,
+            "y": 274,
+            "w": 132,
+            "h": 66,
+            "label": "營火"
+          },
+          {
+            "id": "57",
+            "type": "tent",
+            "x": 222,
+            "y": 241,
+            "w": 150,
+            "h": 99,
+            "label": "帳篷"
+          },
+          {
+            "id": "58",
+            "type": "mirror",
+            "x": 401,
+            "y": 122,
+            "w": 64,
+            "h": 74,
+            "label": "魔鏡・關卡"
+          }
+        ],
+        "playerSpawn": {
+          "x": 600,
+          "y": 340
+        }
+      }
+    }
+  },
+  "ignoredObjects": [],
+  "warnings": [
+    "此片段只更新 config.campLayout；不會修改關卡共用的 config.stageLayout。",
+    "營地固定地形、梯子、營火、帳篷、魔鏡與玩家出生點會由遊戲端營地場景直接讀取。"
+  ]
+}
