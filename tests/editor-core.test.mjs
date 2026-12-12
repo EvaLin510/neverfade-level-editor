@@ -63,6 +63,8 @@ test("camp and all 20 stage presets expose explicit editor-controlled player spa
   const world=JSON.parse(fs.readFileSync(new URL("../data/default-world.json",import.meta.url),"utf8"));
   assert.equal(world.camp.width,800);
   const campSpawn=world.camp.objects.find(object=>object.type==="spawn");
+  const publishedCamp=JSON.parse(fs.readFileSync(new URL("../published/camp.json",import.meta.url),"utf8"));
+  assert.deepEqual([campSpawn.x+campSpawn.w/2,campSpawn.y+campSpawn.h],[publishedCamp.layout.playerSpawn.x,publishedCamp.layout.playerSpawn.y]);
   assert.deepEqual([campSpawn.x+campSpawn.w/2,campSpawn.y+campSpawn.h],[432,340]);
   assert.equal(world.stages.length,20);
   for(const stage of world.stages){
