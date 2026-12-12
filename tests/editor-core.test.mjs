@@ -74,11 +74,23 @@ test("camp and all 20 stage presets expose explicit editor-controlled player spa
   }
 });
 
+
+test("reserve quantities are exported separately and restored even for reserve-only dishes",()=>{
+  const menu=[{name:"烤雞",price:120,target:4,reserve:3,recipe:[{ingredient:"烤雞",qty:1}]},{name:"烤豬",price:180,target:0,reserve:2,recipe:[{ingredient:"烤豬",qty:1}]}];
+  const config=buildDeliveryMenuConfig(menu);
+  assert.deepEqual(config.menuGoals,{stewed_chicken:4,roast_pork:0});
+  assert.deepEqual(config.reserveGoals,{stewed_chicken:3,roast_pork:2});
+  const restored=createStageMenuFromGoals(config.menuGoals,undefined,config.reserveGoals);
+  assert.deepEqual(restored.map(d=>[getDishRuntimeItemId(d),d.target,d.reserve]),[
+    ["stewed_chicken",4,3],["roast_pork",0,2]
+  ]);
+});
+
 test("editor stores menus per preset and never persists the publisher password",()=>{
   const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
   assert.match(html,/<script type="module">/);
   assert.match(html,/ingredients:JSON\.parse\(JSON\.stringify\(ingredients\)\),dishes:JSON\.parse\(JSON\.stringify\(dishes\)\)/);
-  assert.match(html,/createStageMenuFromGoals\(stageMeta\?\.goals,DEFAULT_DISHES\)/);
+  assert.match(html,/createStageMenuFromGoals\(stageMeta\?\.goals,DEFAULT_DISHES,stageMeta\?\.reserveGoals\)/);
   assert.match(html,/const spawn=objects\.find\(o=>o\.type==='spawn'\)/);
   assert.match(html,/const spawnObject=objects\.find\(o=>o\.type==='spawn'\)/);
   assert.match(html,/playerSpawn=spawnObject\?\{x:Math\.round\(spawnObject\.x\+spawnObject\.w\/2\),y:Math\.round\(spawnObject\.y\+spawnObject\.h\)\}:null/);
