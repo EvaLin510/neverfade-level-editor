@@ -102,3 +102,28 @@ test("editor stores menus per preset and never persists the publisher password",
   assert.doesNotMatch(html,/localStorage\.setItem\(["']neverfade-publish-password/);
   assert.doesNotMatch(html,/localStorage\.getItem\(["']neverfade-publish-password/);
 });
+
+
+test("all non-land objects snap to the nearest land surface beneath their footprint",()=>{
+  const land=[
+    {id:"ground",type:"platform",x:0,y:340,w:1200,h:70},
+    {id:"upper",type:"platform",x:240,y:268,w:170,h:14},
+    {id:"moving",type:"movingPlatform",x:500,y:196,w:120,h:14}
+  ];
+  assert.equal(snapObjectToLand({type:"processing",x:260,y:100,w:64,h:48},land).y,220);
+  assert.equal(snapObjectToLand({type:"resource",x:300,y:230,w:48,h:48},land).y,220);
+  assert.equal(snapObjectToLand({type:"monsterRange",x:700,y:100,w:180,h:32},land).y,308);
+  assert.equal(snapObjectToLand({type:"spawn",x:10,y:500,w:32,h:32},land).y,308);
+});
+
+test("land objects are exempt and unsupported objects are reported",()=>{
+  const objects=[
+    {id:"ground",type:"platform",x:0,y:340,w:400,h:70},
+    {id:"platform2",type:"movingPlatform",x:50,y:200,w:100,h:14},
+    {id:"floating",type:"processing",x:500,y:40,w:64,h:48}
+  ];
+  assert.deepEqual(snapObjectToLand(objects[1],objects),objects[1]);
+  const result=normalizeObjectsToLand(objects);
+  assert.deepEqual(result.invalid,["floating"]);
+  assert.equal(result.objects[2].y,40);
+});
