@@ -124,7 +124,7 @@ function productionPatch(){
  const runtimeDishes=dishes.filter(d=>(Number(d.target)||0)+(Number(d.reserve)||0)>0).map(d=>({dish:d,itemId:getDishRuntimeItemId(d)}));
  const unsupported=runtimeDishes.filter(d=>!d.itemId);
  if(unsupported.length)throw Error('以下菜色尚未對應遊戲內建品項，無法安全發布：'+unsupported.map(x=>x.dish.name).join('、')+'。請先使用烤雞、烤豬或烤牛配方／名稱。');
- const deliveryValues={};runtimeDishes.forEach(({dish,itemId})=>{deliveryValues[itemId]=Math.max(0,Math.floor(Number(dish.price)||0));});
+ const deliveryValues={};runtimeDishes.forEach(({dish,itemId})=>{const price=Math.max(0,Math.floor(Number(dish.price)||0));if(Object.prototype.hasOwnProperty.call(deliveryValues,itemId)&&deliveryValues[itemId]!==price)throw Error('同一遊戲品項不可設定不同售價：'+dish.name+'。請統一售價後再發布。');deliveryValues[itemId]=price;});
  const menuGoals={};runtimeDishes.forEach(({dish,itemId})=>{menuGoals[itemId]=(menuGoals[itemId]||0)+Math.max(0,Math.floor(Number(dish.target)||0));});
  const existingGoals=stageMeta?.goals||{};
  const goalKeys=Object.keys(existingGoals);
