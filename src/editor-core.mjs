@@ -56,6 +56,7 @@ export function buildDeliveryMenuConfig(dishes=[]) {
   if(unsupported.length) throw new Error("以下菜色尚未對應遊戲內建品項："+unsupported.map(dish=>dish.name).join("、")+"。請先使用烤雞、烤豬或烤牛配方／名稱。");
   const deliveryValues={};
   const menuGoals={};
+  const reserveGoals={};
   for(const dish of active) {
     const id=getDishRuntimeItemId(dish);
     const price=Math.max(0,Math.floor(Number(dish.price)||0));
@@ -64,6 +65,7 @@ export function buildDeliveryMenuConfig(dishes=[]) {
     }
     deliveryValues[id]=price;
     menuGoals[id]=(menuGoals[id]||0)+Math.max(0,Math.floor(Number(dish.target)||0));
+    reserveGoals[id]=(reserveGoals[id]||0)+Math.max(0,Math.floor(Number(dish.reserve)||0));
   }
-  return {deliveryValues,menuGoals};
+  return {deliveryValues,menuGoals,reserveGoals};
 }
