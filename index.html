@@ -123,7 +123,7 @@ function productionPatch(){
  }
  const processingStations=objects.filter(o=>o.type==='processing').map((o,i)=>({id:'station_'+(i+1),x:Math.round(o.x+o.w/2),y:Math.round(o.y+o.h),interactionRadius:58}));
  const ignored=objects.filter(o=>!['platform','resource','longtable','trash','processing','delivery','monsterRange','ladder','spawn'].includes(o.type)).map(o=>({id:o.id,type:o.type,label:o.label||o.type}));
- const {deliveryValues,menuGoals}=buildDeliveryMenuConfig(dishes);
+ const {deliveryValues,menuGoals,reserveGoals}=buildDeliveryMenuConfig(dishes);
  const existingGoals=stageMeta?.goals||{};
  const publishedGoals=mergeMenuTargetsIntoGoals(existingGoals,dishes);
  const deliveryStarThresholds=(stageMeta?.starThresholdMode==='manual'&&Array.isArray(stageMeta.deliveryStarThresholds)?stageMeta.deliveryStarThresholds:calculateStarThresholds()).map(v=>Math.max(1,Math.floor(Number(v)||1)));
@@ -136,7 +136,7 @@ function productionPatch(){
  warnings.push('關卡目標、資源數量、怪物清單、加工台與時間會寫入 stages.'+stageId+'；請確認該關卡 ID 已存在。');
  warnings.push('梯子位置會寫入此關卡的 ladders，並由單人與多人共用。');
  warnings.push('stageLayouts.'+stageId+' 未指定的欄位會沿用舊版 config.stageLayout 共用預設值。');
- return {schemaVersion:1,format:'neverfade-production-config-patch',target:'data/balance.json',mergeStrategy:'deep-merge-only-listed-keys',stageId,scope:'僅更新指定關卡 config.stageLayouts.'+stageId+'；其他關卡不受影響。',patch:{config:{stageLayouts:{[stageId]:{platforms:productionPlatforms,nodeSpots:resources,props,enemyRanges,...(bossRange?{bossRange}:{}),ladders,...(deliveryBox?{deliveryBox}:{}),...(playerSpawn?{playerSpawn}:{})}}},stages:{[stageId]:{timeSec:stageMeta?.timeSec||480,goals:publishedGoals,nodes:stageMeta?.nodes||{},enemies:stageMeta?.enemies||[],processingStations,deliveryStarThresholds}},items:Object.fromEntries(Object.entries(deliveryValues).map(([id,deliveryValue])=>[id,{deliveryValue}]))},ignoredObjects:ignored,warnings};
+ return {schemaVersion:1,format:'neverfade-production-config-patch',target:'data/balance.json',mergeStrategy:'deep-merge-only-listed-keys',stageId,scope:'僅更新指定關卡 config.stageLayouts.'+stageId+'；其他關卡不受影響。',patch:{config:{stageLayouts:{[stageId]:{platforms:productionPlatforms,nodeSpots:resources,props,enemyRanges,...(bossRange?{bossRange}:{}),ladders,...(deliveryBox?{deliveryBox}:{}),...(playerSpawn?{playerSpawn}:{})}}},stages:{[stageId]:{timeSec:stageMeta?.timeSec||480,goals:publishedGoals,reserveGoals,nodes:stageMeta?.nodes||{},enemies:stageMeta?.enemies||[],processingStations,deliveryStarThresholds}},items:Object.fromEntries(Object.entries(deliveryValues).map(([id,deliveryValue])=>[id,{deliveryValue}]))},ignoredObjects:ignored,warnings};
 }
 
 function downloadJson(filename,value){const blob=new Blob([JSON.stringify(value,null,2)+"\n"],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
