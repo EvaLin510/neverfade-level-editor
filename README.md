@@ -73,3 +73,14 @@ Worker endpoint: `https://neverfade-map-publisher.eva5107911.workers.dev`.
 Both GitHub Actions CI and the private game's Cloudflare Workers Builds production build fetch the latest public commit read-only and run the validated map importer before building. Cloudflare deploys only after the production build command succeeds; the currently deployed Worker remains unchanged until that happens.
 
 The `maps.stages` allow-list is currently empty. Single-player and multiplayer now resolve isolated layouts by stage ID, and the private importer supports validated stage JSON. The editor keeps each stage's working menu, ingredient list, objectives, and map objects isolated when switching presets. Newly opened delivery stages initialize menu targets from that stage's existing delivery objectives; non-delivery stages do not inherit the default food menu. Add a stage file under `published/stages/` and its exact path to the manifest only after that stage's layout has been reviewed.
+
+
+## Automatic land attachment rule
+
+All placed objects except land itself (platform and movingPlatform) must sit on a valid land surface. This includes facilities, resource points, monsters and their spawn/patrol areas, player spawn points, ladders, camp props, and other non-land objects.
+
+- New objects snap to the nearest supporting land surface beneath their horizontal center.
+- Dragging or changing an object's coordinates keeps it attached to a supporting surface; lifting it above a platform automatically moves it onto that platform.
+- Existing maps and imported JSON are normalized when loaded.
+- If no land surface supports an object, placement is rejected. Imported unsupported objects are flagged for correction and must not be treated as valid production placement.
+- Land objects remain freely placeable and are the only objects exempt from this rule.
