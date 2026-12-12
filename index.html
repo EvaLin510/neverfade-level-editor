@@ -125,8 +125,10 @@ function productionPatch(){
  if(unsupported.length)throw Error('以下菜色尚未對應遊戲內建品項，無法安全發布：'+unsupported.map(x=>x.dish.name).join('、')+'。請先使用烤雞、烤豬或烤牛配方／名稱。');
  const deliveryValues={};runtimeDishes.forEach(({dish,itemId})=>{deliveryValues[itemId]=Math.max(0,Math.floor(Number(dish.price)||0));});
  const menuGoals={};runtimeDishes.forEach(({dish,itemId})=>{menuGoals[itemId]=(menuGoals[itemId]||0)+Math.max(0,Math.floor(Number(dish.target)||0));});
- const hasDeliveryGoals=Object.keys(stageMeta?.goals||{}).some(id=>['stewed_chicken','roast_pork','roast_beef'].includes(id));
- const publishedGoals=hasDeliveryGoals?menuGoals:(stageMeta?.goals||{});
+ const existingGoals=stageMeta?.goals||{};
+ const goalKeys=Object.keys(existingGoals);
+ const isDeliveryStage=!goalKeys.length||goalKeys.some(id=>['stewed_chicken','roast_pork','roast_beef'].includes(id));
+ const publishedGoals=isDeliveryStage?{...existingGoals,...menuGoals}:existingGoals;
  const deliveryStarThresholds=(stageMeta?.starThresholdMode==='manual'&&Array.isArray(stageMeta.deliveryStarThresholds)?stageMeta.deliveryStarThresholds:calculateStarThresholds()).map(v=>Math.max(1,Math.floor(Number(v)||1)));
  const warnings=[];
  if(+$('mapW').value!==1200)warnings.push('地圖寬度目前為 '+$('mapW').value+'px；正式關卡世界寬度按 1200px 計算，請確認座標與邊界。');
