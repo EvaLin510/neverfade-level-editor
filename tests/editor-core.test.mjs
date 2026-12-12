@@ -129,3 +129,12 @@ test("land objects are exempt and unsupported objects are reported",()=>{
   assert.deepEqual(result.invalid,["floating"]);
   assert.equal(result.objects[2].y,40);
 });
+
+
+test("an object intersecting a platform attaches to that platform instead of the lower floor",()=>{
+  const land=[
+    {id:"ground",type:"platform",x:0,y:340,w:1200,h:70},
+    {id:"ledge",type:"platform",x:500,y:304,w:140,h:14}
+  ];
+  assert.equal(snapObjectToLand({type:"resource",x:600,y:284,w:48,h:48},land).y,256);
+});
