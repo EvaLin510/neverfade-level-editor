@@ -30,6 +30,14 @@ test("menu target synchronization preserves other objectives and replaces only d
   assert.deepEqual(result,{herb:3,killElite:1,stewed_chicken:4,roast_pork:1});
 });
 
+test("delivery menu goals can be added alongside kill and resource objectives",()=>{
+  const result=mergeMenuTargetsIntoGoals(
+    {killElite:1,herb:3},
+    [{name:"烤雞",target:2,recipe:[{ingredient:"烤雞",qty:1}]}]
+  );
+  assert.deepEqual(result,{killElite:1,herb:3,stewed_chicken:2});
+});
+
 test("automatic delivery star thresholds match the 60/85/100 percent policy",()=>{
   assert.deepEqual(calculateDeliveryStarThresholds([
     {target:2,price:120},{target:2,price:180},{target:2,price:220}
