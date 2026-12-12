@@ -79,8 +79,8 @@ test("editor stores menus per preset and never persists the publisher password",
   assert.match(html,/createStageMenuFromGoals\(stageMeta\?\.goals,DEFAULT_DISHES\)/);
   assert.match(html,/const spawn=objects\.find\(o=>o\.type==='spawn'\)/);
   assert.match(html,/const spawnObject=objects\.find\(o=>o\.type==='spawn'\)/);
+  assert.match(html,/playerSpawn=spawnObject\?\{x:Math\.round\(spawnObject\.x\+spawnObject\.w\/2\),y:Math\.round\(spawnObject\.y\+spawnObject\.h\)\}:null/);
   assert.match(html,/\.\.\.\(playerSpawn\?\{playerSpawn\}:\{\}\)/);
-  assert.match(html,/playerSpawn\}\}\},ignoredObjects/);
   assert.match(html,/currentPreset='draft:'\+draftId/);
   assert.match(html,/while\(workingPresets\['draft:custom_'\+n\]\)n\+\+/);
   assert.match(html,/key.startsWith\('draft:'\)/);
