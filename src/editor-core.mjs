@@ -1,0 +1,72 @@
+export const DEFAULT_INGREDIENTS = ["生雞肉","烤雞","生豬肉","烤豬","生牛肉","烤牛"];
+export const DEFAULT_DISHES = [
+  {name:"烤雞",price:120,target:4,reserve:3,recipe:[{ingredient:"烤雞",qty:1}]},
+  {name:"烤豬",price:180,target:2,reserve:1,recipe:[{ingredient:"烤豬",qty:1}]},
+  {name:"烤牛",price:220,target:2,reserve:1,recipe:[{ingredient:"烤牛",qty:1}]}
+];
+export const RUNTIME_DISH_IDS = ["stewed_chicken","roast_pork","roast_beef"];
+
+function classifyRuntimeItem(value) {
+  const text=String(value||"").toLowerCase();
+  if(/雞|chicken|stewed_chicken/.test(text)) return "stewed_chicken";
+  if(/豬|pork|roast_pork/.test(text)) return "roast_pork";
+  if(/牛|beef|roast_beef/.test(text)) return "roast_beef";
+  return null;
+}
+
+export function getDishRuntimeItemId(dish) {
+  const byName=classifyRuntimeItem(dish?.name);
+  if(byName) return byName;
+  const recipeIds=[...new Set((dish?.recipe||[]).map(row=>classifyRuntimeItem(row?.ingredient)).filter(Boolean))];
+  return recipeIds.length===1?recipeIds[0]:null;
+}
+
+export function createStageMenuFromGoals(goals={}, templates=DEFAULT_DISHES) {
+  const byId=new Map(templates.map(dish=>[getDishRuntimeItemId(dish),dish]).filter(([id])=>id));
+  return RUNTIME_DISH_IDS
+    .filter(id=>Number(goals?.[id])>0)
+    .map(id=>{
+      const template=byId.get(id)||DEFAULT_DISHES.find(dish=>getDishRuntimeItemId(dish)===id);
+      if(!template) return null;
+      return {...template,target:Math.max(0,Math.floor(Number(goals[id])||0)),reserve:0,recipe:(template.recipe||[]).map(row=>({...row}))};
+    })
+    .filter(Boolean);
+}
+
+export function mergeMenuTargetsIntoGoals(existingGoals={}, dishes=[]) {
+  const keys=Object.keys(existingGoals||{});
+  const hasDeliveryGoals=keys.length===0||keys.some(id=>RUNTIME_DISH_IDS.includes(id));
+  if(!hasDeliveryGoals) return {...existingGoals};
+  const next=Object.fromEntries(Object.entries(existingGoals||{}).filter(([id])=>!RUNTIME_DISH_IDS.includes(id)));
+  for(const dish of dishes) {
+    const id=getDishRuntimeItemId(dish);
+    if(id) next[id]=Math.max(0,Math.floor(Number(dish.target)||0));
+  }
+  return next;
+}
+
+export function calculateDeliveryStarThresholds(dishes=[], existing=[50,100,150]) {
+  const total=dishes.reduce((sum,dish)=>sum+Math.max(0,Number(dish.target)||0)*Math.max(0,Number(dish.price)||0),0);
+  if(total>0) return [Math.ceil(total*.7),Math.ceil(total),Math.ceil(total*1.2)];
+  return Array.isArray(existing)&&existing.length===3
+    ? existing.map(value=>Math.max(1,Math.floor(Number(value)||1)))
+    : [50,100,150];
+}
+
+export function buildDeliveryMenuConfig(dishes=[]) {
+  const active=dishes.filter(dish=>(Number(dish.target)||0)+(Number(dish.reserve)||0)>0);
+  const unsupported=active.filter(dish=>!getDishRuntimeItemId(dish));
+  if(unsupported.length) throw new Error("以下菜色尚未對應遊戲內建品項："+unsupported.map(dish=>dish.name).join("、")+"。請先使用烤雞、烤豬或烤牛配方／名稱。");
+  const deliveryValues={};
+  const menuGoals={};
+  for(const dish of active) {
+    const id=getDishRuntimeItemId(dish);
+    const price=Math.max(0,Math.floor(Number(dish.price)||0));
+    if(Object.prototype.hasOwnProperty.call(deliveryValues,id)&&deliveryValues[id]!==price) {
+      throw new Error("同一遊戲品項不可設定不同售價："+dish.name+"。請統一售價後再發布。");
+    }
+    deliveryValues[id]=price;
+    menuGoals[id]=(menuGoals[id]||0)+Math.max(0,Math.floor(Number(dish.target)||0));
+  }
+  return {deliveryValues,menuGoals};
+}
