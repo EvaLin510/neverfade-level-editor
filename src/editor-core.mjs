@@ -34,13 +34,10 @@ export function createStageMenuFromGoals(goals={}, templates=DEFAULT_DISHES) {
 }
 
 export function mergeMenuTargetsIntoGoals(existingGoals={}, dishes=[]) {
-  const keys=Object.keys(existingGoals||{});
-  const hasDeliveryGoals=keys.length===0||keys.some(id=>RUNTIME_DISH_IDS.includes(id));
-  if(!hasDeliveryGoals) return {...existingGoals};
   const next=Object.fromEntries(Object.entries(existingGoals||{}).filter(([id])=>!RUNTIME_DISH_IDS.includes(id)));
   for(const dish of dishes) {
     const id=getDishRuntimeItemId(dish);
-    if(id) next[id]=Math.max(0,Math.floor(Number(dish.target)||0));
+    if(id) next[id]=(next[id]||0)+Math.max(0,Math.floor(Number(dish.target)||0));
   }
   return next;
 }
