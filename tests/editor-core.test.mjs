@@ -64,6 +64,9 @@ test("editor stores menus per preset and never persists the publisher password",
   assert.match(html,/<script type="module">/);
   assert.match(html,/ingredients:JSON\.parse\(JSON\.stringify\(ingredients\)\),dishes:JSON\.parse\(JSON\.stringify\(dishes\)\)/);
   assert.match(html,/createStageMenuFromGoals\(stageMeta\?\.goals,DEFAULT_DISHES\)/);
+  assert.match(html,/currentPreset='draft:'\+draftId/);
+  assert.match(html,/key.startsWith\('draft:'\)/);
+  assert.match(html,/未加入遊戲正式關卡清單的草稿/);
   assert.doesNotMatch(html,/localStorage\.setItem\(["']neverfade-publish-password/);
   assert.doesNotMatch(html,/localStorage\.getItem\(["']neverfade-publish-password/);
 });
