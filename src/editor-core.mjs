@@ -44,7 +44,7 @@ export function mergeMenuTargetsIntoGoals(existingGoals={}, dishes=[]) {
 
 export function calculateDeliveryStarThresholds(dishes=[], existing=[50,100,150]) {
   const total=dishes.reduce((sum,dish)=>sum+Math.max(0,Number(dish.target)||0)*Math.max(0,Number(dish.price)||0),0);
-  if(total>0) return [Math.ceil(total*.7),Math.ceil(total),Math.ceil(total*1.2)];
+  if(total>0) return [Math.ceil(total*.6),Math.ceil(total*.85),Math.ceil(total)];
   return Array.isArray(existing)&&existing.length===3
     ? existing.map(value=>Math.max(1,Math.floor(Number(value)||1)))
     : [50,100,150];
