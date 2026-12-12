@@ -69,3 +69,43 @@ export function buildDeliveryMenuConfig(dishes=[]) {
   }
   return {deliveryValues,menuGoals,reserveGoals};
 }
+
+
+export const LAND_OBJECT_TYPES = new Set(["platform","movingPlatform"]);
+
+export function isLandObject(object) {
+  return LAND_OBJECT_TYPES.has(object?.type);
+}
+
+export function findSupportingLand(object, objects=[]) {
+  if(!object || isLandObject(object)) return null;
+  const centerX=Number(object.x||0)+Math.max(1,Number(object.w)||1)/2;
+  const bottom=Number(object.y||0)+Math.max(1,Number(object.h)||1);
+  const candidates=objects
+    .filter(surface=>isLandObject(surface)&&centerX>=Number(surface.x||0)&&centerX<=Number(surface.x||0)+Math.max(1,Number(surface.w)||1))
+    .map(surface=>({...surface,_top:Number(surface.y)||0}));
+  if(!candidates.length) return null;
+  const below=candidates.filter(surface=>surface._top>=bottom-2);
+  const pool=below.length?below:candidates;
+  pool.sort((a,b)=>Math.abs(a._top-bottom)-Math.abs(b._top-bottom));
+  return pool[0];
+}
+
+export function snapObjectToLand(object, objects=[]) {
+  if(!object || isLandObject(object)) return {...object};
+  const surface=findSupportingLand(object,objects);
+  if(!surface) return null;
+  return {...object,y:Math.max(0,Math.round(Number(surface.y)-Number(object.h||0)))};
+}
+
+export function normalizeObjectsToLand(objects=[]) {
+  const land=objects.filter(isLandObject);
+  const invalid=[];
+  const normalized=objects.map(object=>{
+    if(isLandObject(object)) return {...object};
+    const snapped=snapObjectToLand(object,land);
+    if(!snapped){invalid.push(object.id??object.type);return {...object};}
+    return snapped;
+  });
+  return {objects:normalized,invalid};
+}
