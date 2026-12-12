@@ -21,14 +21,14 @@ export function getDishRuntimeItemId(dish) {
   return recipeIds.length===1?recipeIds[0]:null;
 }
 
-export function createStageMenuFromGoals(goals={}, templates=DEFAULT_DISHES) {
+export function createStageMenuFromGoals(goals={}, templates=DEFAULT_DISHES, reserveGoals={}) {
   const byId=new Map(templates.map(dish=>[getDishRuntimeItemId(dish),dish]).filter(([id])=>id));
   return RUNTIME_DISH_IDS
     .filter(id=>Number(goals?.[id])>0)
     .map(id=>{
       const template=byId.get(id)||DEFAULT_DISHES.find(dish=>getDishRuntimeItemId(dish)===id);
       if(!template) return null;
-      return {...template,target:Math.max(0,Math.floor(Number(goals[id])||0)),reserve:0,recipe:(template.recipe||[]).map(row=>({...row}))};
+      return {...template,target:Math.max(0,Math.floor(Number(goals[id])||0)),reserve:Math.max(0,Math.floor(Number(reserveGoals?.[id])||0)),recipe:(template.recipe||[]).map(row=>({...row}))};
     })
     .filter(Boolean);
 }
