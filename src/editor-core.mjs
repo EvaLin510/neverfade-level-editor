@@ -24,7 +24,7 @@ export function getDishRuntimeItemId(dish) {
 export function createStageMenuFromGoals(goals={}, templates=DEFAULT_DISHES, reserveGoals={}) {
   const byId=new Map(templates.map(dish=>[getDishRuntimeItemId(dish),dish]).filter(([id])=>id));
   return RUNTIME_DISH_IDS
-    .filter(id=>Number(goals?.[id])>0)
+    .filter(id=>Number(goals?.[id])>0||Number(reserveGoals?.[id])>0)
     .map(id=>{
       const template=byId.get(id)||DEFAULT_DISHES.find(dish=>getDishRuntimeItemId(dish)===id);
       if(!template) return null;
