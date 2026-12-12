@@ -1,0 +1,61 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {
+  createStageMenuFromGoals,
+  mergeMenuTargetsIntoGoals,
+  calculateDeliveryStarThresholds,
+  buildDeliveryMenuConfig,
+  getDishRuntimeItemId
+} from "../src/editor-core.mjs";
+
+test("a delivery stage menu starts from that stage's exact objective counts",()=>{
+  const menu=createStageMenuFromGoals({stewed_chicken:2,roast_pork:2,roast_beef:2});
+  assert.deepEqual(menu.map(d=>[getDishRuntimeItemId(d),d.target]),[
+    ["stewed_chicken",2],["roast_pork",2],["roast_beef",2]
+  ]);
+  assert.ok(menu.every(d=>d.reserve===0));
+});
+
+test("non-delivery stages do not inherit or create food delivery goals",()=>{
+  assert.deepEqual(createStageMenuFromGoals({killElite:1,herb:3}),[]);
+  assert.deepEqual(mergeMenuTargetsIntoGoals({killElite:1,herb:3},[]),{killElite:1,herb:3});
+});
+
+test("menu target synchronization preserves other objectives and replaces only delivery targets",()=>{
+  const result=mergeMenuTargetsIntoGoals(
+    {stewed_chicken:2,roast_pork:2,herb:3,killElite:1},
+    [{name:"烤雞",target:4,recipe:[{ingredient:"烤雞",qty:1}]},{name:"烤豬",target:1,recipe:[{ingredient:"烤豬",qty:1}]}]
+  );
+  assert.deepEqual(result,{herb:3,killElite:1,stewed_chicken:4,roast_pork:1});
+});
+
+test("automatic delivery star thresholds match the 60/85/100 percent policy",()=>{
+  assert.deepEqual(calculateDeliveryStarThresholds([
+    {target:2,price:120},{target:2,price:180},{target:2,price:220}
+  ]),[624,884,1040]);
+});
+
+test("manual thresholds survive when menu revenue is zero",()=>{
+  assert.deepEqual(calculateDeliveryStarThresholds([{target:0,price:120}],[40,80,120]),[40,80,120]);
+});
+
+test("duplicate runtime items cannot publish conflicting prices",()=>{
+  assert.throws(()=>buildDeliveryMenuConfig([
+    {name:"烤雞",target:1,price:120,recipe:[{ingredient:"烤雞",qty:1}]},
+    {name:"Roast chicken",target:1,price:150,recipe:[{ingredient:"烤雞",qty:1}]}
+  ]),/同一遊戲品項不可設定不同售價/);
+});
+
+test("unsupported active menu items are rejected before publication",()=>{
+  assert.throws(()=>buildDeliveryMenuConfig([{name:"神秘料理",target:1,price:99,recipe:[]}]),/尚未對應遊戲內建品項/);
+});
+
+test("editor stores menus per preset and never persists the publisher password",()=>{
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  assert.match(html,/<script type="module">/);
+  assert.match(html,/ingredients:JSON\.parse\(JSON\.stringify\(ingredients\)\),dishes:JSON\.parse\(JSON\.stringify\(dishes\)\)/);
+  assert.match(html,/createStageMenuFromGoals\(stageMeta\?\.goals,DEFAULT_DISHES\)/);
+  assert.doesNotMatch(html,/localStorage\.setItem\(["']neverfade-publish-password/);
+  assert.doesNotMatch(html,/localStorage\.getItem\(["']neverfade-publish-password/);
+});
