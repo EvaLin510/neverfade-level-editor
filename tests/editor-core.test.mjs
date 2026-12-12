@@ -59,6 +59,19 @@ test("unsupported active menu items are rejected before publication",()=>{
   assert.throws(()=>buildDeliveryMenuConfig([{name:"神秘料理",target:1,price:99,recipe:[]}]),/尚未對應遊戲內建品項/);
 });
 
+test("camp and all 20 stage presets expose explicit editor-controlled player spawn points",()=>{
+  const world=JSON.parse(fs.readFileSync(new URL("../data/default-world.json",import.meta.url),"utf8"));
+  assert.equal(world.camp.width,800);
+  const campSpawn=world.camp.objects.find(object=>object.type==="spawn");
+  assert.deepEqual([campSpawn.x+campSpawn.w/2,campSpawn.y+campSpawn.h],[600,340]);
+  assert.equal(world.stages.length,20);
+  for(const stage of world.stages){
+    const spawn=stage.objects.find(object=>object.type==="spawn");
+    assert.ok(spawn,stage.id+" must have an explicit spawn object");
+    assert.deepEqual([spawn.x+spawn.w/2,spawn.y+spawn.h],[600,340],stage.id+" keeps the existing spawn location until edited");
+  }
+});
+
 test("editor stores menus per preset and never persists the publisher password",()=>{
   const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
   assert.match(html,/<script type="module">/);
