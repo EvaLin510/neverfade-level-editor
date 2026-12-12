@@ -6,7 +6,9 @@ import {
   mergeMenuTargetsIntoGoals,
   calculateDeliveryStarThresholds,
   buildDeliveryMenuConfig,
-  getDishRuntimeItemId
+  getDishRuntimeItemId,
+  snapObjectToLand,
+  normalizeObjectsToLand
 } from "../src/editor-core.mjs";
 
 test("a delivery stage menu starts from that stage's exact objective counts",()=>{
