@@ -653,7 +653,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 55,
+      "nodeHp": 1
     },
     {
       "id": "s1_2",
@@ -1008,7 +1011,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 55,
+      "nodeHp": 1
     },
     {
       "id": "s1_3",
@@ -1361,7 +1367,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 55,
+      "nodeHp": 1
     },
     {
       "id": "s1_4",
@@ -1718,7 +1727,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 55,
+      "nodeHp": 1
     },
     {
       "id": "s1_5",
@@ -2071,7 +2083,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 55,
+      "nodeHp": 1
     },
     {
       "id": "s2_1",
@@ -2424,7 +2439,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 50,
+      "nodeHp": 2
     },
     {
       "id": "s2_2",
@@ -2777,7 +2795,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 50,
+      "nodeHp": 2
     },
     {
       "id": "s2_3",
@@ -3130,7 +3151,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 50,
+      "nodeHp": 2
     },
     {
       "id": "s2_4",
@@ -3487,7 +3511,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 50,
+      "nodeHp": 2
     },
     {
       "id": "s2_5",
@@ -3840,7 +3867,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 50,
+      "nodeHp": 2
     },
     {
       "id": "s3_1",
@@ -4193,7 +4223,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 45,
+      "nodeHp": 3
     },
     {
       "id": "s3_2",
@@ -4546,7 +4579,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 45,
+      "nodeHp": 3
     },
     {
       "id": "s3_3",
@@ -4899,7 +4935,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 45,
+      "nodeHp": 3
     },
     {
       "id": "s3_4",
@@ -5256,7 +5295,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 45,
+      "nodeHp": 3
     },
     {
       "id": "s3_5",
@@ -5609,7 +5651,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 45,
+      "nodeHp": 3
     },
     {
       "id": "s4_1",
@@ -5962,7 +6007,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 40,
+      "nodeHp": 4
     },
     {
       "id": "s4_2",
@@ -6315,7 +6363,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 40,
+      "nodeHp": 4
     },
     {
       "id": "s4_3",
@@ -6668,7 +6719,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 40,
+      "nodeHp": 4
     },
     {
       "id": "s4_4",
@@ -7025,7 +7079,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 40,
+      "nodeHp": 4
     },
     {
       "id": "s4_5",
@@ -7378,7 +7435,10 @@
           "h": 32,
           "label": "玩家出生點"
         }
-      ]
+      ],
+      "enemyWaveIntervalSec": 90,
+      "nodeRespawnSec": 40,
+      "nodeHp": 4
     }
   ]
 }
