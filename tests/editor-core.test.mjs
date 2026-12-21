@@ -369,9 +369,10 @@ test("editor exposes add controls for gathering nodes and monsters plus product 
 
 test("catalog visuals expose customizable ingredient colors and one-character glyphs",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
- assert.match(html,/type="color" title="原料／採集點顏色"/);
- assert.match(html,/maxlength="1" title="圖案單字縮寫"/);
- assert.match(html,/ingredient\?\.color/);
+ assert.match(html,/原料顏色（HEX）/);
+ assert.match(html,/原料圖示（單一中文字）/);
+ assert.match(html,/ingredient\.color=prompt/);
+ assert.match(html,/ingredient\.glyph=/);
 });
 test("monster visuals expose configurable color and size and product smoke toggle",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
