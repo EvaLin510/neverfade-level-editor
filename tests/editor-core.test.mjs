@@ -366,3 +366,22 @@ test("editor exposes add controls for gathering nodes and monsters plus product 
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
  assert.match(html,/新增採集點/);assert.match(html,/新增怪物/);assert.match(html,/data-k="weight"/);assert.match(html,/data-node-enabled/);assert.match(html,/data-monster-enabled/);
 });
+
+test("catalog visuals expose customizable ingredient colors and one-character glyphs",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/type="color" title="原料／採集點顏色"/);
+ assert.match(html,/maxlength="1" title="圖案單字縮寫"/);
+ assert.match(html,/ingredient\?\.color/);
+});
+test("monster visuals expose configurable color and size and product smoke toggle",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/怪物顏色（HEX）/);
+ assert.match(html,/怪物顯示尺寸（px，16–128）/);
+ assert.match(html,/成品冒煙效果/);
+ assert.match(html,/data-k="smoke"/);
+});
+test("catalog data has stable color and glyph defaults for all ingredients and visual defaults for monsters",()=>{
+ const catalog=JSON.parse(fs.readFileSync(new URL("../data/game-content.json",import.meta.url),"utf8"));
+ assert.ok(catalog.ingredients.every(x=>/^#[0-9a-f]{6}$/i.test(x.color)&&Array.from(x.glyph).length===1));
+ assert.ok(catalog.monsters.every(x=>/^#[0-9a-f]{6}$/i.test(x.color)&&x.size>=16&&x.size<=128));
+});
