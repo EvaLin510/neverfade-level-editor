@@ -412,3 +412,33 @@ test("monster catalog supports inline drop ingredient and percentage editing",()
  assert.match(html,/data-monster-drop-rate/);
  assert.match(html,/Math\.max\(0,Math\.min\(100,Number\(x\.value\)\|\|0\)\)\/100/);
 });
+
+test("resource inspector exposes random and disabled collection modes",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/value="__random__"/);
+ assert.match(html,/隨機生成（本關啟用的採集點種類）/);
+ assert.match(html,/value="__disabled__"/);
+ assert.match(html,/關閉採集點（保留位置、不產出）/);
+ assert.match(html,/o\.nodeTypeId=\$\('objNodeType'\)\.value/);
+});
+test("right inspector uses collapsible sections and batch export explains the repository destination",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/<details class="section" open><summary><h3>選取物件/);
+ assert.match(html,/<details class="section"><summary><h3>採集點總覽/);
+ assert.match(html,/將裡面的 <code>published\/<\/code> 資料夾整個上傳到/);
+ assert.match(html,/neverfade-level-editor\//);
+});
+
+test("published resource spawn spots retain the selected resource mode",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/resourceTypeId:o\.nodeTypeId\|\|'__random__'/);
+});
+
+test("monster activity range inspector supports specific, random, and disabled monster modes",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/id="objRangeMonsterType"/);
+ assert.match(html,/隨機生成（本關啟用的怪物種類）/);
+ assert.match(html,/關閉怪物（保留活動範圍、不產出）/);
+ assert.match(html,/o\.monsterTypeId=\$\('objRangeMonsterType'\)\.value/);
+ assert.match(html,/monsterTypeId:o\.monsterTypeId\|\|'__random__'/);
+});
