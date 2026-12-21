@@ -1,3 +1,13 @@
+
+export function analyzeIngredientAvailability(dishes=[],stageMeta={},catalog={}) {
+ const ingredients=catalog.ingredients||[],nodes=catalog.collection?.nodeTypes||[],monsters=catalog.monsters||[],activeMonsters=(stageMeta.enemies||[]).filter(x=>Number(x.count)>0),needs=new Map();
+ for(const dish of dishes||[]){const servings=Math.max(0,Number(dish.target)||0)+Math.max(0,Number(dish.reserve)||0);if(!servings)continue;for(const row of dish.recipe||[]){const found=ingredients.find(x=>x.id===row.ingredient||x.name===row.ingredient),id=found?.id||String(row.ingredient||"");if(!id)continue;const v=needs.get(id)||{id,name:found?.name||row.ingredient,required:0,sources:[],expected:0};v.required+=Math.max(0,Number(row.qty)||0)*servings;needs.set(id,v)}}
+ const rows=[...needs.values()].map(v=>{for(const node of nodes){const configured=Number(stageMeta.nodes?.[node.id]??stageMeta.nodes?.[node.outputs?.[0]?.ingredient])||0;if(configured<=0)continue;for(const output of node.outputs||[]){if(output.ingredient!==v.id)continue;const expected=configured*Math.max(0,Number(output.qty)||0)*Math.max(1,Number(node.harvestsPerNode)||1);v.expected+=expected;v.sources.push({type:"採集點",name:node.name,count:configured,expected})}}
+ for(const entry of activeMonsters){const monster=monsters.find(x=>x.id===entry.id);if(!monster)continue;for(const drop of monster.drops||[]){if(drop.item!==v.id)continue;const expected=Number(entry.count||0)*Math.max(0,Number(drop.rate)||0)*(drop.item==="meat"?Math.max(1,Number(monster.meatYield)||1):1);v.expected+=expected;v.sources.push({type:"怪物",name:monster.name||monster.id,count:Number(entry.count)||0,rate:Number(drop.rate)||0,expected})}}
+ v.available=v.sources.length>0;v.sufficient=v.expected>=v.required;v.status=!v.available?"missing":v.sufficient?"sufficient":"possible-shortage";return v});
+ return {rows,missing:rows.filter(x=>x.status==="missing"),shortages:rows.filter(x=>x.status==="possible-shortage"),sufficient:rows.filter(x=>x.status==="sufficient")};
+}
+
 export const DEFAULT_INGREDIENTS = ["果實","草藥","礦石","獸肉","獸皮","魔晶","殘卷"];
 export const DEFAULT_DISHES = [
   {name:"烤雞",price:25,target:4,reserve:0,recipe:[{ingredient:"草藥",qty:1},{ingredient:"果實",qty:1},{ingredient:"獸肉",qty:2}]},
