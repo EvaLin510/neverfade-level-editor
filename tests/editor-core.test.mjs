@@ -367,17 +367,22 @@ test("editor exposes add controls for gathering nodes and monsters plus product 
  assert.match(html,/新增採集點/);assert.match(html,/新增怪物/);assert.match(html,/data-k="weight"/);assert.match(html,/data-node-enabled/);assert.match(html,/data-monster-enabled/);
 });
 
-test("catalog visuals expose customizable ingredient colors and one-character glyphs",()=>{
+test("collection and monster catalogs expose inline editable ingredient visuals and drop rates",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
- assert.match(html,/原料顏色（HEX）/);
- assert.match(html,/原料圖示（單一中文字）/);
- assert.match(html,/ingredient\.color=prompt/);
- assert.match(html,/ingredient\.glyph=/);
+ assert.match(html,/data-node-output-color/);
+ assert.match(html,/data-node-output-glyph/);
+ assert.match(html,/data-node-output-name/);
+ assert.match(html,/data-monster-color/);
+ assert.match(html,/data-monster-drop-item/);
+ assert.match(html,/data-monster-drop-rate/);
+ assert.match(html,/data-monster-drop-color/);
+ assert.match(html,/data-monster-drop-glyph/);
+ assert.match(html,/掉落機率（0–100%）/);
 });
-test("monster visuals expose configurable color and size and product smoke toggle",()=>{
+test("monster visuals expose inline color and size controls and product smoke toggle",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
- assert.match(html,/怪物顏色（HEX）/);
- assert.match(html,/怪物顯示尺寸（px，16–128）/);
+ assert.match(html,/data-monster-color/);
+ assert.match(html,/data-monster-size/);
  assert.match(html,/成品冒煙效果/);
  assert.match(html,/data-k="smoke"/);
 });
@@ -401,10 +406,9 @@ test("resource and monster catalog cards edit per-stage generation enablement an
  assert.match(html,/stageMeta\.nodes\[input\.dataset\.nodeCatalogCount\]=Math\.max\(0,Math\.floor\(Number\(input\.value\)\|\|0\)\)/);
  assert.match(html,/if\(count\)list\.push\(\{id,count\}\);stageMeta\.enemies=list/);
 });
-test("monster editor supports editing drop item IDs and percentage probabilities while preserving other monster stats",()=>{
+test("monster catalog supports inline drop ingredient and percentage editing",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
- assert.match(html,/掉落物原料 ID（留空結束）/);
- assert.match(html,/掉落機率（百分比 0–100）/);
- assert.match(html,/rate:ratePercent\/100/);
- assert.match(html,/const item=\{\.\.\.old,id:id\.trim\(\),name:name\.trim\(\),tier,color,size,drops\}/);
+ assert.match(html,/data-monster-drop-item/);
+ assert.match(html,/data-monster-drop-rate/);
+ assert.match(html,/Math\.max\(0,Math\.min\(100,Number\(x\.value\)\|\|0\)\)\/100/);
 });
