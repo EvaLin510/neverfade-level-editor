@@ -95,7 +95,7 @@ test("editor stores menus per preset and never persists the publisher password",
   const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
   assert.match(html,/<script type="module">/);
   assert.match(html,/ingredients:JSON\.parse\(JSON\.stringify\(ingredients\)\),dishes:JSON\.parse\(JSON\.stringify\(dishes\)\)/);
-  assert.match(html,/createStageMenuFromGoals\(stageMeta\?\.goals,DEFAULT_DISHES,stageMeta\?\.reserveGoals\)/);
+  assert.match(html,/createStageMenuFromGoals\(stageMeta\?\.goals,gameDishTemplates\(\),stageMeta\?\.reserveGoals\)/);
   assert.match(html,/const spawn=objects\.find\(o=>o\.type==='spawn'\)/);
   assert.match(html,/const spawnObject=objects\.find\(o=>o\.type==='spawn'\)/);
   assert.match(html,/playerSpawn=spawnObject\?\{x:Math\.round\(spawnObject\.x\+spawnObject\.w\/2\),y:Math\.round\(spawnObject\.y\+spawnObject\.h\)\}:null/);
