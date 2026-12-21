@@ -8,7 +8,10 @@ import {
   buildDeliveryMenuConfig,
   getDishRuntimeItemId,
   snapObjectToLand,
-  normalizeObjectsToLand
+  normalizeObjectsToLand,
+  duplicateStagePreset,
+  DEFAULT_INGREDIENTS,
+  DEFAULT_DISHES
 } from "../src/editor-core.mjs";
 
 test("a delivery stage menu starts from that stage's exact objective counts",()=>{
@@ -137,4 +140,44 @@ test("an object intersecting a platform attaches to that platform instead of the
     {id:"ledge",type:"platform",x:500,y:304,w:140,h:14}
   ];
   assert.equal(snapObjectToLand({type:"resource",x:600,y:284,w:48,h:48},land).y,256);
+});
+
+
+test("the editor default catalog matches the current game ingredients and food recipes",()=>{
+  const catalog=JSON.parse(fs.readFileSync(new URL("../data/game-content.json",import.meta.url),"utf8"));
+  assert.deepEqual(catalog.ingredients.map(item=>item.name),DEFAULT_INGREDIENTS);
+  assert.deepEqual(catalog.dishes.map(item=>[item.id,item.deliveryValue,item.recipe.map(row=>[row.name,row.qty])]),[
+    ["stewed_chicken",25,[["草藥",1],["果實",1],["獸肉",2]]],
+    ["roast_pork",50,[["草藥",1],["果實",2],["獸肉",4]]],
+    ["roast_beef",75,[["草藥",2],["果實",1],["獸肉",6]]]
+  ]);
+  assert.equal(catalog.collection.candidatePoints.length,13);
+  assert.ok(catalog.ingredients.some(item=>item.id==="meat"&&item.source==="怪物掉落"));
+});
+
+test("duplicating a stage copies its complete editable state without shared references",()=>{
+  const source={stage:{id:"s1_1",name:"關卡1",width:1200,height:544,gridSize:32,config:{timeSec:480,goals:{roast_pork:2},nodes:{berry:4}}},objects:[{id:1,type:"platform",x:0,y:340,w:1200,h:70},{id:2,type:"resource",x:200,y:292,w:48,h:48}],ingredients:["果實","草藥"],dishes:[{name:"烤豬",price:50,target:2,reserve:1,recipe:[{ingredient:"果實",qty:2}]}]};
+  const copy=duplicateStagePreset(source,"copy_1","關卡1（複製）");
+  assert.equal(copy.stage.id,"copy_1");
+  assert.equal(copy.stage.name,"關卡1（複製）");
+  assert.deepEqual(copy.stage.config,source.stage.config);
+  assert.deepEqual(copy.objects,source.objects);
+  assert.deepEqual(copy.ingredients,source.ingredients);
+  assert.deepEqual(copy.dishes,source.dishes);
+  copy.stage.config.nodes.berry=99;
+  copy.objects[1].x=999;
+  copy.dishes[0].recipe[0].qty=9;
+  assert.equal(source.stage.config.nodes.berry,4);
+  assert.equal(source.objects[1].x,200);
+  assert.equal(source.dishes[0].recipe[0].qty,2);
+  assert.throws(()=>duplicateStagePreset({stage:{},objects:null},"copy_2"),/資料不完整/);
+});
+
+test("the editor exposes full-stage duplication and loads the game catalog",()=>{
+  assert.match(html,/id="duplicateBtn"/);
+  assert.match(html,/function duplicateCurrentStage\(\)/);
+  assert.match(html,/duplicateStagePreset\(source,id,/);
+  assert.match(html,/fetch\('\.\/data\/game-content\.json'\)/);
+  assert.match(html,/migratePresetCatalog\(preset,key\)/);
+  assert.match(html,/採集點候選位置/);
 });
