@@ -13,7 +13,8 @@ import {
   DEFAULT_INGREDIENTS,
   DEFAULT_DISHES,
   DEFAULT_PLAYER_JUMP_HEIGHT,
-  JUMP_GUIDE_MULTIPLIERS,
+  JUMP_GUIDE_STEP_MULTIPLIER,
+  getJumpGuideBaseY,
   getJumpGuideLines,
   snapYToJumpGuide
 } from "../src/editor-core.mjs";
@@ -188,19 +189,24 @@ test("the editor exposes full-stage duplication and loads the game catalog",()=>
 });
 
 
-test("jump reference guides mark 0.5x through 2.5x of the game's 72px jump height",()=>{
+test("jump guides start at camp ground and extend upward every 0.5x to the canvas top",()=>{
   assert.equal(DEFAULT_PLAYER_JUMP_HEIGHT,72);
-  assert.deepEqual(JUMP_GUIDE_MULTIPLIERS,[0.5,1,1.5,2,2.5]);
-  assert.deepEqual(getJumpGuideLines(544).map(line=>[line.multiplier,line.height,line.y]),[
-    [0.5,36,501],[1,72,465],[1.5,108,429],[2,144,393],[2.5,180,357]
+  assert.equal(JUMP_GUIDE_STEP_MULTIPLIER,0.5);
+  const camp=[{id:"ground",type:"platform",x:0,y:340,w:800,h:70,label:"營地主地面"}];
+  const baseline=getJumpGuideBaseY(camp,544);
+  assert.equal(baseline,340);
+  assert.deepEqual(getJumpGuideLines(544,72,baseline).map(line=>[line.multiplier,line.height,line.y]),[
+    [0.5,36,304],[1,72,268],[1.5,108,232],[2,144,196],[2.5,180,160],
+    [3,216,124],[3.5,252,88],[4,288,52],[4.5,324,16]
   ]);
-  assert.equal(getJumpGuideLines(120,72).length,3);
+  assert.equal(getJumpGuideLines(544,72,baseline).at(-1).y,16);
+  assert.equal(getJumpGuideLines(120,72,60).at(-1).y,6);
 });
 
 test("jump guide snapping only engages inside the configured tolerance",()=>{
-  assert.deepEqual(snapYToJumpGuide(468,544,72,10),{y:465,delta:-3,snapped:true,multiplier:1});
-  assert.deepEqual(snapYToJumpGuide(480,544,72,10),{y:480,delta:0,snapped:false});
-  assert.deepEqual(snapYToJumpGuide(501,544,72,0),{y:501,delta:0,snapped:true,multiplier:0.5});
+  assert.deepEqual(snapYToJumpGuide(304,544,72,10,340),{y:304,delta:0,snapped:true,multiplier:0.5});
+  assert.deepEqual(snapYToJumpGuide(320,544,72,10,340),{y:320,delta:0,snapped:false});
+  assert.deepEqual(snapYToJumpGuide(304,544,72,0,340),{y:304,delta:0,snapped:true,multiplier:0.5});
 });
 
 test("the editor exposes selected-part duplication and configurable jump guides",()=>{

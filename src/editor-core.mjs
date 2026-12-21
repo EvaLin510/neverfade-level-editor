@@ -127,15 +127,27 @@ export function duplicateStagePreset(preset, newId, newName) {
 
 
 export const DEFAULT_PLAYER_JUMP_HEIGHT = 72;
-export const JUMP_GUIDE_MULTIPLIERS = [0.5,1,1.5,2,2.5];
-export function getJumpGuideLines(stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_HEIGHT, floorInset=7) {
-  const height=Math.max(1,Number(jumpHeight)||DEFAULT_PLAYER_JUMP_HEIGHT);
-  const floorY=Math.max(0,Number(stageHeight)-Math.max(0,Number(floorInset)||0));
-  return JUMP_GUIDE_MULTIPLIERS.map(multiplier=>({multiplier,height:height*multiplier,y:Math.round(floorY-height*multiplier)})).filter(line=>line.y>=0);
+export const JUMP_GUIDE_STEP_MULTIPLIER = 0.5;
+export function getJumpGuideBaseY(objects=[], stageHeight=544) {
+  const ground=objects.filter(object=>isLandObject(object)&&(
+    object.id==="ground" || /營地主地面|主地面/.test(String(object.label||""))
+  )).sort((a,b)=>(Number(b.w)||0)-(Number(a.w)||0))[0];
+  if(ground) return Math.max(0,Number(ground.y)||0);
+  const widest=objects.filter(isLandObject).sort((a,b)=>(Number(b.w)||0)-(Number(a.w)||0))[0];
+  return widest ? Math.max(0,Number(widest.y)||0) : Math.max(0,Number(stageHeight)-7);
 }
-export function snapYToJumpGuide(y, stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_HEIGHT, tolerance=10) {
+export function getJumpGuideLines(stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_HEIGHT, baselineY=Math.max(0,Number(stageHeight)-7)) {
+  const height=Math.max(1,Number(jumpHeight)||DEFAULT_PLAYER_JUMP_HEIGHT);
+  const floorY=Math.max(0,Number(baselineY)||0);
+  const maxSteps=Math.floor(floorY/(height*JUMP_GUIDE_STEP_MULTIPLIER));
+  return Array.from({length:maxSteps},(_,index)=>{
+    const multiplier=(index+1)*JUMP_GUIDE_STEP_MULTIPLIER;
+    return {multiplier,height:height*multiplier,y:Math.round(floorY-height*multiplier)};
+  }).filter(line=>line.y>=0);
+}
+export function snapYToJumpGuide(y, stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_HEIGHT, tolerance=10, baselineY=Math.max(0,Number(stageHeight)-7)) {
   const current=Number(y)||0;
-  const nearest=getJumpGuideLines(stageHeight,jumpHeight).sort((a,b)=>Math.abs(a.y-current)-Math.abs(b.y-current))[0];
+  const nearest=getJumpGuideLines(stageHeight,jumpHeight,baselineY).sort((a,b)=>Math.abs(a.y-current)-Math.abs(b.y-current))[0];
   if(!nearest || Math.abs(nearest.y-current)>Math.max(0,Number(tolerance)||0)) return {y:current,delta:0,snapped:false};
   return {y:nearest.y,delta:nearest.y-current,snapped:true,multiplier:nearest.multiplier};
 }
