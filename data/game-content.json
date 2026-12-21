@@ -3,7 +3,7 @@
   "source": {
     "repository": "EvaLin510/wilderness-survival-2d",
     "file": "data/balance.json",
-    "commit": "4b1dec9246f500069265ceaa355b636bb550beb9",
+    "commit": "5fb2cf8d35ccc621303ca32ee31c7007576dfd31",
     "importedAt": "2026-12-21",
     "blobSha": "c989e0932ccc13f73ab7e08bfeea21a9f2ec6105"
   },
@@ -224,7 +224,7 @@
             "qty": 1
           }
         ],
-        "harvestsPerNode": 1
+        "harvestsPerNode": 0
       },
       {
         "id": "herb",
@@ -235,7 +235,7 @@
             "qty": 1
           }
         ],
-        "harvestsPerNode": 1
+        "harvestsPerNode": 0
       },
       {
         "id": "ore",
@@ -246,7 +246,7 @@
             "qty": 1
           }
         ],
-        "harvestsPerNode": 1
+        "harvestsPerNode": 0
       }
     ]
   },
