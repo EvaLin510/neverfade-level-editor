@@ -101,73 +101,78 @@ $('lockAspectRatio').onchange=()=>{o.lockAspectRatio=$('lockAspectRatio').checke
 $('groundAlign').onclick=()=>{const snapped=snapObjectToLand(o,objects);if(!snapped){toast('物件下方沒有可支撐的土地');return}o.y=snapped.y;render();const target=objects.find(p=>isLandObject(p)&&o.x+o.w/2>=p.x&&o.x+o.w/2<=p.x+p.w&&p.y===o.y+o.h);toast('已貼齊 '+(target?.label||def(target?.type||'platform')[2]))};
 if(moving){[['endX','endX'],['endY','endY'],['speed','speed'],['dwell','dwell']].forEach(([id,k])=>$(id).onchange=()=>{o[k]=+$(id).value||0;render()});$('moveMode').value=o.moveMode||'pingpong';$('moveMode').onchange=()=>{o.moveMode=$('moveMode').value;render()}}$('duplicate').onclick=duplicateSelectedObject;$('remove').onclick=()=>{objects=objects.filter(x=>x.id!==o.id);selected=null;render()}}
 
-function renderNodeCatalog(){const host=$('nodeCatalog');if(!host)return;const nodes=defaultWorld?.gameContent?.collection?.nodeTypes||[],ings=defaultWorld?.gameContent?.ingredients||[];host.innerHTML=nodes.map((n,i)=>'<div style="border-top:1px solid #e5e9ed;padding:6px 0"><b><span style="display:inline-block;background:'+(ings.find(x=>x.id===n.outputs?.[0]?.ingredient)?.color||'#629b56')+';color:white;border-radius:4px;padding:2px 6px;margin-right:5px">'+esc(ings.find(x=>x.id===n.outputs?.[0]?.ingredient)?.glyph||'採')+'</span>'+esc(n.name)+'</b><div class="hint">產出：'+(n.outputs||[]).map(o=>{const ing=ings.find(x=>x.id===o.ingredient);return '<span style="display:inline-block;background:'+(ing?.color||'#629b56')+';color:white;border-radius:3px;padding:1px 4px;margin:1px">'+esc(ing?.glyph||'採')+' '+esc(ing?.name||o.ingredient)+' ×'+o.qty+'</span>'}).join('、')+'</div><div class="hint">本關生成：<input type="checkbox" data-node-catalog-enabled="'+esc(n.id)+'" '+((Number(stageMeta?.nodes?.[n.id]??stageMeta?.nodes?.[n.outputs?.[0]?.ingredient])||0)>0?'checked':'')+'> <input type="number" min="0" step="1" aria-label="'+esc(n.name)+'本關生成數量" data-node-catalog-count="'+esc(n.id)+'" value="'+(Number(stageMeta?.nodes?.[n.id]??stageMeta?.nodes?.[n.outputs?.[0]?.ingredient])||0)+'" style="width:64px"></div><button class="btn" data-edit-node="'+i+'">編輯</button> <button class="btn" data-delete-node="'+i+'">刪除</button></div>').join('')||'<p class="hint">尚未建立採集點。</p>';host.querySelectorAll('[data-node-catalog-enabled]').forEach(input=>input.onchange=()=>{stageMeta=stageMeta||{nodes:{},enemies:[]};stageMeta.nodes=stageMeta.nodes||{};const id=input.dataset.nodeCatalogEnabled;stageMeta.nodes[id]=input.checked?Math.max(1,Number(stageMeta.nodes[id])||1):0;saveCurrentPreset();renderStageMeta();renderNodeCatalog();renderStageFeasibility()});host.querySelectorAll('[data-node-catalog-count]').forEach(input=>input.onchange=()=>{stageMeta=stageMeta||{nodes:{},enemies:[]};stageMeta.nodes=stageMeta.nodes||{};stageMeta.nodes[input.dataset.nodeCatalogCount]=Math.max(0,Math.floor(Number(input.value)||0));saveCurrentPreset();renderStageMeta();renderNodeCatalog();renderStageFeasibility()});host.querySelectorAll('[data-edit-node]').forEach(btn=>btn.onclick=()=>editNodeType(+btn.dataset.editNode));host.querySelectorAll('[data-delete-node]').forEach(btn=>btn.onclick=()=>{const n=nodes[+btn.dataset.deleteNode];if(!confirm('刪除採集點 '+n.name+'？'))return;nodes.splice(+btn.dataset.deleteNode,1);renderNodeCatalog();renderStageMeta();renderStageFeasibility();saveCurrentPreset()})}
-function editNodeType(index){
- const c=defaultWorld.gameContent,nodes=c.collection.nodeTypes,old=nodes[index];
- const name=prompt('採集點名稱',old?.name||'新採集點');if(!name)return;
- let outputs=(old?.outputs||[]).map(x=>({...x}));
- if(!old||confirm('要編輯此採集點的產出原料嗎？按「確定」逐項編輯，按「取消」保留原清單。')){
-  const edited=[];let i=0,more=true;
-  while(more){
-   const previous=outputs[i],item=prompt('產出原料 ID（留空結束）',previous?.ingredient||c.ingredients[0]?.id||'');if(!item)break;
-   let ingredient=c.ingredients.find(x=>x.id===item);
-   if(!ingredient){
-    const ingredientName=prompt('新增原料名稱',item);if(!ingredientName)break;
-    ingredient={id:item,name:ingredientName.trim(),type:'mat',stack:100,color:'#629b56',glyph:Array.from(ingredientName.trim())[0]||'料'};
-    c.ingredients.push(ingredient);
-   }else{
-    const ingredientName=prompt('原料名稱',ingredient.name);if(ingredientName)ingredient.name=ingredientName.trim();
-    ingredient.color=prompt('原料顏色（HEX）',ingredient.color||'#629b56')||ingredient.color||'#629b56';
-    ingredient.glyph=Array.from((prompt('原料圖示（單一中文字）',ingredient.glyph||ingredient.name.slice(0,1))||ingredient.glyph||'料').trim())[0]||'料';
-   }
-   const qty=Math.max(.01,Number(prompt('每次採集產量',previous?.qty||1))||1);
-   edited.push({ingredient:item,qty});i++;more=confirm('還要新增／編輯另一種產出原料嗎？');
-  }
-  if(edited.length)outputs=edited;
- }
- if(!outputs.length){alert('採集點至少需要一種產出原料');return}
- const id=old?.id||('node_'+Date.now().toString(36));
- const item={id,name:name.trim(),outputs,harvestsPerNode:Math.max(0,Number(prompt('每個採集點估算可採集次數（0＝可重生）',old?.harvestsPerNode??0))||0)};
- if(old)nodes[index]=item;else nodes.push(item);
- ingredients=c.ingredients.map(x=>x.name);
+function catalogChanged(){
+ ingredients=defaultWorld?.gameContent?.ingredients?.map(x=>x.name)||ingredients;
  renderNodeCatalog();renderMonsterCatalog();renderMenu();renderStageMeta();renderStageFeasibility();saveCurrentPreset();
 }
-
-function renderMonsterCatalog(){const host=$('monsterCatalog');if(!host)return;const monsters=defaultWorld?.gameContent?.monsters||[],ings=defaultWorld?.gameContent?.ingredients||[];host.innerHTML=monsters.map((m,i)=>'<div style="border-top:1px solid #e5e9ed;padding:6px 0"><b><span style="display:inline-block;background:'+(m.color||'#c45d5d')+';color:white;border-radius:50%;width:'+(m.size||32)+'px;height:'+(m.size||32)+'px;line-height:'+(m.size||32)+'px;text-align:center;vertical-align:middle;margin-right:5px">怪</span>T'+(m.tier||1)+' '+esc(m.name||m.id)+'</b><div class="hint">'+m.drops.map(x=>{const ing=ings.find(v=>v.id===x.item);return '<span style="display:inline-block;background:'+(ing?.color||'#629b56')+';color:white;border-radius:3px;padding:1px 4px;margin:1px">'+esc(ing?.glyph||'掉')+' '+esc(ing?.name||x.item)+' '+(x.rate*100).toFixed(1)+'%</span>'}).join('、')+'</div><div class="hint">本關生成：<input type="checkbox" data-monster-catalog-enabled="'+esc(m.id)+'" '+((Number((stageMeta?.enemies||[]).find(x=>x.id===m.id)?.count)||0)>0?'checked':'')+'> <input type="number" min="0" step="1" aria-label="'+esc(m.name||m.id)+'本關生成數量" data-monster-catalog-count="'+esc(m.id)+'" value="'+(Number((stageMeta?.enemies||[]).find(x=>x.id===m.id)?.count)||0)+'" style="width:64px"></div><button class="btn" data-edit-monster="'+i+'">編輯</button> <button class="btn" data-delete-monster="'+i+'">刪除</button></div>').join('')||'<p class="hint">尚未建立怪物。</p>';host.querySelectorAll('[data-monster-catalog-enabled]').forEach(input=>input.onchange=()=>{stageMeta=stageMeta||{nodes:{},enemies:[]};stageMeta.enemies=stageMeta.enemies||[];const id=input.dataset.monsterCatalogEnabled;let list=stageMeta.enemies.filter(x=>x.id!==id);if(input.checked)list.push({id,count:Math.max(1,Number(stageMeta.enemies.find(x=>x.id===id)?.count)||1)});stageMeta.enemies=list;saveCurrentPreset();renderStageMeta();renderMonsterCatalog();renderStageFeasibility()});host.querySelectorAll('[data-monster-catalog-count]').forEach(input=>input.onchange=()=>{stageMeta=stageMeta||{nodes:{},enemies:[]};stageMeta.enemies=stageMeta.enemies||[];const id=input.dataset.monsterCatalogCount,count=Math.max(0,Math.floor(Number(input.value)||0));let list=stageMeta.enemies.filter(x=>x.id!==id);if(count)list.push({id,count});stageMeta.enemies=list;saveCurrentPreset();renderStageMeta();renderMonsterCatalog();renderStageFeasibility()});host.querySelectorAll('[data-edit-monster]').forEach(btn=>btn.onclick=()=>editMonsterType(+btn.dataset.editMonster));host.querySelectorAll('[data-delete-monster]').forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.deleteMonster,m=monsters[i];if(!confirm('刪除怪物 '+m.id+'？'))return;monsters.splice(i,1);stageMeta.enemies=(stageMeta.enemies||[]).filter(x=>x.id!==m.id);renderMonsterCatalog();renderStageMeta();renderStageFeasibility();saveCurrentPreset()})}
-function editMonsterType(index){
- const c=defaultWorld.gameContent,monsters=c.monsters,old=monsters[index];
- const id=prompt('怪物 ID（英數、底線）',old?.id||'monster_'+(monsters.length+1));if(!id)return;
- const name=prompt('怪物名稱',old?.name||id);if(!name)return;
- const tier=Math.max(1,Number(prompt('階級 T',old?.tier||1))||1);
- let drops=(old?.drops||[]).map(x=>({...x}));
- if(confirm('要編輯這隻怪物的掉落物嗎？按「確定」逐項編輯，按「取消」保留原清單。')){
-  const edited=[];let i=0,more=true;
-  while(more){
-   const previous=drops[i],item=prompt('掉落物原料 ID（留空結束）',previous?.item||'');if(!item)break;
-   let ingredient=c.ingredients.find(x=>x.id===item);
-   if(!ingredient){
-    const ingredientName=prompt('新增原料名稱',previous?.itemName||item);if(!ingredientName)break;
-    ingredient={id:item,name:ingredientName.trim(),type:'mat',stack:100,color:'#629b56',glyph:Array.from(ingredientName.trim())[0]||'料'};
-    c.ingredients.push(ingredient);
-   }else{
-    const ingredientName=prompt('原料名稱',ingredient.name);if(ingredientName)ingredient.name=ingredientName.trim();
-    ingredient.color=prompt('原料顏色（HEX）',ingredient.color||'#629b56')||ingredient.color||'#629b56';
-    ingredient.glyph=Array.from((prompt('原料圖示（單一中文字）',ingredient.glyph||ingredient.name.slice(0,1))||ingredient.glyph||'料').trim())[0]||'料';
-   }
-   const ratePercent=Math.min(100,Math.max(0,Number(prompt('掉落機率（百分比 0–100）',((previous?.rate??0.1)*100).toFixed(1)))||0));
-   edited.push({...previous,item,itemName:ingredient.name,rate:ratePercent/100});i++;more=confirm('還要新增／編輯另一項掉落物嗎？');
-  }
-  drops=edited;
- }
- const color=prompt('怪物顏色（HEX）',old?.color||'#c45d5d')||old?.color||'#c45d5d';
- const size=Math.max(16,Math.min(128,Number(prompt('怪物顯示尺寸（px，16–128）',old?.size||32))||32));
- const item={...old,id:id.trim(),name:name.trim(),tier,color,size,drops};
- if(monsters.some((x,i)=>i!==index&&x.id===item.id)){alert('怪物 ID 已存在');return}
- if(old)monsters[index]=item;else monsters.push(item);
- ingredients=c.ingredients.map(x=>x.name);
- renderNodeCatalog();renderMonsterCatalog();renderMenu();renderStageMeta();renderStageFeasibility();saveCurrentPreset();
+function ensureCatalogIngredient(){
+ const c=defaultWorld.gameContent;
+ const id='material_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,5);
+ const item={id,name:'新原料',type:'mat',stack:100,color:'#629b56',glyph:'料'};
+ c.ingredients.push(item);return item;
 }
-
+function renderNodeCatalog(){
+ const host=$('nodeCatalog');if(!host)return;
+ const c=defaultWorld?.gameContent||{},nodes=c.collection?.nodeTypes||[],ings=c.ingredients||[];
+ const options=(selected)=>ings.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===selected?'selected':'')+'>'+esc(x.name)+'（'+esc(x.id)+'）</option>').join('');
+ host.innerHTML=nodes.map((n,i)=>'<div style="border:1px solid #e5e9ed;border-radius:8px;padding:9px;margin:8px 0">'+
+ '<div class="row" style="grid-template-columns:1fr auto;align-items:center"><label>採集點名稱</label><button class="btn" data-delete-node="'+i+'">刪除採集點</button></div>'+
+ '<input style="width:100%" aria-label="採集點名稱" data-node-name="'+i+'" value="'+esc(n.name||'')+'">'+
+ '<b style="display:block;margin-top:8px">產出原料（可直接修改顏色與中文字）</b>'+
+ (n.outputs||[]).map((o,j)=>{const ing=ings.find(x=>x.id===o.ingredient)||{};return '<div style="border-top:1px solid #edf0f2;padding:7px 0;margin-top:5px">'+
+ '<div class="row" style="grid-template-columns:1fr auto;align-items:center"><label>原料</label><button class="btn" data-node-output-delete="'+i+'" data-output-index="'+j+'">移除此產出</button></div>'+
+ '<select style="width:100%" data-node-output-ingredient="'+i+'" data-output-index="'+j+'">'+options(o.ingredient)+'</select>'+
+ '<div class="row" style="grid-template-columns:1fr 1fr;gap:8px"><label>原料名稱<input style="width:100%" data-node-output-name="'+i+'" data-output-index="'+j+'" value="'+esc(ing.name||'')+'"></label><label>每次採集產量<input type="number" min="0.01" step="0.1" style="width:100%" data-node-output-qty="'+i+'" data-output-index="'+j+'" value="'+(Number(o.qty)||1)+'"></label></div>'+
+ '<div class="row" style="grid-template-columns:70px 1fr;align-items:center"><label>顏色<input type="color" aria-label="原料顏色" data-node-output-color="'+i+'" data-output-index="'+j+'" value="'+(/^#[0-9a-f]{6}$/i.test(ing.color||'')?ing.color:'#629b56')+'"></label><label>顯示中文字（1 字）<input maxlength="1" style="width:100%" data-node-output-glyph="'+i+'" data-output-index="'+j+'" value="'+esc(ing.glyph||'料')+'"></label></div></div>'}).join('')+
+ '<button class="btn" data-node-output-add="'+i+'">＋新增產出原料</button>'+
+ '<label style="display:block;margin-top:8px">每個採集點估算可採集次數（0＝可重生）<input type="number" min="0" style="width:90px" data-node-harvests="'+i+'" value="'+(Number(n.harvestsPerNode)||0)+'"></label>'+
+ '<div class="hint" style="margin-top:8px">本關生成：<input type="checkbox" data-node-catalog-enabled="'+esc(n.id)+'" '+((Number(stageMeta?.nodes?.[n.id]??stageMeta?.nodes?.[n.outputs?.[0]?.ingredient])||0)>0?'checked':'')+'> 數量 <input type="number" min="0" step="1" aria-label="'+esc(n.name)+'本關生成數量" data-node-catalog-count="'+esc(n.id)+'" value="'+(Number(stageMeta?.nodes?.[n.id]??stageMeta?.nodes?.[n.outputs?.[0]?.ingredient])||0)+'" style="width:64px"></div></div>'
+ ).join('')||'<p class="hint">尚未建立採集點。</p>';
+ host.querySelectorAll('[data-node-name]').forEach(x=>x.onchange=()=>{nodes[+x.dataset.nodeName].name=x.value.trim();catalogChanged()});
+ host.querySelectorAll('[data-node-output-ingredient]').forEach(x=>x.onchange=()=>{const n=nodes[+x.dataset.nodeOutputIngredient],o=n.outputs[+x.dataset.outputIndex];o.ingredient=x.value;catalogChanged()});
+ host.querySelectorAll('[data-node-output-name]').forEach(x=>x.onchange=()=>{const o=nodes[+x.dataset.nodeOutputName].outputs[+x.dataset.outputIndex],ing=ings.find(v=>v.id===o.ingredient);if(ing)ing.name=x.value.trim();catalogChanged()});
+ host.querySelectorAll('[data-node-output-qty]').forEach(x=>x.onchange=()=>{nodes[+x.dataset.nodeOutputQty].outputs[+x.dataset.outputIndex].qty=Math.max(.01,Number(x.value)||.01);catalogChanged()});
+ host.querySelectorAll('[data-node-output-color]').forEach(x=>x.onchange=()=>{const o=nodes[+x.dataset.nodeOutputColor].outputs[+x.dataset.outputIndex],ing=ings.find(v=>v.id===o.ingredient);if(ing)ing.color=x.value;catalogChanged()});
+ host.querySelectorAll('[data-node-output-glyph]').forEach(x=>x.onchange=()=>{const o=nodes[+x.dataset.nodeOutputGlyph].outputs[+x.dataset.outputIndex],ing=ings.find(v=>v.id===o.ingredient);if(ing)ing.glyph=Array.from(x.value.trim())[0]||'料';catalogChanged()});
+ host.querySelectorAll('[data-node-harvests]').forEach(x=>x.onchange=()=>{nodes[+x.dataset.nodeHarvests].harvestsPerNode=Math.max(0,Math.floor(Number(x.value)||0));catalogChanged()});
+ host.querySelectorAll('[data-node-output-add]').forEach(x=>x.onclick=()=>{const ing=ensureCatalogIngredient();nodes[+x.dataset.nodeOutputAdd].outputs.push({ingredient:ing.id,qty:1});catalogChanged()});
+ host.querySelectorAll('[data-node-output-delete]').forEach(x=>x.onclick=()=>{const n=nodes[+x.dataset.nodeOutputDelete];n.outputs.splice(+x.dataset.outputIndex,1);if(!n.outputs.length){alert('採集點至少需要一種產出原料');n.outputs.push({ingredient:ensureCatalogIngredient().id,qty:1})}catalogChanged()});
+ host.querySelectorAll('[data-node-catalog-enabled]').forEach(input=>input.onchange=()=>{stageMeta=stageMeta||{nodes:{},enemies:[]};stageMeta.nodes=stageMeta.nodes||{};const id=input.dataset.nodeCatalogEnabled;stageMeta.nodes[id]=input.checked?Math.max(1,Number(stageMeta.nodes[id])||1):0;saveCurrentPreset();renderStageMeta();renderNodeCatalog();renderStageFeasibility()});
+ host.querySelectorAll('[data-node-catalog-count]').forEach(input=>input.onchange=()=>{stageMeta=stageMeta||{nodes:{},enemies:[]};stageMeta.nodes=stageMeta.nodes||{};stageMeta.nodes[input.dataset.nodeCatalogCount]=Math.max(0,Math.floor(Number(input.value)||0));saveCurrentPreset();renderStageMeta();renderNodeCatalog();renderStageFeasibility()});
+ host.querySelectorAll('[data-delete-node]').forEach(btn=>btn.onclick=()=>{const n=nodes[+btn.dataset.deleteNode];if(!confirm('刪除採集點 '+n.name+'？'))return;nodes.splice(+btn.dataset.deleteNode,1);catalogChanged()});
+}
+function renderMonsterCatalog(){
+ const host=$('monsterCatalog');if(!host)return;
+ const c=defaultWorld?.gameContent||{},monsters=c.monsters||[],ings=c.ingredients||[];
+ const options=(selected)=>ings.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===selected?'selected':'')+'>'+esc(x.name)+'（'+esc(x.id)+'）</option>').join('');
+ host.innerHTML=monsters.map((m,i)=>'<div style="border:1px solid #e5e9ed;border-radius:8px;padding:9px;margin:8px 0">'+
+ '<div class="row" style="grid-template-columns:1fr auto;align-items:center"><b>怪物設定</b><button class="btn" data-delete-monster="'+i+'">刪除怪物</button></div>'+
+ '<div class="row" style="grid-template-columns:1fr 1fr;gap:8px"><label>怪物 ID<input style="width:100%" data-monster-id="'+i+'" value="'+esc(m.id)+'"></label><label>怪物名稱<input style="width:100%" data-monster-name="'+i+'" value="'+esc(m.name||'')+'"></label></div>'+
+ '<div class="row" style="grid-template-columns:70px 1fr 1fr;gap:8px;align-items:end"><label>顏色<input type="color" aria-label="怪物顏色" data-monster-color="'+i+'" value="'+(/^#[0-9a-f]{6}$/i.test(m.color||'')?m.color:'#c45d5d')+'"></label><label>顯示尺寸（px）<input type="number" min="16" max="128" style="width:100%" data-monster-size="'+i+'" value="'+(Number(m.size)||32)+'"></label><label>階級 T<input type="number" min="1" style="width:100%" data-monster-tier="'+i+'" value="'+(Number(m.tier)||1)+'"></label></div>'+
+ '<b style="display:block;margin-top:8px">掉落物與掉落機率（百分比）</b>'+
+ (m.drops||[]).map((d,j)=>{const ing=ings.find(x=>x.id===d.item)||{};return '<div style="border-top:1px solid #edf0f2;padding:7px 0;margin-top:5px"><div class="row" style="grid-template-columns:1fr auto;align-items:center"><label>掉落原料</label><button class="btn" data-monster-drop-delete="'+i+'" data-drop-index="'+j+'">移除</button></div>'+
+ '<select style="width:100%" data-monster-drop-item="'+i+'" data-drop-index="'+j+'">'+options(d.item)+'</select>'+
+ '<div class="row" style="grid-template-columns:1fr 1fr;gap:8px"><label>原料名稱<input style="width:100%" data-monster-drop-name="'+i+'" data-drop-index="'+j+'" value="'+esc(ing.name||d.itemName||'')+'"></label><label>掉落機率（0–100%）<input type="number" min="0" max="100" step="0.1" style="width:100%" data-monster-drop-rate="'+i+'" data-drop-index="'+j+'" value="'+(Math.max(0,Math.min(100,Number(d.rate)||0))*100).toFixed(1)+'"></label></div>'+
+ '<div class="row" style="grid-template-columns:70px 1fr;align-items:center"><label>原料顏色<input type="color" data-monster-drop-color="'+i+'" data-drop-index="'+j+'" value="'+(/^#[0-9a-f]{6}$/i.test(ing.color||'')?ing.color:'#629b56')+'"></label><label>顯示中文字（1 字）<input maxlength="1" style="width:100%" data-monster-drop-glyph="'+i+'" data-drop-index="'+j+'" value="'+esc(ing.glyph||'料')+'"></label></div></div>'}).join('')+
+ '<button class="btn" data-monster-drop-add="'+i+'">＋新增掉落物</button>'+
+ '<div class="hint" style="margin-top:8px">本關生成：<input type="checkbox" data-monster-catalog-enabled="'+esc(m.id)+'" '+((Number((stageMeta?.enemies||[]).find(x=>x.id===m.id)?.count)||0)>0?'checked':'')+'> 數量 <input type="number" min="0" step="1" aria-label="'+esc(m.name||m.id)+'本關生成數量" data-monster-catalog-count="'+esc(m.id)+'" value="'+(Number((stageMeta?.enemies||[]).find(x=>x.id===m.id)?.count)||0)+'" style="width:64px"></div></div>'
+ ).join('')||'<p class="hint">尚未建立怪物。</p>';
+ host.querySelectorAll('[data-monster-id]').forEach(x=>x.onchange=()=>{const m=monsters[+x.dataset.monsterId],id=x.value.trim();if(monsters.some((v,k)=>k!==+x.dataset.monsterId&&v.id===id)){alert('怪物 ID 已存在');x.value=m.id;return}const old=m.id;m.id=id;stageMeta.enemies=(stageMeta.enemies||[]).map(e=>e.id===old?{...e,id}:e);catalogChanged()});
+ host.querySelectorAll('[data-monster-name]').forEach(x=>x.onchange=()=>{monsters[+x.dataset.monsterName].name=x.value.trim();catalogChanged()});
+ host.querySelectorAll('[data-monster-color]').forEach(x=>x.onchange=()=>{monsters[+x.dataset.monsterColor].color=x.value;catalogChanged()});
+ host.querySelectorAll('[data-monster-size]').forEach(x=>x.onchange=()=>{monsters[+x.dataset.monsterSize].size=Math.max(16,Math.min(128,Number(x.value)||32));catalogChanged()});
+ host.querySelectorAll('[data-monster-tier]').forEach(x=>x.onchange=()=>{monsters[+x.dataset.monsterTier].tier=Math.max(1,Number(x.value)||1);catalogChanged()});
+ host.querySelectorAll('[data-monster-drop-item]').forEach(x=>x.onchange=()=>{monsters[+x.dataset.monsterDropItem].drops[+x.dataset.dropIndex].item=x.value;catalogChanged()});
+ host.querySelectorAll('[data-monster-drop-name]').forEach(x=>x.onchange=()=>{const d=monsters[+x.dataset.monsterDropName].drops[+x.dataset.dropIndex],ing=ings.find(v=>v.id===d.item);if(ing)ing.name=x.value.trim();d.itemName=x.value.trim();catalogChanged()});
+ host.querySelectorAll('[data-monster-drop-rate]').forEach(x=>x.onchange=()=>{monsters[+x.dataset.monsterDropRate].drops[+x.dataset.dropIndex].rate=Math.max(0,Math.min(100,Number(x.value)||0))/100;catalogChanged()});
+ host.querySelectorAll('[data-monster-drop-color]').forEach(x=>x.onchange=()=>{const d=monsters[+x.dataset.monsterDropColor].drops[+x.dataset.dropIndex],ing=ings.find(v=>v.id===d.item);if(ing)ing.color=x.value;catalogChanged()});
+ host.querySelectorAll('[data-monster-drop-glyph]').forEach(x=>x.onchange=()=>{const d=monsters[+x.dataset.monsterDropGlyph].drops[+x.dataset.dropIndex],ing=ings.find(v=>v.id===d.item);if(ing)ing.glyph=Array.from(x.value.trim())[0]||'料';catalogChanged()});
+ host.querySelectorAll('[data-monster-drop-add]').forEach(x=>x.onclick=()=>{const ing=ensureCatalogIngredient();monsters[+x.dataset.monsterDropAdd].drops.push({item:ing.id,itemName:ing.name,rate:.1});catalogChanged()});
+ host.querySelectorAll('[data-monster-drop-delete]').forEach(x=>x.onclick=()=>{monsters[+x.dataset.monsterDropDelete].drops.splice(+x.dataset.dropIndex,1);catalogChanged()});
+ host.querySelectorAll('[data-monster-catalog-enabled]').forEach(input=>input.onchange=()=>{stageMeta=stageMeta||{nodes:{},enemies:[]};stageMeta.enemies=stageMeta.enemies||[];const id=input.dataset.monsterCatalogEnabled;let list=stageMeta.enemies.filter(x=>x.id!==id);if(input.checked)list.push({id,count:Math.max(1,Number(stageMeta.enemies.find(x=>x.id===id)?.count)||1)});stageMeta.enemies=list;saveCurrentPreset();renderStageMeta();renderMonsterCatalog();renderStageFeasibility()});
+ host.querySelectorAll('[data-monster-catalog-count]').forEach(input=>input.onchange=()=>{stageMeta=stageMeta||{nodes:{},enemies:[]};stageMeta.enemies=stageMeta.enemies||[];const id=input.dataset.monsterCatalogCount,count=Math.max(0,Math.floor(Number(input.value)||0));let list=stageMeta.enemies.filter(x=>x.id!==id);if(count)list.push({id,count});stageMeta.enemies=list;saveCurrentPreset();renderStageMeta();renderMonsterCatalog();renderStageFeasibility()});
+ host.querySelectorAll('[data-delete-monster]').forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.deleteMonster,m=monsters[i];if(!confirm('刪除怪物 '+m.id+'？'))return;monsters.splice(i,1);stageMeta.enemies=(stageMeta.enemies||[]).filter(x=>x.id!==m.id);catalogChanged()});
+}
 function renderIngredients(){
  // 原料名稱與視覺屬性由採集點／怪物的產出編輯器共用維護；此處保留舊呼叫相容。
  ingredients=defaultWorld?.gameContent?.ingredients?.map(x=>x.name)||ingredients;
