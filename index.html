@@ -165,8 +165,42 @@ const enemies=$('metaEnemies');if(enemies)enemies.onchange=()=>{try{stageMeta.en
 const stations=$('metaStations');if(stations)stations.onchange=()=>{try{stageMeta.processingStations=JSON.parse(stations.value);saveCurrentPreset();toast('加工台配置已更新')}catch(e){alert('加工台 JSON 格式錯誤：'+e.message)}};
 }
 function activatePreset(key){if(!defaultWorld)return;saveCurrentPreset();currentPreset=key;let preset=workingPresets[key];if(!preset){if(key==='camp:camp'){preset={stage:{id:'camp',name:'營地',width:defaultWorld.camp.width||defaultWorld.map.width,height:defaultWorld.map.height,gridSize:defaultWorld.map.gridSize,config:null},objects:defaultWorld.camp.objects};}else{const source=defaultWorld.stages.find(s=>s.id===key.slice(6));if(!source)return;preset={stage:{id:source.id,name:source.name,width:defaultWorld.map.width,height:defaultWorld.map.height,gridSize:defaultWorld.map.gridSize,config:{timeSec:source.timeSec,goals:source.goals,nodes:source.nodes,enemies:source.enemies,processingStations:source.processingStations,deliveryBox:source.deliveryBox,deliveryStarThresholds:source.deliveryStarThresholds,starThresholdMode:'auto'}},objects:source.objects};}workingPresets[key]=JSON.parse(JSON.stringify(preset));}const st=preset.stage||{};$('stageId').value=st.id||'camp';$('stageName').value=st.name||st.id||'未命名';$('mapW').value=st.width||1200;$('mapH').value=st.height||544;$('gridSize').value=st.gridSize||32;stageMeta=st.config?JSON.parse(JSON.stringify(st.config)):null;migratePresetCatalog(preset,key);ingredients=Array.isArray(preset.ingredients)?JSON.parse(JSON.stringify(preset.ingredients)):gameIngredientNames();dishes=Array.isArray(preset.dishes)?JSON.parse(JSON.stringify(preset.dishes)):key==='camp:camp'?[]:createStageMenuFromGoals(stageMeta?.goals,gameDishTemplates(),stageMeta?.reserveGoals);objects=(preset.objects||[]).map(o=>({...o,id:nextId++}));const grounded=normalizeObjectsToLand(objects);objects=grounded.objects;selected=null;preview=false;hasActivePreset=true;saveCurrentPreset();$('previewBtn').textContent='▶ 預覽平台移動';renderPresetSelector();renderStageMeta();render();if(grounded.invalid.length)toast('有 '+grounded.invalid.length+' 個物件找不到土地支撐，請檢查地圖');}
-$('presetSelect').onchange=()=>activatePreset($('presetSelect').value);$('duplicateBtn').onclick=duplicateCurrentStage;
-async function initializeEditor(){try{const [res,catalogRes]=await Promise.all([fetch('./data/default-world.json'),fetch('./data/game-content.json')]);if(!res.ok)throw Error('World HTTP '+res.status);if(!catalogRes.ok)throw Error('Game catalog HTTP '+catalogRes.status);defaultWorld=await res.json();defaultWorld.gameContent=await catalogRes.json();renderPresetSelector();activatePreset('stage:s1_1');const saved=localStorage.getItem('neverfade-level-editor');if(saved){const v=JSON.parse(saved);if(v&&v.stage&&Array.isArray(v.objects))loadData(v);}}catch(e){console.error(e);toast('正式配置載入失敗，請確認 data/default-world.json');}renderPalette();render();}
+$('presetSelect').onchange=()=>{if($('presetSelect').value==='__retry'){initializeEditor();return;}activatePreset($('presetSelect').value)};$('duplicateBtn').onclick=duplicateCurrentStage;
+async function initializeEditor(){
+ const sel=$('presetSelect');
+ if(sel){sel.disabled=true;sel.innerHTML='<option value="">正在讀取正式關卡資料…</option>';}
+ try{
+  const worldUrl=new URL('./data/default-world.json',import.meta.url);
+  const catalogUrl=new URL('./data/game-content.json',import.meta.url);
+  const [res,catalogRes]=await Promise.all([fetch(worldUrl,{cache:'no-store'}),fetch(catalogUrl,{cache:'no-store'})]);
+  if(!res.ok)throw Error('default-world.json HTTP '+res.status+' '+res.statusText);
+  if(!catalogRes.ok)throw Error('game-content.json HTTP '+catalogRes.status+' '+catalogRes.statusText);
+  const [world,catalog]=await Promise.all([res.json(),catalogRes.json()]);
+  if(!world||!Array.isArray(world.stages)||!world.camp||!world.map)throw Error('default-world.json 結構不完整（缺少 map、camp 或 stages）');
+  if(!Array.isArray(catalog.ingredients)||!Array.isArray(catalog.dishes))throw Error('game-content.json 結構不完整（缺少 ingredients 或 dishes）');
+  defaultWorld=world;
+  defaultWorld.gameContent=catalog;
+  renderPresetSelector();
+  activatePreset('stage:s1_1');
+  const saved=localStorage.getItem('neverfade-level-editor');
+  if(saved){
+   const v=JSON.parse(saved);
+   if(v&&v.stage&&Array.isArray(v.objects))loadData(v);
+  }
+  if(sel){sel.disabled=false;sel.title='正式關卡與營地配置已載入';}
+ }catch(e){
+  console.error('[Neverfade editor] preset initialization failed:',e);
+  if(sel){
+   sel.disabled=false;
+   sel.innerHTML='<option value="__retry">載入失敗：點此重試（'+String(e?.message||e).slice(0,90).replace(/[<>]/g,'')+'）</option>';
+   sel.title=String(e?.stack||e);
+  }
+  toast('正式配置載入失敗：'+(e?.message||String(e)));
+ }finally{
+  renderPalette();
+  render();
+ }
+}
 initializeEditor();
 stage.onclick=e=>{if(e.target!==stage||preview)return;if(activeTool){let r=stage.getBoundingClientRect();addObject(activeTool,e.clientX-r.left,e.clientY-r.top)}else select(null)};
 stage.ondragover=e=>e.preventDefault();stage.ondrop=e=>{e.preventDefault();if(preview)return;let t=e.dataTransfer.getData('tool');if(t){let r=stage.getBoundingClientRect();addObject(t,e.clientX-r.left,e.clientY-r.top)}};
