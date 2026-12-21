@@ -291,3 +291,14 @@ test("editor module parses at startup and keeps selected parts visibly highlight
   assert.match(html,/正在讀取正式關卡資料/);
   assert.match(html,/正式配置載入失敗/);
 });
+
+
+test("ladders align their top edge with the platform surface and extend downward",()=>{
+  const land={id:"upper",type:"platform",x:100,y:220,w:300,h:24};
+  const ladder={id:"ladder",type:"ladder",x:180,y:250,w:32,h:128};
+  const snapped=snapObjectToLand(ladder,[land]);
+  assert.equal(snapped.y,220,"ladder top must meet the platform surface");
+  assert.equal(snapped.y+snapped.h,348,"ladder extends below the platform for a player to jump onto");
+  const normalized=normalizeObjectsToLand([land,ladder]);
+  assert.equal(normalized.objects[1].y,220,"normalization must preserve top-aligned ladder placement");
+});
