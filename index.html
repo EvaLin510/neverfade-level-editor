@@ -118,8 +118,7 @@ function editMonsterType(index){
    let ingredient=c.ingredients.find(x=>x.id===item);
    if(!ingredient){const newName=prompt('新增原料名稱',previous?.itemName||item);if(!newName)break;ingredient={id:item,name:newName,type:'mat',stack:100};c.ingredients.push(ingredient);if(!ingredients.includes(newName))ingredients.push(newName);}
    const ratePercent=Math.min(100,Math.max(0,Number(prompt('掉落機率（百分比 0–100）',((previous?.rate??0.1)*100).toFixed(1)))||0));
-   const qty=Math.max(1,Math.floor(Number(prompt('每次掉落數量',previous?.qty??1))||1));
-   edited.push({...previous,item,itemName:ingredient.name,rate:ratePercent/100,qty});
+   edited.push({...previous,item,itemName:ingredient.name,rate:ratePercent/100});
    index++;more=confirm('還要新增／編輯下一項掉落物嗎？');
   }
   drops=edited;
