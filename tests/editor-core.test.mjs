@@ -174,6 +174,7 @@ test("duplicating a stage copies its complete editable state without shared refe
 });
 
 test("the editor exposes full-stage duplication and loads the game catalog",()=>{
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
   assert.match(html,/id="duplicateBtn"/);
   assert.match(html,/function duplicateCurrentStage\(\)/);
   assert.match(html,/duplicateStagePreset\(source,id,/);
