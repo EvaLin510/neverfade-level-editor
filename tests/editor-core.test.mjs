@@ -433,3 +433,12 @@ test("published resource spawn spots retain the selected resource mode",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
  assert.match(html,/resourceTypeId:o\.nodeTypeId\|\|'__random__'/);
 });
+
+test("monster activity range inspector supports specific, random, and disabled monster modes",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/id="objRangeMonsterType"/);
+ assert.match(html,/隨機生成（本關啟用的怪物種類）/);
+ assert.match(html,/關閉怪物（保留活動範圍、不產出）/);
+ assert.match(html,/o\.monsterTypeId=\$\('objRangeMonsterType'\)\.value/);
+ assert.match(html,/monsterTypeId:o\.monsterTypeId\|\|'__random__'/);
+});
