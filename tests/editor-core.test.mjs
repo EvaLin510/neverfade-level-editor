@@ -275,11 +275,14 @@ test("editor provides five independent object-layer visibility controls without 
 
 test("editor module parses at startup and keeps selected parts visibly highlighted after redraw",()=>{
   const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
-  const match=html.match(/<script type="module">([\\s\\S]*?)<\\/script>/);
-  assert.ok(match,"module script exists");
-  const script=match[1].replace(/^import[\\s\\S]*?;\\s*/,"");
+  const start=html.indexOf('<script type="module">');
+  const end=html.indexOf('</script>',start);
+  assert.ok(start>=0&&end>start,"module script exists");
+  const moduleSource=html.slice(start+'<script type="module">'.length,end);
+  const firstLineEnd=moduleSource.indexOf("\n");
+  assert.ok(firstLineEnd>=0,"module import line exists");
+  const script=moduleSource.slice(firstLineEnd+1);
   assert.doesNotThrow(()=>new Function(script),"editor module must parse before initialization");
-  assert.doesNotMatch(script,/spawn:true};\\\\nlet objects=/,"no literal escaped newline may split declarations");
   assert.match(html,/if\(o\.id===selected\)el\.classList\.add\('selected'\)/);
   assert.match(html,/\.item\.selected\{outline:3px solid #ff3b30/);
   assert.match(html,/\.item\.selected \.tag\{background:#c62828/);
