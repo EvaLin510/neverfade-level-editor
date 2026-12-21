@@ -293,6 +293,19 @@ test("editor module parses at startup and keeps selected parts visibly highlight
 });
 
 
+test("ladders select the upper platform by their top edge instead of snapping to the lower ground",()=>{
+  const land=[
+    {id:"ground",type:"platform",x:0,y:340,w:1200,h:70},
+    {id:"upper",type:"platform",x:100,y:220,w:300,h:24}
+  ];
+  const ladder={id:"ladder",type:"ladder",x:180,y:250,w:32,h:128};
+  const snapped=snapObjectToLand(ladder,land);
+  assert.equal(snapped.y,220,"ladder top should attach to the nearby upper platform");
+  assert.equal(snapped.y+snapped.h,348,"ladder should extend downward from the upper platform");
+  const normalized=normalizeObjectsToLand([...land,ladder]);
+  assert.equal(normalized.objects[2].y,220,"normalization must select the same upper platform");
+});
+
 test("ladders align their top edge with the platform surface and extend downward",()=>{
   const land={id:"upper",type:"platform",x:100,y:220,w:300,h:24};
   const ladder={id:"ladder",type:"ladder",x:180,y:250,w:32,h:128};
