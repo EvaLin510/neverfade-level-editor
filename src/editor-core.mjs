@@ -124,3 +124,18 @@ export function duplicateStagePreset(preset, newId, newName) {
   copied.dishes = clone(Array.isArray(preset.dishes) ? preset.dishes : DEFAULT_DISHES);
   return copied;
 }
+
+
+export const DEFAULT_PLAYER_JUMP_HEIGHT = 72;
+export const JUMP_GUIDE_MULTIPLIERS = [0.5,1,1.5,2,2.5];
+export function getJumpGuideLines(stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_HEIGHT, floorInset=7) {
+  const height=Math.max(1,Number(jumpHeight)||DEFAULT_PLAYER_JUMP_HEIGHT);
+  const floorY=Math.max(0,Number(stageHeight)-Math.max(0,Number(floorInset)||0));
+  return JUMP_GUIDE_MULTIPLIERS.map(multiplier=>({multiplier,height:height*multiplier,y:Math.round(floorY-height*multiplier)})).filter(line=>line.y>=0);
+}
+export function snapYToJumpGuide(y, stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_HEIGHT, tolerance=10) {
+  const current=Number(y)||0;
+  const nearest=getJumpGuideLines(stageHeight,jumpHeight).sort((a,b)=>Math.abs(a.y-current)-Math.abs(b.y-current))[0];
+  if(!nearest || Math.abs(nearest.y-current)>Math.max(0,Number(tolerance)||0)) return {y:current,delta:0,snapped:false};
+  return {y:nearest.y,delta:nearest.y-current,snapped:true,multiplier:nearest.multiplier};
+}

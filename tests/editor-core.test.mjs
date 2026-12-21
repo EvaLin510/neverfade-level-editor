@@ -11,7 +11,11 @@ import {
   normalizeObjectsToLand,
   duplicateStagePreset,
   DEFAULT_INGREDIENTS,
-  DEFAULT_DISHES
+  DEFAULT_DISHES,
+  DEFAULT_PLAYER_JUMP_HEIGHT,
+  JUMP_GUIDE_MULTIPLIERS,
+  getJumpGuideLines,
+  snapYToJumpGuide
 } from "../src/editor-core.mjs";
 
 test("a delivery stage menu starts from that stage's exact objective counts",()=>{
@@ -181,4 +185,32 @@ test("the editor exposes full-stage duplication and loads the game catalog",()=>
   assert.match(html,/fetch\('\.\/data\/game-content\.json'\)/);
   assert.match(html,/migratePresetCatalog\(preset,key\)/);
   assert.match(html,/採集點候選位置/);
+});
+
+
+test("jump reference guides mark 0.5x through 2.5x of the game's 72px jump height",()=>{
+  assert.equal(DEFAULT_PLAYER_JUMP_HEIGHT,72);
+  assert.deepEqual(JUMP_GUIDE_MULTIPLIERS,[0.5,1,1.5,2,2.5]);
+  assert.deepEqual(getJumpGuideLines(544).map(line=>[line.multiplier,line.height,line.y]),[
+    [0.5,36,501],[1,72,465],[1.5,108,429],[2,144,393],[2.5,180,357]
+  ]);
+  assert.equal(getJumpGuideLines(120,72).length,3);
+});
+
+test("jump guide snapping only engages inside the configured tolerance",()=>{
+  assert.deepEqual(snapYToJumpGuide(468,544,72,10),{y:465,delta:-3,snapped:true,multiplier:1});
+  assert.deepEqual(snapYToJumpGuide(480,544,72,10),{y:480,delta:0,snapped:false});
+  assert.deepEqual(snapYToJumpGuide(501,544,72,0),{y:501,delta:0,snapped:true,multiplier:0.5});
+});
+
+test("the editor exposes selected-part duplication and configurable jump guides",()=>{
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  assert.match(html,/id="duplicateSelectedBtn"/);
+  assert.match(html,/function duplicateSelectedObject\(\)/);
+  assert.match(html,/e\.key\.toLowerCase\(\)==='d'/);
+  assert.match(html,/id="jumpHeightInput"/);
+  assert.match(html,/id="jumpGuidesToggle"/);
+  assert.match(html,/function renderJumpGuides\(\)/);
+  assert.match(html,/snapLandToJumpGuide\(o,o\.y\)/);
+  assert.match(html,/renderJumpGuides\(\);objects\.forEach/);
 });
