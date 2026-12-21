@@ -322,6 +322,17 @@ test("ingredient availability reports missing and estimated shortage sources",()
  const dishes=[{name:"火鍋",target:2,reserve:1,recipe:[{ingredient:"cabbage",qty:3},{ingredient:"meat",qty:2}]}];
  const result=analyzeIngredientAvailability(dishes,{nodes:{farm:1},enemies:[{id:"boar",count:2}]},catalog);
  assert.equal(result.rows.find(x=>x.id==="cabbage").expected,4);
- assert.equal(result.rows.find(x=>x.id==="meat").status,"possible-shortage");
+ assert.equal(result.rows.find(x=>x.id==="meat").status,"possible-shortage");assert.equal(result.rows.find(x=>x.id==="meat").expected,2);
  assert.deepEqual(result.missing.map(x=>x.id),[]);
+});
+
+test("monster meat is counted from guaranteed meatYield, not its random drop rate",()=>{
+ const catalog={ingredients:[{id:"meat",name:"獸肉"}],collection:{nodeTypes:[]},monsters:[{id:"boar",meatYield:1,drops:[{item:"meat",rate:.042}]}]};
+ const result=analyzeIngredientAvailability([{name:"肉湯",target:1,recipe:[{ingredient:"meat",qty:1}]}],{enemies:[{id:"boar",count:3}]},catalog);
+ assert.equal(result.rows[0].expected,3);assert.equal(result.rows[0].status,"sufficient");
+});
+test("respawning node sources are not falsely marked as shortage without a harvest estimate",()=>{
+ const catalog={ingredients:[{id:"greens",name:"青菜"}],collection:{nodeTypes:[{id:"greens",name:"菜田",outputs:[{ingredient:"greens",qty:1}],harvestsPerNode:0}]},monsters:[]};
+ const result=analyzeIngredientAvailability([{name:"火鍋",target:10,recipe:[{ingredient:"greens",qty:3}]}],{nodes:{greens:2}},catalog);
+ assert.equal(result.rows[0].status,"source-only");
 });
