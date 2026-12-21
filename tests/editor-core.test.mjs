@@ -16,7 +16,8 @@ import {
   JUMP_GUIDE_STEP_MULTIPLIER,
   getJumpGuideBaseY,
   getJumpGuideLines,
-  snapYToJumpGuide
+  snapYToJumpGuide,
+  createZipArchive
 } from "../src/editor-core.mjs";
 
 test("a delivery stage menu starts from that stage's exact objective counts",()=>{
@@ -219,4 +220,35 @@ test("the editor exposes selected-part duplication and configurable jump guides"
   assert.match(html,/function renderJumpGuides\(\)/);
   assert.match(html,/snapLandToJumpGuide\(o,o\.y\)/);
   assert.match(html,/renderJumpGuides\(\);objects\.forEach/);
+});
+
+
+test("ZIP archive builder writes UTF-8 paths, file data, and a valid end record",()=>{
+  const archive=createZipArchive([
+    {name:"published/camp.json",content:'{"mapId":"camp"}'},
+    {name:"published/stages/s1_1.json",content:'{"mapId":"s1_1"}'}
+  ]);
+  const view=new DataView(archive.buffer,archive.byteOffset,archive.byteLength);
+  assert.equal(view.getUint32(0,true),0x04034b50);
+  assert.equal(view.getUint32(archive.length-22,true),0x06054b50);
+  assert.equal(view.getUint16(archive.length-12,true),2);
+  const decoded=new TextDecoder().decode(archive);
+  assert.ok(decoded.includes("published/camp.json"));
+  assert.ok(decoded.includes("published/stages/s1_1.json"));
+  assert.ok(decoded.includes('{"mapId":"camp"}'));
+  assert.throws(()=>createZipArchive([{name:"../unsafe.json",content:"x"}]),/路徑不合法/);
+  assert.throws(()=>createZipArchive([{name:"same.json",content:"a"},{name:"same.json",content:"b"}]),/路徑重複/);
+});
+
+test("editor exposes a batch export that packages camp, all official stages, and a manifest",()=>{
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  const world=JSON.parse(fs.readFileSync(new URL("../data/default-world.json",import.meta.url),"utf8"));
+  assert.equal(world.stages.length,20);
+  assert.match(html,/id="batchExportBtn"/);
+  assert.match(html,/function collectAllPublishedMaps\(\)/);
+  assert.match(html,/activatePreset\("camp:camp"\)/);
+  assert.match(html,/for\(const stage of defaultWorld\.stages\)/);
+  assert.match(html,/manifest\.maps\.stages\[stage\.id\]=result\.path/);
+  assert.match(html,/createZipArchive\(files\)/);
+  assert.match(html,/finally\{\s*activatePreset\(originalPreset\)/);
 });
