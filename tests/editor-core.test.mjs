@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
   createStageMenuFromGoals,
+  analyzeIngredientAvailability,
   mergeMenuTargetsIntoGoals,
   calculateDeliveryStarThresholds,
   buildDeliveryMenuConfig,
@@ -314,4 +315,13 @@ test("ladders align their top edge with the platform surface and extend downward
   assert.equal(snapped.y+snapped.h,348,"ladder extends below the platform for a player to jump onto");
   const normalized=normalizeObjectsToLand([land,ladder]);
   assert.equal(normalized.objects[1].y,220,"normalization must preserve top-aligned ladder placement");
+});
+
+test("ingredient availability reports missing and estimated shortage sources",()=>{
+ const catalog={ingredients:[{id:"cabbage",name:"高麗菜"},{id:"meat",name:"肉片"}],collection:{nodeTypes:[{id:"farm",name:"菜田",outputs:[{ingredient:"cabbage",qty:2}],harvestsPerNode:2}]},monsters:[{id:"boar",name:"野豬",meatYield:1,drops:[{item:"meat",rate:.1}]}]};
+ const dishes=[{name:"火鍋",target:2,reserve:1,recipe:[{ingredient:"cabbage",qty:3},{ingredient:"meat",qty:2}]}];
+ const result=analyzeIngredientAvailability(dishes,{nodes:{farm:1},enemies:[{id:"boar",count:2}]},catalog);
+ assert.equal(result.rows.find(x=>x.id==="cabbage").expected,4);
+ assert.equal(result.rows.find(x=>x.id==="meat").status,"possible-shortage");
+ assert.deepEqual(result.missing.map(x=>x.id),[]);
 });
