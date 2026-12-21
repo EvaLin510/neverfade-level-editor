@@ -85,6 +85,11 @@ export function findSupportingLand(object, objects=[]) {
     .filter(surface=>isLandObject(surface)&&centerX>=Number(surface.x||0)&&centerX<=Number(surface.x||0)+Math.max(1,Number(surface.w)||1))
     .map(surface=>({...surface,_top:Number(surface.y)||0}));
   if(!candidates.length) return null;
+  if(object.type==="ladder") {
+    // A ladder attaches by its top edge; its lower end may be closer to the ground.
+    candidates.sort((a,b)=>Math.abs(a._top-Number(object.y||0))-Math.abs(b._top-Number(object.y||0)));
+    return candidates[0];
+  }
   const intersecting=candidates.filter(surface=>surface._top>=Number(object.y||0)-2&&surface._top<=bottom+2);
   const pool=intersecting.length?intersecting:candidates;
   pool.sort((a,b)=>Math.abs(a._top-bottom)-Math.abs(b._top-bottom));
