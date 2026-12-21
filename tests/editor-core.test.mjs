@@ -428,3 +428,8 @@ test("right inspector uses collapsible sections and batch export explains the re
  assert.match(html,/將裡面的 <code>published\/<\/code> 資料夾整個上傳到/);
  assert.match(html,/neverfade-level-editor\//);
 });
+
+test("published resource spawn spots retain the selected resource mode",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/resourceTypeId:o\.nodeTypeId\|\|'__random__'/);
+});
