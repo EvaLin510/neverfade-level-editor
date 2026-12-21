@@ -84,3 +84,12 @@ All placed objects except land itself (platform and movingPlatform) must sit on 
 - Existing maps and imported JSON are normalized when loaded.
 - If no land surface supports an object, placement is rejected. Imported unsupported objects are flagged for correction and must not be treated as valid production placement.
 - Land objects remain freely placeable and are the only objects exempt from this rule.
+
+
+## Current game resource and menu catalog
+
+The editor loads `data/game-content.json`, imported from the game's `data/balance.json` at the recorded source commit. The catalog includes all seven current material items, their source category, the three deliverable food recipes, processing time, carry weight, and delivery value. Food recipes use the runtime material requirements (herb, berry, and meat); legacy placeholder recipes such as a dish requiring one unit of itself are migrated when old browser drafts are opened. The stage metadata shows localized names for resource-node counts, while the map's 13 resource objects remain candidate spawn positions; each stage's `nodes` configuration controls the generated material counts.
+
+## Duplicate an entire stage
+
+Select a stage and choose **複製整個關卡**. The editor creates an independent draft with a new `copy_N` ID and copies the full map, stage configuration, collection-point placements, facilities, ingredients, and menu recipes. Editing the copy does not mutate the source stage. Camp layout cannot be duplicated as a stage.

@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "EvaLin510/wilderness-survival-2d",
+    "file": "data/balance.json",
+    "commit": "c989e0932ccc13f73ab7e08bfeea21a9f2ec6105",
+    "importedAt": "2026-12-21"
+  },
+  "ingredients": [
+    {
+      "id": "berry",
+      "name": "果實",
+      "type": "mat",
+      "tier": 1,
+      "stack": 100,
+      "deliveryValue": 25,
+      "source": "採集點"
+    },
+    {
+      "id": "herb",
+      "name": "草藥",
+      "type": "mat",
+      "tier": 2,
+      "stack": 100,
+      "deliveryValue": 40,
+      "source": "採集點"
+    },
+    {
+      "id": "ore",
+      "name": "礦石",
+      "type": "mat",
+      "tier": 2,
+      "stack": 100,
+      "deliveryValue": 45,
+      "source": "採集點"
+    },
+    {
+      "id": "meat",
+      "name": "獸肉",
+      "type": "mat",
+      "tier": 2,
+      "stack": 100,
+      "deliveryValue": 25,
+      "source": "怪物掉落"
+    },
+    {
+      "id": "leather",
+      "name": "獸皮",
+      "type": "mat",
+      "tier": 2,
+      "stack": 100,
+      "deliveryValue": 55,
+      "source": "怪物掉落"
+    },
+    {
+      "id": "crystal",
+      "name": "魔晶",
+      "type": "mat",
+      "tier": 3,
+      "stack": 100,
+      "deliveryValue": 100,
+      "source": "精英／首領掉落"
+    },
+    {
+      "id": "scroll",
+      "name": "殘卷",
+      "type": "mat",
+      "tier": 3,
+      "stack": 100,
+      "deliveryValue": 120,
+      "source": "首領掉落"
+    }
+  ],
+  "dishes": [
+    {
+      "id": "stewed_chicken",
+      "name": "烤雞",
+      "deliveryValue": 25,
+      "processingTimeSec": 5,
+      "weight": 1,
+      "recipe": [
+        {
+          "ingredient": "herb",
+          "name": "草藥",
+          "qty": 1
+        },
+        {
+          "ingredient": "berry",
+          "name": "果實",
+          "qty": 1
+        },
+        {
+          "ingredient": "meat",
+          "name": "獸肉",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "id": "roast_pork",
+      "name": "烤豬",
+      "deliveryValue": 50,
+      "processingTimeSec": 5,
+      "weight": 2,
+      "recipe": [
+        {
+          "ingredient": "herb",
+          "name": "草藥",
+          "qty": 1
+        },
+        {
+          "ingredient": "berry",
+          "name": "果實",
+          "qty": 2
+        },
+        {
+          "ingredient": "meat",
+          "name": "獸肉",
+          "qty": 4
+        }
+      ]
+    },
+    {
+      "id": "roast_beef",
+      "name": "烤牛",
+      "deliveryValue": 75,
+      "processingTimeSec": 5,
+      "weight": 3,
+      "recipe": [
+        {
+          "ingredient": "herb",
+          "name": "草藥",
+          "qty": 2
+        },
+        {
+          "ingredient": "berry",
+          "name": "果實",
+          "qty": 1
+        },
+        {
+          "ingredient": "meat",
+          "name": "獸肉",
+          "qty": 6
+        }
+      ]
+    }
+  ],
+  "collection": {
+    "candidatePoints": [
+      {
+        "id": "resource_1",
+        "x": 260,
+        "y": 223
+      },
+      {
+        "id": "resource_2",
+        "x": 370,
+        "y": 223
+      },
+      {
+        "id": "resource_3",
+        "x": 510,
+        "y": 163
+      },
+      {
+        "id": "resource_4",
+        "x": 610,
+        "y": 163
+      },
+      {
+        "id": "resource_5",
+        "x": 770,
+        "y": 218
+      },
+      {
+        "id": "resource_6",
+        "x": 870,
+        "y": 218
+      },
+      {
+        "id": "resource_7",
+        "x": 180,
+        "y": 308
+      },
+      {
+        "id": "resource_8",
+        "x": 430,
+        "y": 308
+      },
+      {
+        "id": "resource_9",
+        "x": 650,
+        "y": 308
+      },
+      {
+        "id": "resource_10",
+        "x": 980,
+        "y": 308
+      },
+      {
+        "id": "resource_11",
+        "x": 1100,
+        "y": 308
+      },
+      {
+        "id": "resource_12",
+        "x": 320,
+        "y": 163
+      },
+      {
+        "id": "resource_13",
+        "x": 1040,
+        "y": 218
+      }
+    ],
+    "nodeTypes": [
+      {
+        "id": "berry",
+        "name": "果實",
+        "source": "採集點"
+      },
+      {
+        "id": "herb",
+        "name": "草藥",
+        "source": "採集點"
+      },
+      {
+        "id": "ore",
+        "name": "礦石",
+        "source": "採集點"
+      }
+    ]
+  }
+}
