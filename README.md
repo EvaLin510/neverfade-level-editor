@@ -88,7 +88,7 @@ All placed objects except land itself (platform and movingPlatform) must sit on 
 
 ## Current game resource and menu catalog
 
-The editor loads `data/game-content.json`, imported from the game's `data/balance.json` at the recorded source commit. The catalog includes all seven current material items, their source category, the three deliverable food recipes, processing time, carry weight, and delivery value. Food recipes use the runtime material requirements (herb, berry, and meat); legacy placeholder recipes such as a dish requiring one unit of itself are migrated when old browser drafts are opened. The stage metadata shows localized names for resource-node counts, while the map's 13 resource objects remain candidate spawn positions; each stage's `nodes` configuration controls the generated material counts.
+The editor loads `data/game-content.json`, imported from the game's `data/balance.json` at source commit `4b1dec9246f500069265ceaa355b636bb550beb9`. The catalog includes all seven current material items, their source category, the three deliverable food recipes, processing time, carry weight, and delivery value. Food recipes use the runtime material requirements (herb, berry, and meat); legacy placeholder recipes such as a dish requiring one unit of itself are migrated when old browser drafts are opened. The stage metadata shows localized names for resource-node counts, while the map's 13 resource objects remain candidate spawn positions; each stage's `nodes` configuration controls the generated material counts.
 
 ## Duplicate an entire stage
 
