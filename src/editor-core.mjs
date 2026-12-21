@@ -95,7 +95,7 @@ export function snapObjectToLand(object, objects=[]) {
   if(!object || isLandObject(object)) return {...object};
   const surface=findSupportingLand(object,objects);
   if(!surface) return null;
-  return {...object,y:Math.max(0,Math.round(Number(surface.y)-Number(object.h||0)))};
+  return {...object,y:Math.max(0,Math.round(object.type==='ladder' ? Number(surface.y) : Number(surface.y)-Number(object.h||0)))};
 }
 
 export function normalizeObjectsToLand(objects=[]) {
