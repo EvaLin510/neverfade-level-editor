@@ -194,7 +194,7 @@ test("jump reference guides mark 0.5x through 2.5x of the game's 72px jump heigh
   assert.deepEqual(getJumpGuideLines(544).map(line=>[line.multiplier,line.height,line.y]),[
     [0.5,36,501],[1,72,465],[1.5,108,429],[2,144,393],[2.5,180,357]
   ]);
-  assert.equal(getJumpGuideLines(120,72).length,1);
+  assert.equal(getJumpGuideLines(120,72).length,3);
 });
 
 test("jump guide snapping only engages inside the configured tolerance",()=>{
