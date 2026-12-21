@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "source": {
     "repository": "EvaLin510/wilderness-survival-2d",
     "file": "data/balance.json",
-    "commit": "4b1dec9246f500069265ceaa355b636bb550beb9",
+    "commit": "5fb2cf8d35ccc621303ca32ee31c7007576dfd31",
     "importedAt": "2026-12-21",
     "blobSha": "c989e0932ccc13f73ab7e08bfeea21a9f2ec6105"
   },
@@ -217,19 +217,499 @@
     "nodeTypes": [
       {
         "id": "berry",
-        "name": "果實",
-        "source": "採集點"
+        "name": "果實採集點",
+        "outputs": [
+          {
+            "ingredient": "berry",
+            "qty": 1
+          }
+        ],
+        "harvestsPerNode": 0
       },
       {
         "id": "herb",
-        "name": "草藥",
-        "source": "採集點"
+        "name": "草藥採集點",
+        "outputs": [
+          {
+            "ingredient": "herb",
+            "qty": 1
+          }
+        ],
+        "harvestsPerNode": 0
       },
       {
         "id": "ore",
-        "name": "礦石",
-        "source": "採集點"
+        "name": "礦石採集點",
+        "outputs": [
+          {
+            "ingredient": "ore",
+            "qty": 1
+          }
+        ],
+        "harvestsPerNode": 0
       }
     ]
-  }
+  },
+  "monsters": [
+    {
+      "id": "mob_1a",
+      "name": "mob_1a",
+      "tier": 1,
+      "rank": "normal",
+      "rankName": "一般",
+      "hp": 40,
+      "atk": 6,
+      "def": 1,
+      "speed": 58,
+      "exp": 2,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.016
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.042
+        }
+      ]
+    },
+    {
+      "id": "mob_1b",
+      "name": "mob_1b",
+      "tier": 1,
+      "rank": "normal",
+      "rankName": "一般",
+      "hp": 48,
+      "atk": 7,
+      "def": 1,
+      "speed": 70,
+      "exp": 2,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.016
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.042
+        }
+      ]
+    },
+    {
+      "id": "mob_1elite",
+      "name": "mob_1elite",
+      "tier": 1,
+      "rank": "elite",
+      "rankName": "菁英",
+      "hp": 140,
+      "atk": 10,
+      "def": 3,
+      "speed": 66,
+      "exp": 10,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.13
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.36
+        },
+        {
+          "item": "crystal",
+          "itemName": "魔晶",
+          "rate": 0.55
+        }
+      ]
+    },
+    {
+      "id": "mob_1boss",
+      "name": "mob_1boss",
+      "tier": 1,
+      "rank": "boss",
+      "rankName": "首領",
+      "hp": 720,
+      "atk": 16,
+      "def": 6,
+      "speed": 43,
+      "exp": 29,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.24
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.66
+        },
+        {
+          "item": "scroll",
+          "itemName": "殘卷",
+          "rate": 0.225
+        },
+        {
+          "item": "crystal",
+          "itemName": "魔晶",
+          "rate": 0.85
+        }
+      ]
+    },
+    {
+      "id": "mob_2a",
+      "name": "mob_2a",
+      "tier": 2,
+      "rank": "normal",
+      "rankName": "一般",
+      "hp": 85,
+      "atk": 10,
+      "def": 3,
+      "speed": 62,
+      "exp": 4,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.021
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.054
+        }
+      ]
+    },
+    {
+      "id": "mob_2b",
+      "name": "mob_2b",
+      "tier": 2,
+      "rank": "normal",
+      "rankName": "一般",
+      "hp": 102,
+      "atk": 11,
+      "def": 3,
+      "speed": 74,
+      "exp": 6,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.021
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.054
+        }
+      ]
+    },
+    {
+      "id": "mob_2elite",
+      "name": "mob_2elite",
+      "tier": 2,
+      "rank": "elite",
+      "rankName": "菁英",
+      "hp": 298,
+      "atk": 14,
+      "def": 5,
+      "speed": 70,
+      "exp": 25,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.13
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.36
+        },
+        {
+          "item": "crystal",
+          "itemName": "魔晶",
+          "rate": 0.55
+        }
+      ]
+    },
+    {
+      "id": "mob_2boss",
+      "name": "mob_2boss",
+      "tier": 2,
+      "rank": "boss",
+      "rankName": "首領",
+      "hp": 1530,
+      "atk": 20,
+      "def": 8,
+      "speed": 47,
+      "exp": 68,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.24
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.66
+        },
+        {
+          "item": "scroll",
+          "itemName": "殘卷",
+          "rate": 0.225
+        },
+        {
+          "item": "crystal",
+          "itemName": "魔晶",
+          "rate": 0.85
+        }
+      ]
+    },
+    {
+      "id": "mob_3a",
+      "name": "mob_3a",
+      "tier": 3,
+      "rank": "normal",
+      "rankName": "一般",
+      "hp": 155,
+      "atk": 16,
+      "def": 5,
+      "speed": 68,
+      "exp": 10,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.026
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.066
+        }
+      ]
+    },
+    {
+      "id": "mob_3b",
+      "name": "mob_3b",
+      "tier": 3,
+      "rank": "normal",
+      "rankName": "一般",
+      "hp": 186,
+      "atk": 17,
+      "def": 5,
+      "speed": 80,
+      "exp": 12,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.026
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.066
+        }
+      ]
+    },
+    {
+      "id": "mob_3elite",
+      "name": "mob_3elite",
+      "tier": 3,
+      "rank": "elite",
+      "rankName": "菁英",
+      "hp": 543,
+      "atk": 20,
+      "def": 7,
+      "speed": 76,
+      "exp": 50,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.13
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.36
+        },
+        {
+          "item": "crystal",
+          "itemName": "魔晶",
+          "rate": 0.55
+        }
+      ]
+    },
+    {
+      "id": "mob_3boss",
+      "name": "mob_3boss",
+      "tier": 3,
+      "rank": "boss",
+      "rankName": "首領",
+      "hp": 2790,
+      "atk": 26,
+      "def": 10,
+      "speed": 53,
+      "exp": 135,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.24
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.66
+        },
+        {
+          "item": "scroll",
+          "itemName": "殘卷",
+          "rate": 0.225
+        },
+        {
+          "item": "crystal",
+          "itemName": "魔晶",
+          "rate": 0.85
+        }
+      ]
+    },
+    {
+      "id": "mob_4a",
+      "name": "mob_4a",
+      "tier": 4,
+      "rank": "normal",
+      "rankName": "一般",
+      "hp": 260,
+      "atk": 24,
+      "def": 8,
+      "speed": 74,
+      "exp": 19,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.032
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.078
+        }
+      ]
+    },
+    {
+      "id": "mob_4b",
+      "name": "mob_4b",
+      "tier": 4,
+      "rank": "normal",
+      "rankName": "一般",
+      "hp": 312,
+      "atk": 25,
+      "def": 8,
+      "speed": 86,
+      "exp": 23,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.032
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.078
+        }
+      ]
+    },
+    {
+      "id": "mob_4elite",
+      "name": "mob_4elite",
+      "tier": 4,
+      "rank": "elite",
+      "rankName": "菁英",
+      "hp": 910,
+      "atk": 28,
+      "def": 10,
+      "speed": 82,
+      "exp": 91,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.13
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.36
+        },
+        {
+          "item": "crystal",
+          "itemName": "魔晶",
+          "rate": 0.55
+        }
+      ]
+    },
+    {
+      "id": "mob_4boss",
+      "name": "mob_4boss",
+      "tier": 4,
+      "rank": "boss",
+      "rankName": "首領",
+      "hp": 4680,
+      "atk": 34,
+      "def": 13,
+      "speed": 59,
+      "exp": 233,
+      "meatYield": 1,
+      "drops": [
+        {
+          "item": "leather",
+          "itemName": "獸皮",
+          "rate": 0.24
+        },
+        {
+          "item": "meat",
+          "itemName": "獸肉",
+          "rate": 0.66
+        },
+        {
+          "item": "scroll",
+          "itemName": "殘卷",
+          "rate": 0.225
+        },
+        {
+          "item": "crystal",
+          "itemName": "魔晶",
+          "rate": 0.85
+        }
+      ]
+    }
+  ]
 }
