@@ -252,3 +252,22 @@ test("editor exposes a batch export that packages camp, all official stages, and
   assert.match(html,/createZipArchive\(files\)/);
   assert.match(html,/finally\{\s*activatePreset\(originalPreset\)/);
 });
+
+
+test("editor provides five independent object-layer visibility controls without changing map data",()=>{
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  for(const [key,label] of [["resource","採集點"],["monster","怪物"],["land","土地"],["facility","設施"],["spawn","玩家出生點"]]){
+    assert.match(html,new RegExp('data-layer="'+key+'" checked'));
+    assert.ok(html.includes(label));
+  }
+  assert.match(html,/function objectLayer\(type\)/);
+  assert.match(html,/if\(type==='resource'\)return 'resource'/);
+  assert.match(html,/type==='monster'\|\|type==='monsterRange'\)return 'monster'/);
+  assert.match(html,/type==='platform'\|\|type==='movingPlatform'\|\|type==='ladder'\)return 'land'/);
+  assert.match(html,/if\(type==='spawn'\)return 'spawn'/);
+  assert.match(html,/if\(!layerVisibility\[objectLayer\(o\.type\)\]\)return/);
+  assert.match(html,/function setAllLayersVisibility\(visible\)/);
+  assert.match(html,/id="showAllLayersBtn"/);
+  assert.match(html,/id="hideAllLayersBtn"/);
+  assert.match(html,/objects\.forEach\(o=>\{if\(!layerVisibility/);
+});
