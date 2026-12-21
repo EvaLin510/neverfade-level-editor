@@ -93,3 +93,10 @@ The editor loads `data/game-content.json`, imported from the game's `data/balanc
 ## Duplicate an entire stage
 
 Select a stage and choose **複製整個關卡**. The editor creates an independent draft with a new `copy_N` ID and copies the full map, stage configuration, collection-point placements, facilities, ingredients, and menu recipes. Editing the copy does not mutate the source stage. Camp layout cannot be duplicated as a stage.
+
+
+## Object duplication and jump-height guides
+
+Select any map object and use **複製選取零件** in the canvas toolbar, the inspector's **複製** action, or `Ctrl+D`. The duplicate receives a new object ID and independent deep-copied properties; moving platforms also retain their path with both endpoints offset. Unsupported placements for non-platform objects are rejected rather than leaving them floating.
+
+The canvas shows five horizontal jump-height reference guides at 0.5x, 1x, 1.5x, 2x, and 2.5x. The default reference height is 72 px, matching `PLAYER_JUMP_HEIGHT` in the current game runtime. Fixed and moving platforms snap to a guide when their top edge is within 10 px. The reference height is editable and the guides can be hidden; these are editor-only layout aids and do not modify game physics.
