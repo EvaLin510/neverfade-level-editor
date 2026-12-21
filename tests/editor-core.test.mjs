@@ -282,7 +282,7 @@ test("editor module parses at startup and keeps selected parts visibly highlight
   const importStart=moduleSource.indexOf('import {');
   const importEnd=moduleSource.indexOf(';',importStart);
   assert.ok(importStart>=0&&importEnd>importStart,"module import exists");
-  const script=moduleSource.slice(0,importStart)+moduleSource.slice(importEnd+1);
+  const script=(moduleSource.slice(0,importStart)+moduleSource.slice(importEnd+1)).replace(/import\.meta\.url/g,'"https://example.invalid/"');
   assert.doesNotThrow(()=>new Function(script),"editor module must parse before initialization");
   assert.match(html,/if\(o\.id===selected\)el\.classList\.add\('selected'\)/);
   assert.match(html,/\.item\.selected\{outline:3px solid #ff3b30/);
