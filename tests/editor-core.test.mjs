@@ -385,3 +385,25 @@ test("catalog data has stable color and glyph defaults for all ingredients and v
  assert.ok(catalog.ingredients.every(x=>/^#[0-9a-f]{6}$/i.test(x.color)&&Array.from(x.glyph).length===1));
  assert.ok(catalog.monsters.every(x=>/^#[0-9a-f]{6}$/i.test(x.color)&&x.size>=16&&x.size<=128));
 });
+
+test("preset initialization tolerates optional advanced controls absent from stage panel",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/const wave=\$\('metaWaveInterval'\);if\(wave\)wave\.onchange/);
+ assert.match(html,/const nodeRespawn=\$\('metaNodeRespawn'\);if\(nodeRespawn\)nodeRespawn\.onchange/);
+});
+test("resource and monster catalog cards edit per-stage generation enablement and counts",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/data-node-catalog-enabled/);
+ assert.match(html,/data-node-catalog-count/);
+ assert.match(html,/data-monster-catalog-enabled/);
+ assert.match(html,/data-monster-catalog-count/);
+ assert.match(html,/stageMeta\.nodes\[input\.dataset\.nodeCatalogCount\]=Math\.max\(0,Math\.floor\(Number\(input\.value\)\|\|0\)\)/);
+ assert.match(html,/if\(count\)list\.push\(\{id,count\}\);stageMeta\.enemies=list/);
+});
+test("monster editor supports editing drop item IDs and percentage probabilities while preserving other monster stats",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/掉落物原料 ID（留空結束）/);
+ assert.match(html,/掉落機率（百分比 0–100）/);
+ assert.match(html,/rate:ratePercent\/100/);
+ assert.match(html,/const item=\{\.\.\.old,id:id\.trim\(\),name:name\.trim\(\),tier,color,size,drops\}/);
+});
