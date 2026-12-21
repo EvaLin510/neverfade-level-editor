@@ -3,8 +3,9 @@
   "source": {
     "repository": "EvaLin510/wilderness-survival-2d",
     "file": "data/balance.json",
-    "commit": "c989e0932ccc13f73ab7e08bfeea21a9f2ec6105",
-    "importedAt": "2026-12-21"
+    "commit": "4b1dec9246f500069265ceaa355b636bb550beb9",
+    "importedAt": "2026-12-21",
+    "blobSha": "c989e0932ccc13f73ab7e08bfeea21a9f2ec6105"
   },
   "ingredients": [
     {
