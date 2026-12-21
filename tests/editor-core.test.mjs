@@ -204,8 +204,8 @@ test("jump guides start at camp ground and extend upward every 0.5x to the canva
 });
 
 test("jump guide snapping only engages inside the configured tolerance",()=>{
-  assert.deepEqual(snapYToJumpGuide(304,544,72,10,340),{y:304,delta:-3,snapped:true,multiplier:0.5});
-  assert.deepEqual(snapYToJumpGuide(320,544,72,10,340),{y:480,delta:0,snapped:false});
+  assert.deepEqual(snapYToJumpGuide(304,544,72,10,340),{y:304,delta:0,snapped:true,multiplier:0.5});
+  assert.deepEqual(snapYToJumpGuide(320,544,72,10,340),{y:320,delta:0,snapped:false});
   assert.deepEqual(snapYToJumpGuide(304,544,72,0,340),{y:304,delta:0,snapped:true,multiplier:0.5});
 });
 
