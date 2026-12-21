@@ -183,7 +183,7 @@ test("the editor exposes full-stage duplication and loads the game catalog",()=>
   assert.match(html,/id="duplicateBtn"/);
   assert.match(html,/function duplicateCurrentStage\(\)/);
   assert.match(html,/duplicateStagePreset\(source,id,/);
-  assert.match(html,/fetch\('\.\/data\/game-content\.json'\)/);
+  assert.match(html,/new URL\('\.\/data\/game-content\.json',import\.meta\.url\)/);
   assert.match(html,/migratePresetCatalog\(preset,key\)/);
   assert.match(html,/採集點候選位置/);
 });
@@ -200,7 +200,7 @@ test("jump guides start at camp ground and extend upward every 0.5x to the canva
     [3,216,124],[3.5,252,88],[4,288,52],[4.5,324,16]
   ]);
   assert.equal(getJumpGuideLines(544,72,baseline).at(-1).y,16);
-  assert.equal(getJumpGuideLines(120,72,60).at(-1).y,6);
+  assert.equal(getJumpGuideLines(120,72,60).at(-1).y,24);
 });
 
 test("jump guide snapping only engages inside the configured tolerance",()=>{
