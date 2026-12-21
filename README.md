@@ -19,6 +19,18 @@ The initial dataset is sourced from the private game repository's current `data/
 
 Use the **載入既有配置** selector to switch between the camp and any stage. Each preset keeps its own working copy while you switch, so edits to one stage do not overwrite another stage's editor draft.
 
+## Map object layers
+
+Use the layer controls above the canvas to independently show or hide five object groups:
+
+- **採集點**: resource gathering points.
+- **怪物**: monster spawn markers and monster patrol / activity ranges.
+- **土地**: fixed platforms, moving platforms, and ladders.
+- **設施**: processing stations, delivery points, long tables, trash cans, bonfires, tents, and mirrors / stage entrances.
+- **玩家出生點**: player spawn markers.
+
+All layers are visible by default. **全顯示** and **全隱藏** quickly toggle every group. Hiding a layer affects canvas visibility only: objects remain in the map data, inspector state, save files, exports, and publishing payloads. Turn a layer back on to edit its objects.
+
 ## Editing
 
 - Use **↶ 復原** or `Ctrl+Z` to undo the last editing operation; use **↷ 重做** or `Ctrl+Y` to restore an undone operation. History groups a full drag into one step and keeps up to 100 steps.
