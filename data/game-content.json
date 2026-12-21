@@ -17,6 +17,15 @@
       "source": "採集點"
     },
     {
+      "id": "herb",
+      "name": "草藥",
+      "type": "mat",
+      "tier": 2,
+      "stack": 100,
+      "deliveryValue": 40,
+      "source": "採集點"
+    },
+    {
       "id": "ore",
       "name": "礦石",
       "type": "mat",
@@ -26,6 +35,15 @@
       "source": "採集點"
     },
     {
+      "id": "meat",
+      "name": "獸肉",
+      "type": "mat",
+      "tier": 2,
+      "stack": 100,
+      "deliveryValue": 25,
+      "source": "怪物掉落"
+    },
+    {
       "id": "leather",
       "name": "獸皮",
       "type": "mat",
@@ -33,15 +51,6 @@
       "stack": 100,
       "deliveryValue": 55,
       "source": "怪物掉落"
-    },
-    {
-      "id": "herb",
-      "name": "草藥",
-      "type": "mat",
-      "tier": 2,
-      "stack": 100,
-      "deliveryValue": 40,
-      "source": "採集點"
     },
     {
       "id": "crystal",
@@ -60,15 +69,6 @@
       "stack": 100,
       "deliveryValue": 120,
       "source": "首領掉落"
-    },
-    {
-      "id": "meat",
-      "name": "獸肉",
-      "type": "mat",
-      "tier": 2,
-      "stack": 100,
-      "deliveryValue": 25,
-      "source": "怪物掉落"
     }
   ],
   "dishes": [
