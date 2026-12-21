@@ -151,3 +151,99 @@ export function snapYToJumpGuide(y, stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_
   if(!nearest || Math.abs(nearest.y-current)>Math.max(0,Number(tolerance)||0)) return {y:current,delta:0,snapped:false};
   return {y:nearest.y,delta:nearest.y-current,snapped:true,multiplier:nearest.multiplier};
 }
+
+
+const ZIP_ENCODER = new TextEncoder();
+function zipU16(view, offset, value) { view.setUint16(offset, value, true); }
+function zipU32(view, offset, value) { view.setUint32(offset, value >>> 0, true); }
+function zipCrc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+/** Create a standards-compliant, uncompressed ZIP archive from UTF-8 text files. */
+export function createZipArchive(files = []) {
+  if (!Array.isArray(files) || !files.length) throw new Error("ZIP 至少需要一個檔案。");
+  const seen = new Set();
+  const localParts = [];
+  const centralParts = [];
+  let localOffset = 0;
+  const stamp = new Date();
+  const dosTime = (stamp.getHours() << 11) | (stamp.getMinutes() << 5) | Math.floor(stamp.getSeconds() / 2);
+  const dosDate = ((Math.max(1980, stamp.getFullYear()) - 1980) << 9) | ((stamp.getMonth() + 1) << 5) | stamp.getDate();
+
+  for (const file of files) {
+    const name = String(file?.name || "").replace(/\\/g, "/");
+    if (!name || name.startsWith("/") || name.split("/").some(part => !part || part === "." || part === "..")) {
+      throw new Error("ZIP 檔案路徑不合法：" + name);
+    }
+    if (seen.has(name)) throw new Error("ZIP 檔案路徑重複：" + name);
+    seen.add(name);
+    const nameBytes = ZIP_ENCODER.encode(name);
+    const data = file.content instanceof Uint8Array ? file.content : ZIP_ENCODER.encode(String(file.content ?? ""));
+    const crc = zipCrc32(data);
+    const local = new Uint8Array(30 + nameBytes.length);
+    const localView = new DataView(local.buffer);
+    zipU32(localView, 0, 0x04034b50);
+    zipU16(localView, 4, 20);
+    zipU16(localView, 6, 0x0800);
+    zipU16(localView, 8, 0);
+    zipU16(localView, 10, dosTime);
+    zipU16(localView, 12, dosDate);
+    zipU32(localView, 14, crc);
+    zipU32(localView, 18, data.length);
+    zipU32(localView, 22, data.length);
+    zipU16(localView, 26, nameBytes.length);
+    zipU16(localView, 28, 0);
+    local.set(nameBytes, 30);
+    localParts.push(local, data);
+
+    const central = new Uint8Array(46 + nameBytes.length);
+    const centralView = new DataView(central.buffer);
+    zipU32(centralView, 0, 0x02014b50);
+    zipU16(centralView, 4, 20);
+    zipU16(centralView, 6, 20);
+    zipU16(centralView, 8, 0x0800);
+    zipU16(centralView, 10, 0);
+    zipU16(centralView, 12, dosTime);
+    zipU16(centralView, 14, dosDate);
+    zipU32(centralView, 16, crc);
+    zipU32(centralView, 20, data.length);
+    zipU32(centralView, 24, data.length);
+    zipU16(centralView, 28, nameBytes.length);
+    zipU16(centralView, 30, 0);
+    zipU16(centralView, 32, 0);
+    zipU16(centralView, 34, 0);
+    zipU16(centralView, 36, 0);
+    zipU32(centralView, 38, 0);
+    zipU32(centralView, 42, localOffset);
+    central.set(nameBytes, 46);
+    centralParts.push(central);
+    localOffset += local.length + data.length;
+  }
+
+  const centralSize = centralParts.reduce((sum, part) => sum + part.length, 0);
+  const end = new Uint8Array(22);
+  const endView = new DataView(end.buffer);
+  zipU32(endView, 0, 0x06054b50);
+  zipU16(endView, 4, 0);
+  zipU16(endView, 6, 0);
+  zipU16(endView, 8, files.length);
+  zipU16(endView, 10, files.length);
+  zipU32(endView, 12, centralSize);
+  zipU32(endView, 16, localOffset);
+  zipU16(endView, 20, 0);
+
+  const total = localOffset + centralSize + end.length;
+  const archive = new Uint8Array(total);
+  let cursor = 0;
+  for (const part of [...localParts, ...centralParts, end]) {
+    archive.set(part, cursor);
+    cursor += part.length;
+  }
+  return archive;
+}
