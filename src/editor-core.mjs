@@ -1,8 +1,8 @@
-export const DEFAULT_INGREDIENTS = ["生雞肉","烤雞","生豬肉","烤豬","生牛肉","烤牛"];
+export const DEFAULT_INGREDIENTS = ["果實","草藥","礦石","獸肉","獸皮","魔晶","殘卷"];
 export const DEFAULT_DISHES = [
-  {name:"烤雞",price:120,target:4,reserve:3,recipe:[{ingredient:"烤雞",qty:1}]},
-  {name:"烤豬",price:180,target:2,reserve:1,recipe:[{ingredient:"烤豬",qty:1}]},
-  {name:"烤牛",price:220,target:2,reserve:1,recipe:[{ingredient:"烤牛",qty:1}]}
+  {name:"烤雞",price:25,target:4,reserve:0,recipe:[{ingredient:"草藥",qty:1},{ingredient:"果實",qty:1},{ingredient:"獸肉",qty:2}]},
+  {name:"烤豬",price:50,target:2,reserve:0,recipe:[{ingredient:"草藥",qty:1},{ingredient:"果實",qty:2},{ingredient:"獸肉",qty:4}]},
+  {name:"烤牛",price:75,target:2,reserve:0,recipe:[{ingredient:"草藥",qty:2},{ingredient:"果實",qty:1},{ingredient:"獸肉",qty:6}]}
 ];
 export const RUNTIME_DISH_IDS = ["stewed_chicken","roast_pork","roast_beef"];
 
@@ -108,4 +108,19 @@ export function normalizeObjectsToLand(objects=[]) {
     return snapped;
   });
   return {objects:normalized,invalid};
+}
+
+
+export function duplicateStagePreset(preset, newId, newName) {
+  if (!preset || !preset.stage || !Array.isArray(preset.objects)) {
+    throw new Error("關卡資料不完整，無法複製。");
+  }
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const copied = clone(preset);
+  copied.stage.id = String(newId);
+  copied.stage.name = String(newName || (preset.stage.name + "（複製）"));
+  copied.objects = clone(preset.objects);
+  copied.ingredients = clone(Array.isArray(preset.ingredients) ? preset.ingredients : DEFAULT_INGREDIENTS);
+  copied.dishes = clone(Array.isArray(preset.dishes) ? preset.dishes : DEFAULT_DISHES);
+  return copied;
 }
