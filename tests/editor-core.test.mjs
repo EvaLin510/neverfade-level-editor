@@ -336,3 +336,10 @@ test("respawning node sources are not falsely marked as shortage without a harve
  const result=analyzeIngredientAvailability([{name:"火鍋",target:10,recipe:[{ingredient:"greens",qty:3}]}],{nodes:{greens:2}},catalog);
  assert.equal(result.rows[0].status,"source-only");
 });
+
+test("monster supply estimate includes scheduled respawn waves across stage duration",()=>{
+ const catalog={ingredients:[{id:"meat",name:"獸肉"}],collection:{nodeTypes:[]},monsters:[{id:"boar",meatYield:1,drops:[{item:"meat",rate:.042}]}]};
+ const result=analyzeIngredientAvailability([{name:"肉湯",target:20,recipe:[{ingredient:"meat",qty:1}]}],{timeSec:480,enemyWaveIntervalSec:90,enemies:[{id:"boar",count:4}]},catalog);
+ assert.equal(result.rows[0].expected,24);
+ assert.equal(result.rows[0].status,"sufficient");
+});
