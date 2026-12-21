@@ -343,3 +343,14 @@ test("monster supply estimate includes scheduled respawn waves across stage dura
  assert.equal(result.rows[0].expected,24);
  assert.equal(result.rows[0].status,"sufficient");
 });
+
+test("stage one menu has an enabled source for every required ingredient",()=>{
+ const catalog=JSON.parse(fs.readFileSync(new URL("../data/game-content.json",import.meta.url),"utf8"));
+ const world=JSON.parse(fs.readFileSync(new URL("../data/default-world.json",import.meta.url),"utf8"));
+ const stage=world.stages.find(x=>x.id==="s1_1");
+ const dishes=catalog.dishes.filter(d=>Number(stage.goals[d.id])>0).map(d=>({...d,target:stage.goals[d.id],reserve:0,recipe:d.recipe.map(r=>({ingredient:r.ingredient,qty:r.qty}))}));
+ const result=analyzeIngredientAvailability(dishes,stage,catalog);
+ assert.deepEqual(result.missing.map(x=>x.id),[]);
+ assert.equal(result.rows.find(x=>x.id==="meat").expected,24);
+ assert.equal(result.rows.find(x=>x.id==="berry").expected,36);
+});
