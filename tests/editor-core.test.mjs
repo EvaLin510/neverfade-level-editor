@@ -354,3 +354,15 @@ test("stage one menu has an enabled source for every required ingredient",()=>{
  assert.equal(result.rows.find(x=>x.id==="meat").expected,24);
  assert.equal(result.rows.find(x=>x.id==="berry").expected,36);
 });
+
+test("editable catalogs contain all official monsters and valid item references",()=>{
+ const catalog=JSON.parse(fs.readFileSync(new URL("../data/game-content.json",import.meta.url),"utf8"));
+ assert.equal(catalog.monsters.length,16);
+ assert.ok(catalog.collection.nodeTypes.length>=3);
+ for(const monster of catalog.monsters)for(const drop of monster.drops)assert.ok(catalog.ingredients.some(item=>item.id===drop.item));
+ for(const node of catalog.collection.nodeTypes)for(const output of node.outputs)assert.ok(catalog.ingredients.some(item=>item.id===output.ingredient));
+});
+test("editor exposes add controls for gathering nodes and monsters plus product weight",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/新增採集點/);assert.match(html,/新增怪物/);assert.match(html,/data-k="weight"/);assert.match(html,/data-node-enabled/);assert.match(html,/data-monster-enabled/);
+});
