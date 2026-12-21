@@ -15,7 +15,9 @@
       "tier": 1,
       "stack": 100,
       "deliveryValue": 25,
-      "source": "採集點"
+      "source": "採集點",
+      "color": "#c65b65",
+      "glyph": "果"
     },
     {
       "id": "herb",
@@ -24,7 +26,9 @@
       "tier": 2,
       "stack": 100,
       "deliveryValue": 40,
-      "source": "採集點"
+      "source": "採集點",
+      "color": "#55a36c",
+      "glyph": "草"
     },
     {
       "id": "ore",
@@ -33,7 +37,9 @@
       "tier": 2,
       "stack": 100,
       "deliveryValue": 45,
-      "source": "採集點"
+      "source": "採集點",
+      "color": "#8b929b",
+      "glyph": "礦"
     },
     {
       "id": "meat",
@@ -42,7 +48,9 @@
       "tier": 2,
       "stack": 100,
       "deliveryValue": 25,
-      "source": "怪物掉落"
+      "source": "怪物掉落",
+      "color": "#bd7650",
+      "glyph": "肉"
     },
     {
       "id": "leather",
@@ -51,7 +59,9 @@
       "tier": 2,
       "stack": 100,
       "deliveryValue": 55,
-      "source": "怪物掉落"
+      "source": "怪物掉落",
+      "color": "#a87845",
+      "glyph": "皮"
     },
     {
       "id": "crystal",
@@ -60,7 +70,9 @@
       "tier": 3,
       "stack": 100,
       "deliveryValue": 100,
-      "source": "精英／首領掉落"
+      "source": "精英／首領掉落",
+      "color": "#7b68c8",
+      "glyph": "晶"
     },
     {
       "id": "scroll",
@@ -69,7 +81,9 @@
       "tier": 3,
       "stack": 100,
       "deliveryValue": 120,
-      "source": "首領掉落"
+      "source": "首領掉落",
+      "color": "#c39a43",
+      "glyph": "卷"
     }
   ],
   "dishes": [
@@ -274,7 +288,9 @@
           "itemName": "獸肉",
           "rate": 0.042
         }
-      ]
+      ],
+      "color": "#bd665e",
+      "size": 32
     },
     {
       "id": "mob_1b",
@@ -299,7 +315,9 @@
           "itemName": "獸肉",
           "rate": 0.042
         }
-      ]
+      ],
+      "color": "#a36c50",
+      "size": 32
     },
     {
       "id": "mob_1elite",
@@ -329,7 +347,9 @@
           "itemName": "魔晶",
           "rate": 0.55
         }
-      ]
+      ],
+      "color": "#8c7b55",
+      "size": 32
     },
     {
       "id": "mob_1boss",
@@ -364,7 +384,9 @@
           "itemName": "魔晶",
           "rate": 0.85
         }
-      ]
+      ],
+      "color": "#7b6ab1",
+      "size": 32
     },
     {
       "id": "mob_2a",
@@ -389,7 +411,9 @@
           "itemName": "獸肉",
           "rate": 0.054
         }
-      ]
+      ],
+      "color": "#bd665e",
+      "size": 32
     },
     {
       "id": "mob_2b",
@@ -414,7 +438,9 @@
           "itemName": "獸肉",
           "rate": 0.054
         }
-      ]
+      ],
+      "color": "#a36c50",
+      "size": 32
     },
     {
       "id": "mob_2elite",
@@ -444,7 +470,9 @@
           "itemName": "魔晶",
           "rate": 0.55
         }
-      ]
+      ],
+      "color": "#8c7b55",
+      "size": 32
     },
     {
       "id": "mob_2boss",
@@ -479,7 +507,9 @@
           "itemName": "魔晶",
           "rate": 0.85
         }
-      ]
+      ],
+      "color": "#7b6ab1",
+      "size": 32
     },
     {
       "id": "mob_3a",
@@ -504,7 +534,9 @@
           "itemName": "獸肉",
           "rate": 0.066
         }
-      ]
+      ],
+      "color": "#bd665e",
+      "size": 32
     },
     {
       "id": "mob_3b",
@@ -529,7 +561,9 @@
           "itemName": "獸肉",
           "rate": 0.066
         }
-      ]
+      ],
+      "color": "#a36c50",
+      "size": 32
     },
     {
       "id": "mob_3elite",
@@ -559,7 +593,9 @@
           "itemName": "魔晶",
           "rate": 0.55
         }
-      ]
+      ],
+      "color": "#8c7b55",
+      "size": 32
     },
     {
       "id": "mob_3boss",
@@ -594,7 +630,9 @@
           "itemName": "魔晶",
           "rate": 0.85
         }
-      ]
+      ],
+      "color": "#7b6ab1",
+      "size": 32
     },
     {
       "id": "mob_4a",
@@ -619,7 +657,9 @@
           "itemName": "獸肉",
           "rate": 0.078
         }
-      ]
+      ],
+      "color": "#bd665e",
+      "size": 32
     },
     {
       "id": "mob_4b",
@@ -644,7 +684,9 @@
           "itemName": "獸肉",
           "rate": 0.078
         }
-      ]
+      ],
+      "color": "#a36c50",
+      "size": 32
     },
     {
       "id": "mob_4elite",
@@ -674,7 +716,9 @@
           "itemName": "魔晶",
           "rate": 0.55
         }
-      ]
+      ],
+      "color": "#8c7b55",
+      "size": 32
     },
     {
       "id": "mob_4boss",
@@ -709,7 +753,9 @@
           "itemName": "魔晶",
           "rate": 0.85
         }
-      ]
+      ],
+      "color": "#7b6ab1",
+      "size": 32
     }
   ]
 }
