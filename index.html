@@ -34,7 +34,8 @@ main{display:grid;grid-template-columns:210px minmax(360px,1fr) 330px;height:cal
 import {DEFAULT_INGREDIENTS,DEFAULT_DISHES,getDishRuntimeItemId as resolveDishRuntimeItemId,createStageMenuFromGoals,mergeMenuTargetsIntoGoals,calculateDeliveryStarThresholds,buildDeliveryMenuConfig,duplicateStagePreset,DEFAULT_PLAYER_JUMP_HEIGHT,getJumpGuideBaseY,getJumpGuideLines,snapYToJumpGuide,snapObjectToLand,normalizeObjectsToLand,isLandObject,createZipArchive} from './src/editor-core.mjs';
 const $=id=>document.getElementById(id),stage=$('stage');
 const defs=[['platform','🟩','固定地面',160,24],['movingPlatform','↔️','移動地面',128,24],['ladder','🪜','梯子',32,128],['processing','⚙️','加工台',64,48],['delivery','📦','交付台',64,48],['longtable','🪵','長桌',128,48],['trash','🗑️','垃圾桶',48,48],['resource','🌲','資源點',48,48],['monster','👾','怪物出生點',32,32],['monsterRange','👾','怪物活動範圍',160,32],['spawn','🧍','玩家出生點',32,32],['bonfire','🔥','營火',132,66],['tent','⛺','帳篷',88,58],['mirror','🪞','魔鏡／關卡入口',64,74]];
-const LAYER_KEYS=['resource','monster','land','facility','spawn'];\nconst LAYER_LABELS={resource:'採集點',monster:'怪物',land:'土地',facility:'設施',spawn:'玩家出生點'};\nconst layerVisibility={resource:true,monster:true,land:true,facility:true,spawn:true};\nlet objects=[],selected=null,activeTool=null,grid=true,jumpGuidesEnabled=true,jumpGuideHeight=DEFAULT_PLAYER_JUMP_HEIGHT,nextId=1,preview=false,raf=0,previewStart=0;
+const LAYER_KEYS=['resource','monster','land','facility','spawn'];
+const layerVisibility={resource:true,monster:true,land:true,facility:true,spawn:true};\nlet objects=[],selected=null,activeTool=null,grid=true,jumpGuidesEnabled=true,jumpGuideHeight=DEFAULT_PLAYER_JUMP_HEIGHT,nextId=1,preview=false,raf=0,previewStart=0;
 let defaultWorld=null,currentPreset='stage:s1_1',workingPresets={},hasActivePreset=false;
 let stageMeta=null;
 const undoStack=[],redoStack=[];let pointerUndoSnapshot=null,historyRestoring=false;
