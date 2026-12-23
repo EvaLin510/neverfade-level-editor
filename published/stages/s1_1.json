@@ -73,67 +73,67 @@
       {
         "x": 289,
         "y": 244,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 370,
         "y": 316,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 520,
         "y": 172,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 578,
         "y": 280,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 770,
         "y": 316,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 842,
         "y": 244,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 212,
         "y": 316,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 646,
         "y": 100,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 650,
         "y": 280,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 437,
         "y": 172,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 1100,
         "y": 280,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 1028,
         "y": 172,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 1166,
         "y": 316,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       }
     ],
     "props": [
@@ -321,4 +321,4 @@
       "roast_beef": 75
     }
   }
-}\n
+}
