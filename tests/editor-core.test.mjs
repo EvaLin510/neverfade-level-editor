@@ -21,11 +21,424 @@ import {
   createZipArchive
 } from "../src/editor-core.mjs";
 
-function readJson(url) {
-  const raw = fs.readFileSync(url, "utf8");
-  return JSON.parse(raw.replace(/(?:\\n)+\\s*$/u, "").trim());
-}
+test("a delivery stage menu starts from that stage's exact objective counts",()=>{
+  const menu=createStageMenuFromGoals({stewed_chicken:2,roast_pork:2,roast_beef:2});
+  assert.deepEqual(menu.map(d=>[getDishRuntimeItemId(d),d.target]),[
+    ["stewed_chicken",2],["roast_pork",2],["roast_beef",2]
+  ]);
+  assert.ok(menu.every(d=>d.reserve===0));
+});
 
-test("published JSON reader accepts a trailing literal newline marker", () => {
-  assert.deepEqual(JSON.parse('{"ok":true}\\n'.replace(/(?:\\n)+\\s*$/u, "").trim()), {ok:true});
+test("non-delivery stages do not inherit or create food delivery goals",()=>{
+  assert.deepEqual(createStageMenuFromGoals({killElite:1,herb:3}),[]);
+  assert.deepEqual(mergeMenuTargetsIntoGoals({killElite:1,herb:3},[]),{killElite:1,herb:3});
+});
+
+test("menu target synchronization preserves other objectives and replaces only delivery targets",()=>{
+  const result=mergeMenuTargetsIntoGoals(
+    {stewed_chicken:2,roast_pork:2,herb:3,killElite:1},
+    [{name:"烤雞",target:4,recipe:[{ingredient:"烤雞",qty:1}]},{name:"烤豬",target:1,recipe:[{ingredient:"烤豬",qty:1}]}]
+  );
+  assert.deepEqual(result,{herb:3,killElite:1,stewed_chicken:4,roast_pork:1});
+});
+
+test("delivery menu goals can be added alongside kill and resource objectives",()=>{
+  const result=mergeMenuTargetsIntoGoals(
+    {killElite:1,herb:3},
+    [{name:"烤雞",target:2,recipe:[{ingredient:"烤雞",qty:1}]}]
+  );
+  assert.deepEqual(result,{killElite:1,herb:3,stewed_chicken:2});
+});
+
+test("automatic delivery star thresholds match the 60/85/100 percent policy",()=>{
+  assert.deepEqual(calculateDeliveryStarThresholds([
+    {target:2,price:120},{target:2,price:180},{target:2,price:220}
+  ]),[624,884,1040]);
+});
+
+test("manual thresholds survive when menu revenue is zero",()=>{
+  assert.deepEqual(calculateDeliveryStarThresholds([{target:0,price:120}],[40,80,120]),[40,80,120]);
+});
+
+test("duplicate runtime items cannot publish conflicting prices",()=>{
+  assert.throws(()=>buildDeliveryMenuConfig([
+    {name:"烤雞",target:1,price:120,recipe:[{ingredient:"烤雞",qty:1}]},
+    {name:"Roast chicken",target:1,price:150,recipe:[{ingredient:"烤雞",qty:1}]}
+  ]),/同一遊戲品項不可設定不同售價/);
+});
+
+test("unsupported active menu items are rejected before publication",()=>{
+  assert.throws(()=>buildDeliveryMenuConfig([{name:"神秘料理",target:1,price:99,recipe:[]}]),/尚未對應遊戲內建品項/);
+});
+
+test("camp and all 20 stage presets expose explicit editor-controlled player spawn points",()=>{
+  const world=JSON.parse(fs.readFileSync(new URL("../data/default-world.json",import.meta.url),"utf8"));
+  assert.equal(world.camp.width,800);
+  const campSpawn=world.camp.objects.find(object=>object.type==="spawn");
+  const publishedCamp=JSON.parse(fs.readFileSync(new URL("../published/camp.json",import.meta.url),"utf8").replace(/(?:\\\\n)+\\s*$/u,"").trim());
+  assert.deepEqual([campSpawn.x+campSpawn.w/2,campSpawn.y+campSpawn.h],[publishedCamp.layout.playerSpawn.x,publishedCamp.layout.playerSpawn.y]);
+  assert.deepEqual([campSpawn.x+campSpawn.w/2,campSpawn.y+campSpawn.h],[432,340]);
+  assert.equal(world.stages.length,20);
+  for(const stage of world.stages){
+    const spawn=stage.objects.find(object=>object.type==="spawn");
+    assert.ok(spawn,stage.id+" must have an explicit spawn object");
+    assert.deepEqual([spawn.x+spawn.w/2,spawn.y+spawn.h],[600,340],stage.id+" keeps the existing spawn location until edited");
+  }
+});
+
+
+test("reserve quantities are exported separately and restored even for reserve-only dishes",()=>{
+  const menu=[{name:"烤雞",price:120,target:4,reserve:3,recipe:[{ingredient:"烤雞",qty:1}]},{name:"烤豬",price:180,target:0,reserve:2,recipe:[{ingredient:"烤豬",qty:1}]}];
+  const config=buildDeliveryMenuConfig(menu);
+  assert.deepEqual(config.menuGoals,{stewed_chicken:4,roast_pork:0});
+  assert.deepEqual(config.reserveGoals,{stewed_chicken:3,roast_pork:2});
+  const restored=createStageMenuFromGoals(config.menuGoals,undefined,config.reserveGoals);
+  assert.deepEqual(restored.map(d=>[getDishRuntimeItemId(d),d.target,d.reserve]),[
+    ["stewed_chicken",4,3],["roast_pork",0,2]
+  ]);
+});
+
+test("editor stores menus per preset and never persists the publisher password",()=>{
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  assert.match(html,/<script type="module">/);
+  assert.match(html,/ingredients:JSON\.parse\(JSON\.stringify\(ingredients\)\),dishes:JSON\.parse\(JSON\.stringify\(dishes\)\)/);
+  assert.match(html,/createStageMenuFromGoals\(stageMeta\?\.goals,gameDishTemplates\(\),stageMeta\?\.reserveGoals\)/);
+  assert.match(html,/const spawn=objects\.find\(o=>o\.type==='spawn'\)/);
+  assert.match(html,/const spawnObject=objects\.find\(o=>o\.type==='spawn'\)/);
+  assert.match(html,/playerSpawn=spawnObject\?\{x:Math\.round\(spawnObject\.x\+spawnObject\.w\/2\),y:Math\.round\(spawnObject\.y\+spawnObject\.h\)\}:null/);
+  assert.match(html,/\.\.\.\(playerSpawn\?\{playerSpawn\}:\{\}\)/);
+  assert.match(html,/currentPreset='draft:'\+draftId/);
+  assert.match(html,/while\(workingPresets\['draft:custom_'\+n\]\)n\+\+/);
+  assert.match(html,/key.startsWith\('draft:'\)/);
+  assert.match(html,/未加入遊戲正式關卡清單的草稿/);
+  assert.doesNotMatch(html,/localStorage\.setItem\(["']neverfade-publish-password/);
+  assert.doesNotMatch(html,/localStorage\.getItem\(["']neverfade-publish-password/);
+});
+
+
+test("all non-land objects snap to the nearest land surface beneath their footprint",()=>{
+  const land=[
+    {id:"ground",type:"platform",x:0,y:340,w:1200,h:70},
+    {id:"upper",type:"platform",x:240,y:268,w:170,h:14},
+    {id:"moving",type:"movingPlatform",x:500,y:196,w:120,h:14}
+  ];
+  assert.equal(snapObjectToLand({type:"processing",x:260,y:100,w:64,h:48},land).y,220);
+  assert.equal(snapObjectToLand({type:"resource",x:300,y:230,w:48,h:48},land).y,220);
+  assert.equal(snapObjectToLand({type:"monsterRange",x:700,y:100,w:180,h:32},land).y,308);
+  assert.equal(snapObjectToLand({type:"spawn",x:10,y:500,w:32,h:32},land).y,308);
+});
+
+test("land objects are exempt and unsupported objects are reported",()=>{
+  const objects=[
+    {id:"ground",type:"platform",x:0,y:340,w:400,h:70},
+    {id:"platform2",type:"movingPlatform",x:50,y:200,w:100,h:14},
+    {id:"floating",type:"processing",x:500,y:40,w:64,h:48}
+  ];
+  assert.deepEqual(snapObjectToLand(objects[1],objects),objects[1]);
+  const result=normalizeObjectsToLand(objects);
+  assert.deepEqual(result.invalid,["floating"]);
+  assert.equal(result.objects[2].y,40);
+});
+
+
+test("an object intersecting a platform attaches to that platform instead of the lower floor",()=>{
+  const land=[
+    {id:"ground",type:"platform",x:0,y:340,w:1200,h:70},
+    {id:"ledge",type:"platform",x:500,y:304,w:140,h:14}
+  ];
+  assert.equal(snapObjectToLand({type:"resource",x:600,y:284,w:48,h:48},land).y,256);
+});
+
+
+test("the editor default catalog matches the current game ingredients and food recipes",()=>{
+  const catalog=JSON.parse(fs.readFileSync(new URL("../data/game-content.json",import.meta.url),"utf8"));
+  assert.deepEqual(catalog.ingredients.map(item=>item.name),DEFAULT_INGREDIENTS);
+  assert.deepEqual(catalog.dishes.map(item=>[item.id,item.deliveryValue,item.recipe.map(row=>[row.name,row.qty])]),[
+    ["stewed_chicken",25,[["草藥",1],["果實",1],["獸肉",2]]],
+    ["roast_pork",50,[["草藥",1],["果實",2],["獸肉",4]]],
+    ["roast_beef",75,[["草藥",2],["果實",1],["獸肉",6]]]
+  ]);
+  assert.equal(catalog.collection.candidatePoints.length,13);
+  assert.ok(catalog.ingredients.some(item=>item.id==="meat"&&item.source==="怪物掉落"));
+});
+
+test("duplicating a stage copies its complete editable state without shared references",()=>{
+  const source={stage:{id:"s1_1",name:"關卡1",width:1200,height:544,gridSize:32,config:{timeSec:480,goals:{roast_pork:2},nodes:{berry:4}}},objects:[{id:1,type:"platform",x:0,y:340,w:1200,h:70},{id:2,type:"resource",x:200,y:292,w:48,h:48}],ingredients:["果實","草藥"],dishes:[{name:"烤豬",price:50,target:2,reserve:1,recipe:[{ingredient:"果實",qty:2}]}]};
+  const copy=duplicateStagePreset(source,"copy_1","關卡1（複製）");
+  assert.equal(copy.stage.id,"copy_1");
+  assert.equal(copy.stage.name,"關卡1（複製）");
+  assert.deepEqual(copy.stage.config,source.stage.config);
+  assert.deepEqual(copy.objects,source.objects);
+  assert.deepEqual(copy.ingredients,source.ingredients);
+  assert.deepEqual(copy.dishes,source.dishes);
+  copy.stage.config.nodes.berry=99;
+  copy.objects[1].x=999;
+  copy.dishes[0].recipe[0].qty=9;
+  assert.equal(source.stage.config.nodes.berry,4);
+  assert.equal(source.objects[1].x,200);
+  assert.equal(source.dishes[0].recipe[0].qty,2);
+  assert.throws(()=>duplicateStagePreset({stage:{},objects:null},"copy_2"),/資料不完整/);
+});
+
+test("the editor exposes full-stage duplication and loads the game catalog",()=>{
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  assert.match(html,/id="duplicateBtn"/);
+  assert.match(html,/function duplicateCurrentStage\(\)/);
+  assert.match(html,/duplicateStagePreset\(source,id,/);
+  assert.match(html,/new URL\('\.\/data\/game-content\.json',import\.meta\.url\)/);
+  assert.match(html,/migratePresetCatalog\(preset,key\)/);
+  assert.match(html,/採集點候選位置/);
+});
+
+
+test("jump guides start at camp ground and extend upward every 0.5x to the canvas top",()=>{
+  assert.equal(DEFAULT_PLAYER_JUMP_HEIGHT,72);
+  assert.equal(JUMP_GUIDE_STEP_MULTIPLIER,0.5);
+  const camp=[{id:"ground",type:"platform",x:0,y:340,w:800,h:70,label:"營地主地面"}];
+  const baseline=getJumpGuideBaseY(camp,544);
+  assert.equal(baseline,340);
+  assert.deepEqual(getJumpGuideLines(544,72,baseline).map(line=>[line.multiplier,line.height,line.y]),[
+    [0.5,36,304],[1,72,268],[1.5,108,232],[2,144,196],[2.5,180,160],
+    [3,216,124],[3.5,252,88],[4,288,52],[4.5,324,16]
+  ]);
+  assert.equal(getJumpGuideLines(544,72,baseline).at(-1).y,16);
+  assert.equal(getJumpGuideLines(120,72,60).at(-1).y,24);
+});
+
+test("jump guide snapping only engages inside the configured tolerance",()=>{
+  assert.deepEqual(snapYToJumpGuide(304,544,72,10,340),{y:304,delta:0,snapped:true,multiplier:0.5});
+  assert.deepEqual(snapYToJumpGuide(320,544,72,10,340),{y:320,delta:0,snapped:false});
+  assert.deepEqual(snapYToJumpGuide(304,544,72,0,340),{y:304,delta:0,snapped:true,multiplier:0.5});
+});
+
+test("the editor exposes selected-part duplication and configurable jump guides",()=>{
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  assert.match(html,/id="duplicateSelectedBtn"/);
+  assert.match(html,/function duplicateSelectedObject\(\)/);
+  assert.match(html,/e\.key\.toLowerCase\(\)==='d'/);
+  assert.match(html,/id="jumpHeightInput"/);
+  assert.match(html,/id="jumpGuidesToggle"/);
+  assert.match(html,/function renderJumpGuides\(\)/);
+  assert.match(html,/snapLandToJumpGuide\(o,o\.y\)/);
+  assert.match(html,/renderJumpGuides\(\);objects\.forEach/);
+});
+
+
+test("ZIP archive builder writes UTF-8 paths, file data, and a valid end record",()=>{
+  const archive=createZipArchive([
+    {name:"published/camp.json",content:'{"mapId":"camp"}'},
+    {name:"published/stages/s1_1.json",content:'{"mapId":"s1_1"}'}
+  ]);
+  const view=new DataView(archive.buffer,archive.byteOffset,archive.byteLength);
+  assert.equal(view.getUint32(0,true),0x04034b50);
+  assert.equal(view.getUint32(archive.length-22,true),0x06054b50);
+  assert.equal(view.getUint16(archive.length-12,true),2);
+  const decoded=new TextDecoder().decode(archive);
+  assert.ok(decoded.includes("published/camp.json"));
+  assert.ok(decoded.includes("published/stages/s1_1.json"));
+  assert.ok(decoded.includes('{"mapId":"camp"}'));
+  assert.throws(()=>createZipArchive([{name:"../unsafe.json",content:"x"}]),/路徑不合法/);
+  assert.throws(()=>createZipArchive([{name:"same.json",content:"a"},{name:"same.json",content:"b"}]),/路徑重複/);
+});
+
+test("editor exposes a batch export that packages camp, all official stages, and a manifest",()=>{
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  const world=JSON.parse(fs.readFileSync(new URL("../data/default-world.json",import.meta.url),"utf8"));
+  assert.equal(world.stages.length,20);
+  assert.match(html,/id="batchExportBtn"/);
+  assert.match(html,/function collectAllPublishedMaps\(\)/);
+  assert.match(html,/activatePreset\("camp:camp"\)/);
+  assert.match(html,/for\(const stage of defaultWorld\.stages\)/);
+  assert.match(html,/manifest\.maps\.stages\[stage\.id\]=result\.path/);
+  assert.match(html,/createZipArchive\(files\)/);
+  assert.match(html,/finally\{\s*activatePreset\(originalPreset\)/);
+});
+
+
+test("editor provides five independent object-layer visibility controls without changing map data",()=>{
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  for(const [key,label] of [["resource","採集點"],["monster","怪物"],["land","土地"],["facility","設施"],["spawn","玩家出生點"]]){
+    assert.match(html,new RegExp('data-layer="'+key+'" checked'));
+    assert.ok(html.includes(label));
+  }
+  assert.match(html,/function objectLayer\(type\)/);
+  assert.match(html,/if\(type==='resource'\)return 'resource'/);
+  assert.match(html,/type==='monster'\|\|type==='monsterRange'\)return 'monster'/);
+  assert.match(html,/type==='platform'\|\|type==='movingPlatform'\|\|type==='ladder'\)return 'land'/);
+  assert.match(html,/if\(type==='spawn'\)return 'spawn'/);
+  assert.match(html,/if\(!layerVisibility\[objectLayer\(o\.type\)\]\)return/);
+  assert.match(html,/function setAllLayersVisibility\(visible\)/);
+  assert.match(html,/id="showAllLayersBtn"/);
+  assert.match(html,/id="hideAllLayersBtn"/);
+  assert.match(html,/objects\.forEach\(o=>\{if\(!layerVisibility/);
+});
+
+
+test("editor module parses at startup and keeps selected parts visibly highlighted after redraw",()=>{
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  const start=html.indexOf('<script type="module">');
+  const end=html.indexOf('</script>',start);
+  assert.ok(start>=0&&end>start,"module script exists");
+  const moduleSource=html.slice(start+'<script type="module">'.length,end);
+  const importStart=moduleSource.indexOf('import {');
+  const importEnd=moduleSource.indexOf(';',importStart);
+  assert.ok(importStart>=0&&importEnd>importStart,"module import exists");
+  const script=(moduleSource.slice(0,importStart)+moduleSource.slice(importEnd+1)).replace(/import\.meta\.url/g,'"https://example.invalid/"');
+  assert.doesNotThrow(()=>new Function(script),"editor module must parse before initialization");
+  assert.match(html,/if\(o\.id===selected\)el\.classList\.add\('selected'\)/);
+  assert.match(html,/\.item\.selected\{outline:3px solid #ff3b30/);
+  assert.match(html,/\.item\.selected \.tag\{background:#c62828/);
+  assert.match(html,/function initializeEditor\(\)/);
+  assert.match(html,/正在讀取正式關卡資料/);
+  assert.match(html,/正式配置載入失敗/);
+});
+
+
+test("ladders select the upper platform by their top edge instead of snapping to the lower ground",()=>{
+  const land=[
+    {id:"ground",type:"platform",x:0,y:340,w:1200,h:70},
+    {id:"upper",type:"platform",x:100,y:220,w:300,h:24}
+  ];
+  const ladder={id:"ladder",type:"ladder",x:180,y:250,w:32,h:128};
+  const snapped=snapObjectToLand(ladder,land);
+  assert.equal(snapped.y,220,"ladder top should attach to the nearby upper platform");
+  assert.equal(snapped.y+snapped.h,348,"ladder should extend downward from the upper platform");
+  const normalized=normalizeObjectsToLand([...land,ladder]);
+  assert.equal(normalized.objects[2].y,220,"normalization must select the same upper platform");
+});
+
+test("ladders align their top edge with the platform surface and extend downward",()=>{
+  const land={id:"upper",type:"platform",x:100,y:220,w:300,h:24};
+  const ladder={id:"ladder",type:"ladder",x:180,y:250,w:32,h:128};
+  const snapped=snapObjectToLand(ladder,[land]);
+  assert.equal(snapped.y,220,"ladder top must meet the platform surface");
+  assert.equal(snapped.y+snapped.h,348,"ladder extends below the platform for a player to jump onto");
+  const normalized=normalizeObjectsToLand([land,ladder]);
+  assert.equal(normalized.objects[1].y,220,"normalization must preserve top-aligned ladder placement");
+});
+
+test("ingredient availability reports missing and estimated shortage sources",()=>{
+ const catalog={ingredients:[{id:"cabbage",name:"高麗菜"},{id:"meat",name:"肉片"}],collection:{nodeTypes:[{id:"farm",name:"菜田",outputs:[{ingredient:"cabbage",qty:2}],harvestsPerNode:2}]},monsters:[{id:"boar",name:"野豬",meatYield:1,drops:[{item:"meat",rate:.1}]}]};
+ const dishes=[{name:"火鍋",target:2,reserve:1,recipe:[{ingredient:"cabbage",qty:3},{ingredient:"meat",qty:2}]}];
+ const result=analyzeIngredientAvailability(dishes,{nodes:{farm:1},enemies:[{id:"boar",count:2}]},catalog);
+ assert.equal(result.rows.find(x=>x.id==="cabbage").expected,4);
+ assert.equal(result.rows.find(x=>x.id==="meat").status,"possible-shortage");assert.equal(result.rows.find(x=>x.id==="meat").expected,2);
+ assert.deepEqual(result.missing.map(x=>x.id),[]);
+});
+
+test("monster meat is counted from guaranteed meatYield, not its random drop rate",()=>{
+ const catalog={ingredients:[{id:"meat",name:"獸肉"}],collection:{nodeTypes:[]},monsters:[{id:"boar",meatYield:1,drops:[{item:"meat",rate:.042}]}]};
+ const result=analyzeIngredientAvailability([{name:"肉湯",target:1,recipe:[{ingredient:"meat",qty:1}]}],{enemies:[{id:"boar",count:3}]},catalog);
+ assert.equal(result.rows[0].expected,3);assert.equal(result.rows[0].status,"sufficient");
+});
+test("respawning node sources are not falsely marked as shortage without a harvest estimate",()=>{
+ const catalog={ingredients:[{id:"greens",name:"青菜"}],collection:{nodeTypes:[{id:"greens",name:"菜田",outputs:[{ingredient:"greens",qty:1}],harvestsPerNode:0}]},monsters:[]};
+ const result=analyzeIngredientAvailability([{name:"火鍋",target:10,recipe:[{ingredient:"greens",qty:3}]}],{nodes:{greens:2}},catalog);
+ assert.equal(result.rows[0].status,"source-only");
+});
+
+test("monster supply estimate includes scheduled respawn waves across stage duration",()=>{
+ const catalog={ingredients:[{id:"meat",name:"獸肉"}],collection:{nodeTypes:[]},monsters:[{id:"boar",meatYield:1,drops:[{item:"meat",rate:.042}]}]};
+ const result=analyzeIngredientAvailability([{name:"肉湯",target:20,recipe:[{ingredient:"meat",qty:1}]}],{timeSec:480,enemyWaveIntervalSec:90,enemies:[{id:"boar",count:4}]},catalog);
+ assert.equal(result.rows[0].expected,24);
+ assert.equal(result.rows[0].status,"sufficient");
+});
+
+test("stage one menu has an enabled source for every required ingredient",()=>{
+ const catalog=JSON.parse(fs.readFileSync(new URL("../data/game-content.json",import.meta.url),"utf8"));
+ const world=JSON.parse(fs.readFileSync(new URL("../data/default-world.json",import.meta.url),"utf8"));
+ const stage=world.stages.find(x=>x.id==="s1_1");
+ const dishes=catalog.dishes.filter(d=>Number(stage.goals[d.id])>0).map(d=>({...d,target:stage.goals[d.id],reserve:0,recipe:d.recipe.map(r=>({ingredient:r.ingredient,qty:r.qty}))}));
+ const result=analyzeIngredientAvailability(dishes,stage,catalog);
+ assert.deepEqual(result.missing.map(x=>x.id),[]);
+ assert.equal(result.rows.find(x=>x.id==="meat").expected,24);
+ assert.equal(result.rows.find(x=>x.id==="berry").expected,36);
+});
+
+test("editable catalogs contain all official monsters and valid item references",()=>{
+ const catalog=JSON.parse(fs.readFileSync(new URL("../data/game-content.json",import.meta.url),"utf8"));
+ assert.equal(catalog.monsters.length,16);
+ assert.ok(catalog.collection.nodeTypes.length>=3);
+ for(const monster of catalog.monsters)for(const drop of monster.drops)assert.ok(catalog.ingredients.some(item=>item.id===drop.item));
+ for(const node of catalog.collection.nodeTypes)for(const output of node.outputs)assert.ok(catalog.ingredients.some(item=>item.id===output.ingredient));
+});
+test("editor exposes add controls for gathering nodes and monsters plus product weight",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/新增採集點/);assert.match(html,/新增怪物/);assert.match(html,/data-k="weight"/);assert.match(html,/data-node-enabled/);assert.match(html,/data-monster-enabled/);
+});
+
+test("collection and monster catalogs expose inline editable ingredient visuals and drop rates",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/data-node-output-color/);
+ assert.match(html,/data-node-output-glyph/);
+ assert.match(html,/data-node-output-name/);
+ assert.match(html,/data-monster-color/);
+ assert.match(html,/data-monster-drop-item/);
+ assert.match(html,/data-monster-drop-rate/);
+ assert.match(html,/data-monster-drop-color/);
+ assert.match(html,/data-monster-drop-glyph/);
+ assert.match(html,/掉落機率（0–100%）/);
+});
+test("monster visuals expose inline color and size controls and product smoke toggle",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/data-monster-color/);
+ assert.match(html,/data-monster-size/);
+ assert.match(html,/成品冒煙效果/);
+ assert.match(html,/data-k="smoke"/);
+});
+test("catalog data has stable color and glyph defaults for all ingredients and visual defaults for monsters",()=>{
+ const catalog=JSON.parse(fs.readFileSync(new URL("../data/game-content.json",import.meta.url),"utf8"));
+ assert.ok(catalog.ingredients.every(x=>/^#[0-9a-f]{6}$/i.test(x.color)&&Array.from(x.glyph).length===1));
+ assert.ok(catalog.monsters.every(x=>/^#[0-9a-f]{6}$/i.test(x.color)&&x.size>=16&&x.size<=128));
+});
+
+test("preset initialization tolerates optional advanced controls absent from stage panel",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/const wave=\$\('metaWaveInterval'\);if\(wave\)wave\.onchange/);
+ assert.match(html,/const nodeRespawn=\$\('metaNodeRespawn'\);if\(nodeRespawn\)nodeRespawn\.onchange/);
+});
+test("resource and monster catalog cards edit per-stage generation enablement and counts",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/data-node-catalog-enabled/);
+ assert.match(html,/data-node-catalog-count/);
+ assert.match(html,/data-monster-catalog-enabled/);
+ assert.match(html,/data-monster-catalog-count/);
+ assert.match(html,/stageMeta\.nodes\[input\.dataset\.nodeCatalogCount\]=Math\.max\(0,Math\.floor\(Number\(input\.value\)\|\|0\)\)/);
+ assert.match(html,/if\(count\)list\.push\(\{id,count\}\);stageMeta\.enemies=list/);
+});
+test("monster catalog supports inline drop ingredient and percentage editing",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/data-monster-drop-item/);
+ assert.match(html,/data-monster-drop-rate/);
+ assert.match(html,/Math\.max\(0,Math\.min\(100,Number\(x\.value\)\|\|0\)\)\/100/);
+});
+
+test("resource inspector exposes random and disabled collection modes",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/value="__random__"/);
+ assert.match(html,/隨機生成（本關啟用的採集點種類）/);
+ assert.match(html,/value="__disabled__"/);
+ assert.match(html,/關閉採集點（保留位置、不產出）/);
+ assert.match(html,/o\.nodeTypeId=\$\('objNodeType'\)\.value/);
+});
+test("right inspector uses collapsible sections and batch export explains the repository destination",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/<details class="section" open><summary><h3>選取物件/);
+ assert.match(html,/<details class="section"><summary><h3>採集點總覽/);
+ assert.match(html,/將裡面的 <code>published\/<\/code> 資料夾整個上傳到/);
+ assert.match(html,/neverfade-level-editor\//);
+});
+
+test("published resource spawn spots retain the selected resource mode",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/resourceTypeId:o\.nodeTypeId\|\|'__random__'/);
+});
+
+test("monster activity range inspector supports specific, random, and disabled monster modes",()=>{
+ const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ assert.match(html,/id="objRangeMonsterType"/);
+ assert.match(html,/隨機生成（本關啟用的怪物種類）/);
+ assert.match(html,/關閉怪物（保留活動範圍、不產出）/);
+ assert.match(html,/o\.monsterTypeId=\$\('objRangeMonsterType'\)\.value/);
+ assert.match(html,/monsterTypeId:o\.monsterTypeId\|\|'__random__'/);
 });
