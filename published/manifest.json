@@ -3,7 +3,28 @@
   "game": "Neverfade",
   "maps": {
     "camp": "published/camp.json",
-    "stages": {}
+    "stages": {
+      "s1_1": "published/stages/s1_1.json",
+      "s1_2": "published/stages/s1_2.json",
+      "s1_3": "published/stages/s1_3.json",
+      "s1_4": "published/stages/s1_4.json",
+      "s1_5": "published/stages/s1_5.json",
+      "s2_1": "published/stages/s2_1.json",
+      "s2_2": "published/stages/s2_2.json",
+      "s2_3": "published/stages/s2_3.json",
+      "s2_4": "published/stages/s2_4.json",
+      "s2_5": "published/stages/s2_5.json",
+      "s3_1": "published/stages/s3_1.json",
+      "s3_2": "published/stages/s3_2.json",
+      "s3_3": "published/stages/s3_3.json",
+      "s3_4": "published/stages/s3_4.json",
+      "s3_5": "published/stages/s3_5.json",
+      "s4_1": "published/stages/s4_1.json",
+      "s4_2": "published/stages/s4_2.json",
+      "s4_3": "published/stages/s4_3.json",
+      "s4_4": "published/stages/s4_4.json",
+      "s4_5": "published/stages/s4_5.json"
+    }
   },
-  "notes": "Stage maps may be published individually after review. The private game imports only manifest-listed map JSON during CI and Cloudflare builds; unlisted stages continue using the legacy shared layout."
-}
+  "notes": "Stage maps are published as independent files. The private game imports only manifest-listed map JSON during CI and Cloudflare builds."
+}\n

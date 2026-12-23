@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "format": "neverfade-published-map",
+  "mapId": "s1_1",
+  "kind": "stage",
+  "layout": {
+    "platforms": [
+      {
+        "id": "ground",
+        "x": 0,
+        "y": 340,
+        "w": 1200,
+        "h": 70
+      },
+      {
+        "id": "editor_platform_147",
+        "x": 543,
+        "y": 304,
+        "w": 140,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_148",
+        "x": 1035,
+        "y": 304,
+        "w": 101,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_144",
+        "x": 152,
+        "y": 268,
+        "w": 170,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_146",
+        "x": 794,
+        "y": 268,
+        "w": 155,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_145",
+        "x": 375,
+        "y": 196,
+        "w": 190,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_176",
+        "x": 977,
+        "y": 196,
+        "w": 101,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_179",
+        "x": 734,
+        "y": 196,
+        "w": 33,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_178",
+        "x": 596,
+        "y": 124,
+        "w": 101,
+        "h": 14
+      }
+    ],
+    "nodeSpots": [
+      {
+        "x": 289,
+        "y": 244,
+        "resourceTypeId": "__random__"
+      },
+      {
+        "x": 370,
+        "y": 316,
+        "resourceTypeId": "__random__"
+      },
+      {
+        "x": 520,
+        "y": 172,
+        "resourceTypeId": "__random__"
+      },
+      {
+        "x": 578,
+        "y": 280,
+        "resourceTypeId": "__random__"
+      },
+      {
+        "x": 770,
+        "y": 316,
+        "resourceTypeId": "__random__"
+      },
+      {
+        "x": 842,
+        "y": 244,
+        "resourceTypeId": "__random__"
+      },
+      {
+        "x": 212,
+        "y": 316,
+        "resourceTypeId": "__random__"
+      },
+      {
+        "x": 646,
+        "y": 100,
+        "resourceTypeId": "__random__"
+      },
+      {
+        "x": 650,
+        "y": 280,
+        "resourceTypeId": "__random__"
+      },
+      {
+        "x": 437,
+        "y": 172,
+        "resourceTypeId": "__random__"
+      },
+      {
+        "x": 1100,
+        "y": 280,
+        "resourceTypeId": "__random__"
+      },
+      {
+        "x": 1028,
+        "y": 172,
+        "resourceTypeId": "__random__"
+      },
+      {
+        "x": 1166,
+        "y": 316,
+        "resourceTypeId": "__random__"
+      }
+    ],
+    "props": [
+      {
+        "id": "long_table_172",
+        "type": "table",
+        "x": 719,
+        "y": 340,
+        "width": 108,
+        "slots": 4,
+        "maxLoad": 4,
+        "interactionRadius": 28
+      },
+      {
+        "id": "trash_can_173",
+        "type": "trash",
+        "x": 950,
+        "y": 340,
+        "interactionRadius": 36
+      }
+    ],
+    "enemyRanges": [
+      {
+        "minX": 182,
+        "maxX": 342,
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 628,
+        "maxX": 848,
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 372,
+        "maxX": 564,
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 340,
+        "maxX": 480,
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 851,
+        "maxX": 1191,
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 486,
+        "maxX": 626,
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 794,
+        "maxX": 949,
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 976,
+        "maxX": 1080,
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 1032,
+        "maxX": 1171,
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 135,
+        "maxX": 295,
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 593,
+        "maxX": 697,
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 545,
+        "maxX": 681,
+        "monsterTypeId": "__random__"
+      }
+    ],
+    "ladders": [
+      {
+        "id": "149",
+        "x": 152,
+        "y": 268,
+        "w": 28,
+        "h": 72
+      },
+      {
+        "id": "150",
+        "x": 400,
+        "y": 196,
+        "w": 28,
+        "h": 107
+      },
+      {
+        "id": "151",
+        "x": 905,
+        "y": 268,
+        "w": 28,
+        "h": 72
+      },
+      {
+        "id": "152",
+        "x": 647,
+        "y": 304,
+        "w": 28,
+        "h": 36
+      },
+      {
+        "id": "153",
+        "x": 1035,
+        "y": 304,
+        "w": 28,
+        "h": 36
+      }
+    ],
+    "deliveryBox": {
+      "x": 1100,
+      "y": 304,
+      "interactionRadius": 58
+    },
+    "playerSpawn": {
+      "x": 291,
+      "y": 340
+    }
+  },
+  "processingStations": [
+    {
+      "id": "station_1",
+      "x": 488,
+      "y": 340,
+      "interactionRadius": 58
+    }
+  ],
+  "stageConfig": {
+    "timeSec": 480,
+    "enemyWaveIntervalSec": 90,
+    "nodeRespawnSec": 55,
+    "nodeHp": 1,
+    "goals": {
+      "stewed_chicken": 2,
+      "roast_pork": 2,
+      "roast_beef": 2
+    },
+    "reserveGoals": {
+      "stewed_chicken": 0,
+      "roast_pork": 0,
+      "roast_beef": 0
+    },
+    "nodes": {
+      "berry": 4,
+      "herb": 4,
+      "ore": 1
+    },
+    "enemies": [
+      {
+        "id": "mob_1a",
+        "count": 2
+      },
+      {
+        "id": "mob_1b",
+        "count": 2
+      }
+    ],
+    "processingStations": [
+      {
+        "id": "station_1",
+        "x": 488,
+        "y": 340,
+        "interactionRadius": 58
+      }
+    ],
+    "deliveryStarThresholds": [
+      180,
+      255,
+      300
+    ],
+    "deliveryValues": {
+      "stewed_chicken": 25,
+      "roast_pork": 50,
+      "roast_beef": 75
+    }
+  }
+}\n
