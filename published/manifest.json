@@ -27,4 +27,4 @@
     }
   },
   "notes": "Stage maps are published as independent files. The private game imports only manifest-listed map JSON during CI and Cloudflare builds."
-}\n
+}
