@@ -651,3 +651,13 @@ test("publish failure messages name the cause and next action", async () => {
   assert.ok(html.includes("describePublishFailure(response.status"), "publish flow uses failure describer");
   assert.ok(html.includes("describePublishFailure(0"), "network/CORS failure is explained, not raw Failed to fetch");
 });
+
+test("all published map JSON files are valid JSON (no trailing literal \\n)",()=>{
+  const files=["published/manifest.json","published/camp.json",
+    ...fs.readdirSync(new URL("../published/stages/",import.meta.url)).filter(f=>f.endsWith(".json")).map(f=>"published/stages/"+f)];
+  for(const f of files){
+    const text=fs.readFileSync(new URL("../"+f,import.meta.url),"utf8");
+    assert.doesNotThrow(()=>JSON.parse(text),f+" must be valid JSON");
+    assert.ok(!text.endsWith("}\\n")&&!text.endsWith("\\n"),f+" must not end with literal backslash-n");
+  }
+});
