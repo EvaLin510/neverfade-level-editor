@@ -470,3 +470,25 @@ test("right panel UI density and catalog fields contract", () => {
   assert.doesNotMatch(html, /data-node-output-qty[^>]*style="width:100%"/);
   assert.doesNotMatch(html, /data-monster-drop-rate[^>]*style="width:100%"/);
 });
+
+test("catalog cards group node/monster settings above outputs/drops", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  // Node card: 採集點設定 heading, then name/harvests/enabled/count, then 產出原料
+  const nodeCard = html.slice(html.indexOf("function renderNodeCatalog"), html.indexOf("function renderMonsterCatalog"));
+  const nodeOrder = ["採集點設定", "data-node-name", "data-node-harvests", "data-node-catalog-enabled", "data-node-catalog-count", "產出原料", "data-node-output-ingredient"];
+  let pos = -1;
+  for (const marker of nodeOrder) {
+    const next = nodeCard.indexOf(marker, pos + 1);
+    assert.ok(next > pos, `node card order: ${marker} must come after previous group`);
+    pos = next;
+  }
+  // Monster card: 怪物設定 heading, then id/name/enabled/count, then 掉落物
+  const monsterCard = html.slice(html.indexOf("function renderMonsterCatalog"));
+  const monsterOrder = ["怪物設定", "data-monster-id", "data-monster-catalog-enabled", "data-monster-catalog-count", "掉落物與掉落機率", "data-monster-drop-item"];
+  pos = -1;
+  for (const marker of monsterOrder) {
+    const next = monsterCard.indexOf(marker, pos + 1);
+    assert.ok(next > pos, `monster card order: ${marker} must come after previous group`);
+    pos = next;
+  }
+});

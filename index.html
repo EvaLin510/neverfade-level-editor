@@ -116,7 +116,9 @@ function renderNodeCatalog(){
  const c=defaultWorld?.gameContent||{},nodes=c.collection?.nodeTypes||[],ings=c.ingredients||[];
  const options=(selected)=>ings.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===selected?'selected':'')+'>'+esc(x.name)+'（'+esc(x.id)+'）</option>').join('');
  host.innerHTML=nodes.map((n,i)=>'<details class="catalog-card"'+(i===0?' open':'')+'><summary><span>'+esc(n.name||'採集點')+'</span><span class="sum-meta">本關 ×'+(Number(stageMeta?.nodes?.[n.id]??stageMeta?.nodes?.[n.outputs?.[0]?.ingredient])||0)+'</span></summary>'+
+ '<div class="inline-row"><b>採集點設定</b></div>'+
  '<div class="fgrid"><div class="fi w150"><label>採集點名稱</label><input aria-label="採集點名稱" data-node-name="'+i+'" value="'+esc(n.name||'')+'"></div><button class="btn" data-delete-node="'+i+'">刪除採集點</button></div>'+
+ '<div class="inline-row"><label>可採次數 <input type="number" min="0" class="w52" title="每個採集點估算可採集次數（0＝可重生）" data-node-harvests="'+i+'" value="'+(Number(n.harvestsPerNode)||0)+'"></label><span class="hint">0＝可重生</span><label>本關生成 <input type="checkbox" data-node-catalog-enabled="'+esc(n.id)+'" '+((Number(stageMeta?.nodes?.[n.id]??stageMeta?.nodes?.[n.outputs?.[0]?.ingredient])||0)>0?'checked':'')+'></label><label>數量 <input type="number" min="0" step="1" class="w52" aria-label="'+esc(n.name)+'本關生成數量" data-node-catalog-count="'+esc(n.id)+'" value="'+(Number(stageMeta?.nodes?.[n.id]??stageMeta?.nodes?.[n.outputs?.[0]?.ingredient])||0)+'"></label></div>'+
  '<div class="inline-row" style="justify-content:space-between"><b>產出原料</b><button class="btn" data-node-output-add="'+i+'">＋新增產出原料</button></div>'+
  (n.outputs||[]).map((o,j)=>{const ing=ings.find(x=>x.id===o.ingredient)||{};return '<div style="border-top:1px solid #edf0f2;padding:5px 0;margin-top:3px"><div class="fgrid">'+
  '<div class="fi w150"><label>原料</label><select data-node-output-ingredient="'+i+'" data-output-index="'+j+'">'+options(o.ingredient)+'</select></div>'+
@@ -125,7 +127,7 @@ function renderNodeCatalog(){
  '<div class="fi w52"><label>顏色</label><input type="color" aria-label="原料顏色" data-node-output-color="'+i+'" data-output-index="'+j+'" value="'+(/^#[0-9a-f]{6}$/i.test(ing.color||'')?ing.color:'#629b56')+'"></div>'+
  '<div class="fi w52"><label>顯示字</label><input maxlength="1" title="顯示中文字（1 字）" data-node-output-glyph="'+i+'" data-output-index="'+j+'" value="'+esc(ing.glyph||'料')+'"></div>'+
  '<button class="btn" data-node-output-delete="'+i+'" data-output-index="'+j+'">移除此產出</button></div></div>'}).join('')+
- '<div class="inline-row"><label>可採次數 <input type="number" min="0" class="w52" title="每個採集點估算可採集次數（0＝可重生）" data-node-harvests="'+i+'" value="'+(Number(n.harvestsPerNode)||0)+'"></label><span class="hint">0＝可重生</span><label>本關生成 <input type="checkbox" data-node-catalog-enabled="'+esc(n.id)+'" '+((Number(stageMeta?.nodes?.[n.id]??stageMeta?.nodes?.[n.outputs?.[0]?.ingredient])||0)>0?'checked':'')+'></label><label>數量 <input type="number" min="0" step="1" class="w52" aria-label="'+esc(n.name)+'本關生成數量" data-node-catalog-count="'+esc(n.id)+'" value="'+(Number(stageMeta?.nodes?.[n.id]??stageMeta?.nodes?.[n.outputs?.[0]?.ingredient])||0)+'"></label></div></details>'
+ '</details>'
  ).join('')||'<p class="hint">尚未建立採集點。</p>';
  host.querySelectorAll('[data-node-name]').forEach(x=>x.onchange=()=>{nodes[+x.dataset.nodeName].name=x.value.trim();catalogChanged()});
  host.querySelectorAll('[data-node-output-ingredient]').forEach(x=>x.onchange=()=>{const n=nodes[+x.dataset.nodeOutputIngredient],o=n.outputs[+x.dataset.outputIndex];o.ingredient=x.value;catalogChanged()});
@@ -145,8 +147,10 @@ function renderMonsterCatalog(){
  const c=defaultWorld?.gameContent||{},monsters=c.monsters||[],ings=c.ingredients||[];
  const options=(selected)=>ings.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===selected?'selected':'')+'>'+esc(x.name)+'（'+esc(x.id)+'）</option>').join('');
  host.innerHTML=monsters.map((m,i)=>'<details class="catalog-card"'+(i===0?' open':'')+'><summary><span>'+esc(m.name||m.id||'怪物')+'</span><span class="sum-meta">本關 ×'+(Number((stageMeta?.enemies||[]).find(x=>x.id===m.id)?.count)||0)+'</span></summary>'+
+ '<div class="inline-row"><b>怪物設定</b></div>'+
  '<div class="fgrid"><div class="fi w96"><label>怪物 ID</label><input data-monster-id="'+i+'" value="'+esc(m.id)+'"></div><div class="fi w96"><label>怪物名稱</label><input data-monster-name="'+i+'" value="'+esc(m.name||'')+'"></div><button class="btn" data-delete-monster="'+i+'">刪除怪物</button></div>'+
  '<div class="fgrid"><div class="fi w52"><label>顏色</label><input type="color" aria-label="怪物顏色" data-monster-color="'+i+'" value="'+(/^#[0-9a-f]{6}$/i.test(m.color||'')?m.color:'#c45d5d')+'"></div><div class="fi w64"><label>顯示尺寸 px</label><input type="number" min="16" max="128" data-monster-size="'+i+'" value="'+(Number(m.size)||32)+'"></div><div class="fi w52"><label>階級 T</label><input type="number" min="1" data-monster-tier="'+i+'" value="'+(Number(m.tier)||1)+'"></div></div>'+
+ '<div class="inline-row"><label>本關生成 <input type="checkbox" data-monster-catalog-enabled="'+esc(m.id)+'" '+((Number((stageMeta?.enemies||[]).find(x=>x.id===m.id)?.count)||0)>0?'checked':'')+'></label><label>數量 <input type="number" min="0" step="1" class="w52" aria-label="'+esc(m.name||m.id)+'本關生成數量" data-monster-catalog-count="'+esc(m.id)+'" value="'+(Number((stageMeta?.enemies||[]).find(x=>x.id===m.id)?.count)||0)+'"></label></div>'+
  '<div class="inline-row" style="justify-content:space-between"><b>掉落物與掉落機率（百分比）</b><button class="btn" data-monster-drop-add="'+i+'">＋新增掉落物</button></div>'+
  (m.drops||[]).map((d,j)=>{const ing=ings.find(x=>x.id===d.item)||{};return '<div style="border-top:1px solid #edf0f2;padding:5px 0;margin-top:3px"><div class="fgrid">'+
  '<div class="fi w150"><label>掉落原料</label><select data-monster-drop-item="'+i+'" data-drop-index="'+j+'">'+options(d.item)+'</select></div>'+
@@ -155,7 +159,7 @@ function renderMonsterCatalog(){
  '<div class="fi w52"><label>顏色</label><input type="color" aria-label="原料顏色" data-monster-drop-color="'+i+'" data-drop-index="'+j+'" value="'+(/^#[0-9a-f]{6}$/i.test(ing.color||'')?ing.color:'#629b56')+'"></div>'+
  '<div class="fi w52"><label>顯示字</label><input maxlength="1" title="顯示中文字（1 字）" data-monster-drop-glyph="'+i+'" data-drop-index="'+j+'" value="'+esc(ing.glyph||'料')+'"></div>'+
  '<button class="btn" data-monster-drop-delete="'+i+'" data-drop-index="'+j+'">移除</button></div></div>'}).join('')+
- '<div class="inline-row"><label>本關生成 <input type="checkbox" data-monster-catalog-enabled="'+esc(m.id)+'" '+((Number((stageMeta?.enemies||[]).find(x=>x.id===m.id)?.count)||0)>0?'checked':'')+'></label><label>數量 <input type="number" min="0" step="1" class="w52" aria-label="'+esc(m.name||m.id)+'本關生成數量" data-monster-catalog-count="'+esc(m.id)+'" value="'+(Number((stageMeta?.enemies||[]).find(x=>x.id===m.id)?.count)||0)+'"></label></div></details>'
+ '</details>'
  ).join('')||'<p class="hint">尚未建立怪物。</p>';
  host.querySelectorAll('[data-monster-id]').forEach(x=>x.onchange=()=>{const m=monsters[+x.dataset.monsterId],id=x.value.trim();if(monsters.some((v,k)=>k!==+x.dataset.monsterId&&v.id===id)){alert('怪物 ID 已存在');x.value=m.id;return}const old=m.id;m.id=id;stageMeta.enemies=(stageMeta.enemies||[]).map(e=>e.id===old?{...e,id}:e);catalogChanged()});
  host.querySelectorAll('[data-monster-name]').forEach(x=>x.onchange=()=>{monsters[+x.dataset.monsterName].name=x.value.trim();catalogChanged()});
