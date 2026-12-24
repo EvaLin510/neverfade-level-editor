@@ -331,3 +331,42 @@ export function describePublishFailure(status, data) {
   if (status >= 500) return serverError + "（HTTP " + status + "）：發布 Worker 或 GitHub 暫時錯誤，稍後重試；持續失敗請看下方階段/GitHub 細節。";
   return serverError + "（HTTP " + status + "）";
 }
+
+export function stableStringify(value) {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return "[" + value.map(stableStringify).join(",") + "]";
+  return "{" + Object.keys(value).sort().map(k => JSON.stringify(k) + ":" + stableStringify(value[k])).join(",") + "}";
+}
+
+// candidates: [{path,label,document}]; publishedByPath: {path: parsedJson|null}
+// A map counts as changed when GitHub has no copy or the content differs.
+export function selectChangedMaps(candidates = [], publishedByPath = {}) {
+  return candidates.filter(c => {
+    const published = publishedByPath[c.path];
+    return published == null || stableStringify(published) !== stableStringify(c.document);
+  });
+}
+
+export function summarizePublishResults(results = []) {
+  const ok = results.filter(r => r.ok);
+  const failed = results.filter(r => !r.ok);
+  const lines = [`發布完成：成功 ${ok.length} 張，失敗 ${failed.length} 張`];
+  if (ok.length) lines.push("成功：" + ok.map(r => r.label).join("、"));
+  for (const r of failed) lines.push(`失敗：${r.label}（${r.error || "未知錯誤"}）`);
+  return lines.join("\n");
+}
+
+export function documentHash(document) {
+  const text = stableStringify(document);
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  for (let i = 0; i < text.length; i++) {
+    h1 = Math.imul(h1 ^ text.charCodeAt(i), 0x01000193) >>> 0;
+    h2 = Math.imul(h2 + text.charCodeAt(i), 0x85ebca6b) >>> 0;
+  }
+  return text.length + ":" + h1.toString(16) + ":" + h2.toString(16);
+}
+
+// hashes: {label: hash recorded at last successful publish}; missing = never recorded
+export function selectChangedByHash(candidates = [], hashes = {}) {
+  return candidates.filter(c => hashes[c.label] !== documentHash(c.document));
+}

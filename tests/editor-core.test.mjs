@@ -661,3 +661,46 @@ test("all published map JSON files are valid JSON (no trailing literal \\n)",()=
     assert.ok(!text.endsWith("}\\n")&&!text.endsWith("\\n"),f+" must not end with literal backslash-n");
   }
 });
+
+import { selectChangedMaps, summarizePublishResults, stableStringify } from "../src/editor-core.mjs";
+
+test("publish-all selects only maps differing from published content, camp first", () => {
+  const candidates = [
+    { path: "published/camp.json", label: "營地", document: { mapId: "camp", layout: { a: 1 } } },
+    { path: "published/stages/s1_1.json", label: "s1_1", document: { mapId: "s1_1", layout: { b: 2 } } },
+    { path: "published/stages/s1_2.json", label: "s1_2", document: { mapId: "s1_2", layout: { c: 3 } } },
+  ];
+  const published = {
+    "published/camp.json": { layout: { a: 1 }, mapId: "camp" },
+    "published/stages/s1_1.json": { mapId: "s1_1", layout: { b: 99 } },
+    // s1_2 missing on GitHub -> counts as changed
+  };
+  assert.deepEqual(selectChangedMaps(candidates, published).map(m => m.label), ["s1_1", "s1_2"]);
+  assert.equal(stableStringify({ b: 1, a: [2, { d: 4, c: 3 }] }), stableStringify({ a: [2, { c: 3, d: 4 }], b: 1 }));
+});
+
+test("publish-all summary keeps going after a failure and reports each result", () => {
+  const text = summarizePublishResults([
+    { label: "營地", ok: true },
+    { label: "s1_1", ok: false, error: "HTTP 502" },
+    { label: "s1_2", ok: true },
+  ]);
+  assert.match(text, /成功 2/);
+  assert.match(text, /失敗 1/);
+  assert.match(text, /s1_1.*HTTP 502/);
+});
+
+test("generated published JSON ends with a real newline, not a literal backslash-n", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(!html.includes('+"\\\\n"'), "index.html must not append a literal \\n to JSON content");
+});
+
+import { documentHash, selectChangedByHash } from "../src/editor-core.mjs";
+test("publish-all hash tracking: unchanged hash skipped, missing hash included", () => {
+  const a = { label: "營地", document: { mapId: "camp", x: 1 } };
+  const b = { label: "s1_1", document: { mapId: "s1_1", x: 2 } };
+  const c = { label: "s1_2", document: { mapId: "s1_2", x: 3 } };
+  const hashes = { "營地": documentHash(a.document), "s1_1": "stale" };
+  assert.deepEqual(selectChangedByHash([a, b, c], hashes).map(m => m.label), ["s1_1", "s1_2"]);
+  assert.equal(documentHash({ b: 1, a: 2 }), documentHash({ a: 2, b: 1 }));
+});
