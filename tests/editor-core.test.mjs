@@ -704,3 +704,20 @@ test("publish-all hash tracking: unchanged hash skipped, missing hash included",
   assert.deepEqual(selectChangedByHash([a, b, c], hashes).map(m => m.label), ["s1_1", "s1_2"]);
   assert.equal(documentHash({ b: 1, a: 2 }), documentHash({ a: 2, b: 1 }));
 });
+
+import { labDeployMessage, shouldTriggerLabDeploy } from "../src/editor-core.mjs";
+test("publish triggers Lab deploy exactly once: single publish, or publish-all with >=1 success", () => {
+  assert.equal(shouldTriggerLabDeploy("single", []), true);
+  assert.equal(shouldTriggerLabDeploy("all", [{ ok: true }, { ok: false }]), true);
+  assert.equal(shouldTriggerLabDeploy("all", [{ ok: false }]), false);
+  assert.equal(shouldTriggerLabDeploy("all", []), false);
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(html.includes("deployLab:true"), "single publish asks Worker to deploy Lab");
+  assert.ok(html.includes('action:"deploy-lab"'), "publish-all triggers Lab once after the batch");
+  assert.ok(!html.includes("neverfade.eva5107911.workers.dev"), "editor must not auto-deploy production");
+});
+test("lab deploy message tells user Lab is deploying with link, or warns on failure", () => {
+  assert.match(labDeployMessage({ triggered: true }), /Lab 部署中.*neverfade-carry-history-lab\.eva5107911\.workers\.dev/);
+  assert.match(labDeployMessage({ triggered: false, error: "HTTP 500" }), /Lab.*未觸發|Lab.*失敗/);
+  assert.match(labDeployMessage(null), /Lab/);
+});

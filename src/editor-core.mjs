@@ -370,3 +370,18 @@ export function documentHash(document) {
 export function selectChangedByHash(candidates = [], hashes = {}) {
   return candidates.filter(c => hashes[c.label] !== documentHash(c.document));
 }
+
+export const LAB_URL = "https://neverfade-carry-history-lab.eva5107911.workers.dev";
+
+// Lab auto-deploy fires exactly once per publish action: always for a single
+// publish, and for publish-all only when at least one map succeeded.
+export function shouldTriggerLabDeploy(mode, results = []) {
+  if (mode === "single") return true;
+  return results.some(r => r && r.ok);
+}
+
+export function labDeployMessage(labDeploy) {
+  if (labDeploy && labDeploy.triggered) return "Lab 部署中，約幾分鐘後可測：" + LAB_URL;
+  const reason = labDeploy && labDeploy.error ? "（" + labDeploy.error + "）" : "";
+  return "地圖已發布，但 Lab 自動部署未觸發" + reason + "；正式版未更動，Lab 需手動觸發部署後才會更新。";
+}
