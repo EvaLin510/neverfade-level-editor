@@ -601,3 +601,10 @@ test("stage id is a dropdown of legal ids, synced with header selector", async (
   assert.equal(core.presetKeyForStageId("custom_1", legal), "draft:custom_1");
   assert.equal(core.presetKeyForStageId("copy_2", legal), "draft:copy_2");
 });
+
+test("stage generation labels state quota and wave semantics",()=>{
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  assert.match(html,/同時存在數量（採完原地重生）/);
+  assert.match(html,/每波數量（開場＋每波次間隔一波）/);
+  assert.match(html,/怪物波次間隔（秒）[\s\S]{0,200}開場一批/);
+});
