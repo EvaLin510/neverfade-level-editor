@@ -187,7 +187,7 @@ test("the editor exposes full-stage duplication and loads the game catalog",()=>
   assert.match(html,/duplicateStagePreset\(source,id,/);
   assert.match(html,/new URL\('\.\/data\/game-content\.json',import\.meta\.url\)/);
   assert.match(html,/migratePresetCatalog\(preset,key\)/);
-  assert.match(html,/採集點候選位置/);
+  assert.match(html,/配額合計/);
 });
 
 

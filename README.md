@@ -35,7 +35,9 @@ All layers are visible by default. **全顯示** and **全隱藏** quickly toggl
 
 - Use **↶ 復原** or `Ctrl+Z` to undo the last editing operation; use **↷ 重做** or `Ctrl+Y` to restore an undone operation. History groups a full drag into one step and keeps up to 100 steps.
 - Drag objects on the canvas or edit exact X/Y/width/height in the inspector.
-- Hold `Shift` while dragging to constrain movement to horizontal or vertical; the dominant drag direction selects the axis. Release `Shift` to resume free movement.\n- Enable **鎖定縮放比** to preserve the selected object's current width-to-height ratio when resizing either dimension. The setting is saved with the object.\n- Use **一鍵貼地** to align the selected object's bottom edge with the nearest platform top beneath it that overlaps horizontally. It works with fixed and moving platforms; platform objects themselves are excluded.
+- Hold `Shift` while dragging to constrain movement to horizontal or vertical; the dominant drag direction selects the axis. Release `Shift` to resume free movement.
+- Enable **鎖定縮放比** to preserve the selected object's current width-to-height ratio when resizing either dimension. The setting is saved with the object.
+- Use **一鍵貼地** to align the selected object's bottom edge with the nearest platform top beneath it that overlaps horizontally. It works with fixed and moving platforms; platform objects themselves are excluded.
 - Edit stage time, objective counts, and resource counts in the configuration panel.
 - Enemy definitions and processing stations can be edited as JSON.
 - Add custom ingredients and dishes, with price, target quantity, reserve quantity, and per-dish recipes.
@@ -84,7 +86,7 @@ The GitHub fine-grained token and publisher password are stored as Cloudflare Wo
 
 Worker endpoint: `https://neverfade-map-publisher.eva5107911.workers.dev`.
 
-Both GitHub Actions CI and the private game's Cloudflare Workers Builds production build fetch the latest public commit read-only and run the validated map importer before building. Cloudflare deploys only after the production build command succeeds; the currently deployed Worker remains unchanged until that happens.
+Both GitHub Actions CI and the private game's Cloudflare Workers Builds Lab build (feat branch trigger only; merging the game main does not deploy) fetch the latest public commit read-only and run the validated map importer before building. Cloudflare deploys only after the build command succeeds; the currently deployed Worker remains unchanged until that happens.
 
 The `maps.stages` allow-list currently lists all 20 stages (s1_1–s4_5), each published as an independent file; their resource spots default to `__random__` (random per stage node counts) unless a spot is explicitly assigned a resource type in the editor. Single-player and multiplayer now resolve isolated layouts by stage ID, and the private importer supports validated stage JSON. The editor keeps each stage's working menu, ingredient list, objectives, and map objects isolated when switching presets. Newly opened delivery stages initialize menu targets from that stage's existing delivery objectives; non-delivery stages do not inherit the default food menu. Add a stage file under `published/stages/` and its exact path to the manifest only after that stage's layout has been reviewed.
 
@@ -102,7 +104,7 @@ All placed objects except land itself (platform and movingPlatform) must sit on 
 
 ## Current game resource and menu catalog
 
-The editor loads `data/game-content.json`, imported from the game's `data/balance.json` at source commit `4b1dec9246f500069265ceaa355b636bb550beb9`. The catalog includes all seven current material items, their source category, the three deliverable food recipes, processing time, carry weight, and delivery value. Food recipes use the runtime material requirements (herb, berry, and meat); legacy placeholder recipes such as a dish requiring one unit of itself are migrated when old browser drafts are opened. The stage metadata shows localized names for resource-node counts, while the map's 13 resource objects remain candidate spawn positions; each stage's `nodes` configuration controls the generated material counts.
+The editor loads `data/game-content.json`, generated from the game's `data/balance.json` by `scripts/generate-game-content.mjs` (source commit recorded inside the file; regenerate and `--check` after balance changes). The catalog includes all seven current material items, their source category, the three deliverable food recipes, processing time, carry weight, and delivery value. Food recipes use the runtime material requirements (herb, berry, and meat); legacy placeholder recipes such as a dish requiring one unit of itself are migrated when old browser drafts are opened. The stage metadata shows localized names for resource-node counts, while resource spots are authored placements: explicitly typed spots always spawn, `__random__` spots fill the stage `nodes` quota, `__disabled__` spots never spawn, and the game never invents spots beyond those authored. The stage metadata panel shows quota total vs enabled spots and warns when quota exceeds spots or typed spots exceed quota.
 
 ## Duplicate an entire stage
 
