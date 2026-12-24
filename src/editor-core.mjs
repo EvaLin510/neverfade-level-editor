@@ -3,7 +3,7 @@ export function analyzeIngredientAvailability(dishes=[],stageMeta={},catalog={})
  const ingredients=catalog.ingredients||[],nodes=catalog.collection?.nodeTypes||[],monsters=catalog.monsters||[],activeMonsters=(stageMeta.enemies||[]).filter(x=>Number(x.count)>0),waveInterval=Math.max(0,Number(stageMeta.enemyWaveIntervalSec)||0),waveCount=waveInterval>0?1+Math.floor(Math.max(0,(Number(stageMeta.timeSec)||480)-1)/waveInterval):1,needs=new Map();
  for(const dish of dishes||[]){const servings=Math.max(0,Number(dish.target)||0)+Math.max(0,Number(dish.reserve)||0);if(!servings)continue;for(const row of dish.recipe||[]){const found=ingredients.find(x=>x.id===row.ingredient||x.name===row.ingredient),id=found?.id||String(row.ingredient||"");if(!id)continue;const v=needs.get(id)||{id,name:found?.name||row.ingredient,required:0,sources:[],expected:0};v.required+=Math.max(0,Number(row.qty)||0)*servings;needs.set(id,v)}}
  const rows=[...needs.values()].map(v=>{for(const node of nodes){const configured=Number(stageMeta.nodes?.[node.id]??stageMeta.nodes?.[node.outputs?.[0]?.ingredient])||0;if(configured<=0)continue;for(const output of node.outputs||[]){if(output.ingredient!==v.id)continue;const configuredHarvests=Math.max(0,Number(node.harvestsPerNode)||0),respawn=Math.max(0,Number(stageMeta.nodeRespawnSec)||0),duration=Math.max(0,Number(stageMeta.timeSec)||480),harvests=configuredHarvests>0?configuredHarvests:respawn>0?1+Math.floor(Math.max(0,duration-1)/respawn):0,expected=harvests>0?configured*Math.max(0,Number(output.qty)||0)*harvests:null;if(expected!==null)v.expected+=expected;v.sources.push({type:"採集點",name:node.name,count:configured,expected,repeatable:harvests===0})}}
- for(const entry of activeMonsters){const monster=monsters.find(x=>x.id===entry.id);if(!monster)continue;for(const drop of monster.drops||[]){if(drop.item!==v.id)continue;const guaranteed=drop.item==="meat",expected=Number(entry.count||0)*waveCount*(guaranteed?Math.max(0,Number(monster.meatYield)||0):Math.max(0,Number(drop.rate)||0));v.expected+=expected;v.sources.push({type:"怪物",name:monster.name||monster.id,count:Number(entry.count)||0,rate:guaranteed?null:Number(drop.rate)||0,expected,guaranteed,waveCount})}}
+ for(const entry of activeMonsters){const monster=monsters.find(x=>x.id===entry.id);if(!monster)continue;for(const drop of monster.drops||[]){if(drop.item!==v.id)continue;const guaranteed=drop.item==="meat",expected=Number(entry.count||0)*waveCount*(guaranteed?Math.max(0,Number(monster.meatYield)||0):Math.max(0,Number(drop.rate)||0));v.expected+=expected;v.sources.push({type:"怪物",name:monsterDisplayName(monster,monsters),count:Number(entry.count)||0,rate:guaranteed?null:Number(drop.rate)||0,expected,guaranteed,waveCount})}}
  v.available=v.sources.length>0;const quantified=v.sources.some(s=>s.expected!==null);v.sufficient=quantified&&v.expected>=v.required;v.status=!v.available?"missing":!quantified?"source-only":v.sufficient?"sufficient":"possible-shortage";return v});
  return {rows,missing:rows.filter(x=>x.status==="missing"),shortages:rows.filter(x=>x.status==="possible-shortage"),sufficient:rows.filter(x=>x.status==="sufficient")};
 }
@@ -261,4 +261,22 @@ export function createZipArchive(files = []) {
     cursor += part.length;
   }
   return archive;
+}
+
+// Short monster label: "T{tier} {name}". Only when same tier+name collide
+// (e.g. four T1 怪) append the smallest distinguishing marker:
+// rankName for 菁英/首領, variant letter (A/B) for 一般 a/b.
+export function monsterDisplayName(monster, allMonsters = []) {
+  const raw = String(monster?.name || "").trim();
+  const name = !raw || raw === String(monster?.id || "") ? "怪" : raw;
+  const tier = Math.max(1, Number(monster?.tier) || 1);
+  const base = `T${tier} ${name}`;
+  const peers = (allMonsters || []).filter(
+    (m) => m !== monster && (Math.max(1, Number(m?.tier) || 1)) === tier && monsterDisplayName(m, []) === `T${tier} ${name}`
+  );
+  if (!peers.length) return base;
+  const rank = String(monster?.rankName || "").trim();
+  if (rank && rank !== "一般") return `${base}·${rank}`;
+  const suffix = String(monster?.id || "").match(/([a-z])$/i)?.[1];
+  return suffix ? `${base}${suffix.toUpperCase()}` : base;
 }

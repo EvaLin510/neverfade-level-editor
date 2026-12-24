@@ -4,6 +4,7 @@ import fs from "node:fs";
 import {
   createStageMenuFromGoals,
   analyzeIngredientAvailability,
+  monsterDisplayName,
   mergeMenuTargetsIntoGoals,
   calculateDeliveryStarThresholds,
   buildDeliveryMenuConfig,
@@ -549,4 +550,27 @@ test("left panel: map objects first, palette 3 columns compact", () => {
   assert.match(html, /\.palette\{display:grid;grid-template-columns:repeat\(3,1fr\)/);
   assert.match(html, /\.tool\{[^}]*padding:5px 2px/);
   assert.match(html, /\.tool \.emoji\{font-size:15px/);
+});
+
+test("monster display name: tier + name only, no mob_ id, minimal same-tier marker", () => {
+  const all = [
+    { id: "mob_1a", name: "mob_1a", tier: 1, rankName: "一般" },
+    { id: "mob_1b", name: "怪", tier: 1, rankName: "一般" },
+    { id: "mob_1elite", name: "怪", tier: 1, rankName: "菁英" },
+    { id: "mob_1boss", name: "怪", tier: 1, rankName: "首領" },
+    { id: "mob_2a", name: "怪", tier: 2, rankName: "一般" },
+    { id: "custom_wolf", name: "野狼", tier: 2, rankName: "一般" },
+  ];
+  const names = all.map((m) => monsterDisplayName(m, all));
+  for (const n of names) assert.ok(!n.includes("mob_"), `no id in display: ${n}`);
+  assert.equal(new Set(names).size, names.length, "all distinguishable");
+  assert.match(names[0], /^T1 怪/);
+  assert.match(names[2], /菁英/);
+  assert.match(names[3], /首領/);
+  assert.equal(names[5], "T2 野狼", "unique name stays short");
+  // index.html list/summary/inspector must use the helper, not rankName/id concat
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(!html.includes("rankName||"), "no rankName concat in index.html");
+  assert.ok(!html.includes("esc(m.name||m.id)+'（'+esc(m.id)"), "no id suffix in monster list");
+  assert.ok((html.match(/monsterDisplayName\(/g) || []).length >= 3, "helper used in list, card summary, inspector");
 });
