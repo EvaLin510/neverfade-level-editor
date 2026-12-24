@@ -442,3 +442,18 @@ test("monster activity range inspector supports specific, random, and disabled m
  assert.match(html,/o\.monsterTypeId=\$\('objRangeMonsterType'\)\.value/);
  assert.match(html,/monsterTypeId:o\.monsterTypeId\|\|'__random__'/);
 });
+
+test("right panel UI density and catalog fields contract", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  // compact right panel matching left density
+  assert.match(html, /\.right\{font-size:12px\}/);
+  assert.match(html, /\.right input,\.right select\{padding:5px 6px[^}]*font-size:12px/);
+  assert.match(html, /\.right label\{font-size:11px/);
+  // catalog cards collapsible, first open only
+  assert.match(html, /class="catalog-card"/);
+  assert.match(html, /catalog-card"\'\+\(i===0\?' open':''\)/);
+  // all node catalog fields preserved
+  for (const attr of ["data-delete-node","data-node-name","data-node-output-ingredient","data-node-output-name","data-node-output-qty","data-node-output-color","data-node-output-glyph","data-node-output-add","data-node-output-delete","data-node-harvests","data-node-catalog-enabled","data-node-catalog-count","data-delete-monster","data-monster-drop-add"]) {
+    assert.ok(html.includes(attr), `missing field ${attr}`);
+  }
+});
