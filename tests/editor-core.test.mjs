@@ -51,10 +51,13 @@ test("delivery menu goals can be added alongside kill and resource objectives",(
   assert.deepEqual(result,{killElite:1,herb:3,stewed_chicken:2});
 });
 
-test("automatic delivery star thresholds match the 60/85/100 percent policy",()=>{
+test("automatic delivery star thresholds match the 60/85/120 percent policy",()=>{
   assert.deepEqual(calculateDeliveryStarThresholds([
     {target:2,price:120},{target:2,price:180},{target:2,price:220}
-  ]),[624,884,1040]);
+  ]),[624,884,1248]);
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  assert.match(html,/自動計算（目標全額的 60%／85%／120%）/);
+  assert.doesNotMatch(html,/60%／85%／100%/);
 });
 
 test("manual thresholds survive when menu revenue is zero",()=>{
