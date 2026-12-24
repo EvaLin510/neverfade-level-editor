@@ -515,3 +515,22 @@ test("catalog cards group node/monster settings above outputs/drops", () => {
     pos = next;
   }
 });
+
+test("stage selector is always visible in header, single entry outside collapsibles", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  // exactly one preset selector
+  assert.equal((html.match(/id="presetSelect"/g) || []).length, 1);
+  // it lives in the header, before <main>, labelled 目前關卡, with current label
+  const header = html.slice(html.indexOf("<header>"), html.indexOf("</header>"));
+  assert.ok(header.includes("目前關卡"), "header must label the selector 目前關卡");
+  assert.ok(header.includes('id="presetSelect"'), "presetSelect must be in header");
+  assert.ok(header.includes('id="currentStageLabel"'), "header must show current stage id/name");
+  // not inside the collapsible 關卡設定 section, and old label gone
+  const stageSettings = html.slice(html.indexOf("<h3>關卡設定</h3>"), html.indexOf("<h3>本關生成與參數</h3>"));
+  assert.ok(!stageSettings.includes("presetSelect"), "selector must not be duplicated in 關卡設定");
+  assert.ok(!html.includes("載入既有配置"), "old hidden label must be gone");
+  // 關卡設定 keeps id/name/size/grid
+  for (const id of ["stageId", "stageName", "mapW", "mapH", "gridSize"]) {
+    assert.ok(stageSettings.includes(`id="${id}"`), `關卡設定 keeps ${id}`);
+  }
+});
