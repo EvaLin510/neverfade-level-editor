@@ -453,7 +453,20 @@ test("right panel UI density and catalog fields contract", () => {
   assert.match(html, /class="catalog-card"/);
   assert.match(html, /catalog-card"\'\+\(i===0\?' open':''\)/);
   // all node catalog fields preserved
-  for (const attr of ["data-delete-node","data-node-name","data-node-output-ingredient","data-node-output-name","data-node-output-qty","data-node-output-color","data-node-output-glyph","data-node-output-add","data-node-output-delete","data-node-harvests","data-node-catalog-enabled","data-node-catalog-count","data-delete-monster","data-monster-drop-add"]) {
+  for (const attr of ["data-delete-node","data-node-name","data-node-output-ingredient","data-node-output-name","data-node-output-qty","data-node-output-color","data-node-output-glyph","data-node-output-add","data-node-output-delete","data-node-harvests","data-node-catalog-enabled","data-node-catalog-count","data-delete-monster","data-monster-id","data-monster-name","data-monster-color","data-monster-size","data-monster-tier","data-monster-drop-item","data-monster-drop-name","data-monster-drop-rate","data-monster-drop-color","data-monster-drop-glyph","data-monster-drop-add","data-monster-drop-delete","data-monster-catalog-enabled","data-monster-catalog-count"]) {
     assert.ok(html.includes(attr), `missing field ${attr}`);
   }
+  // field widths sized to content, multi-column rows (2026-12-24 user correction:
+  // short fields must not stretch full panel width)
+  assert.match(html, /\.fgrid\{display:flex;flex-wrap:wrap/);
+  for (const cls of ["w52","w64","w80","w96","w150","w230"]) {
+    assert.match(html, new RegExp(`\\.${cls}\\{width:${cls.slice(1)}px\\}`), `missing width class ${cls}`);
+  }
+  // short-content catalog fields are not full width anymore
+  assert.doesNotMatch(html, /style="width:100%" aria-label="採集點名稱"/);
+  assert.doesNotMatch(html, /<select style="width:100%" data-node-output-ingredient/);
+  assert.doesNotMatch(html, /<select style="width:100%" data-monster-drop-item/);
+  assert.doesNotMatch(html, /maxlength="1" style="width:100%"/);
+  assert.doesNotMatch(html, /data-node-output-qty[^>]*style="width:100%"/);
+  assert.doesNotMatch(html, /data-monster-drop-rate[^>]*style="width:100%"/);
 });
