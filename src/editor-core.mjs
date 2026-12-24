@@ -141,7 +141,7 @@ export function duplicateStagePreset(preset, newId, newName) {
 }
 
 
-export const DEFAULT_PLAYER_JUMP_HEIGHT = 72;
+export const DEFAULT_PLAYER_JUMP_HEIGHT = 65;
 export const JUMP_GUIDE_STEP_MULTIPLIER = 0.5;
 export function getJumpGuideBaseY(objects=[], stageHeight=544) {
   const ground=objects.filter(object=>isLandObject(object)&&(

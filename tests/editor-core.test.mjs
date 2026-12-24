@@ -196,7 +196,7 @@ test("the editor exposes full-stage duplication and loads the game catalog",()=>
 
 
 test("jump guides start at camp ground and extend upward every 0.5x to the canvas top",()=>{
-  assert.equal(DEFAULT_PLAYER_JUMP_HEIGHT,72);
+  assert.equal(DEFAULT_PLAYER_JUMP_HEIGHT,65);
   assert.equal(JUMP_GUIDE_STEP_MULTIPLIER,0.5);
   const camp=[{id:"ground",type:"platform",x:0,y:340,w:800,h:70,label:"營地主地面"}];
   const baseline=getJumpGuideBaseY(camp,544);
