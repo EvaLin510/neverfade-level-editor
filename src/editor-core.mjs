@@ -280,3 +280,13 @@ export function monsterDisplayName(monster, allMonsters = []) {
   const suffix = String(monster?.id || "").match(/([a-z])$/i)?.[1];
   return suffix ? `${base}${suffix.toUpperCase()}` : base;
 }
+
+// Map a stage id (from the 關卡 ID dropdown) to its preset key.
+// Legal ids are camp + official stages; anything else is an auto-numbered
+// draft (custom_N / copy_N) created by 新增關卡/複製, never free-typed.
+export function presetKeyForStageId(id, officialIds = []) {
+  const stageId = String(id || "").trim();
+  if (stageId === "camp") return "camp:camp";
+  if ((officialIds || []).includes(stageId)) return "stage:" + stageId;
+  return "draft:" + stageId;
+}

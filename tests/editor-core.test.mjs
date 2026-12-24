@@ -574,3 +574,27 @@ test("monster display name: tier + name only, no mob_ id, minimal same-tier mark
   assert.ok(!html.includes("esc(m.name||m.id)+'（'+esc(m.id)"), "no id suffix in monster list");
   assert.ok((html.match(/monsterDisplayName\(/g) || []).length >= 3, "helper used in list, card summary, inspector");
 });
+
+test("stage id is a dropdown of legal ids, synced with header selector", async () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  // no free-text stage id input anywhere
+  assert.ok(!/<input[^>]*id="stageId"/.test(html), "stageId must not be a free-text input");
+  assert.ok(/<select[^>]*id="stageId"/.test(html), "stageId must be a select");
+  // static options = camp + s1_1..s4_5 legal list
+  const sel = html.slice(html.indexOf('<select id="stageId"'), html.indexOf("</select>", html.indexOf('<select id="stageId"')));
+  const values = [...sel.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]);
+  const legal = ["camp", ...[1,2,3,4].flatMap(a => [1,2,3,4,5].map(b => `s${a}_${b}`))];
+  assert.deepEqual(values, legal);
+  // changing stageId dropdown activates the same preset as header selector (sync both ways)
+  assert.ok(html.includes("$('stageId').onchange"), "stageId select must have onchange syncing to preset");
+  assert.ok(html.includes("presetKeyForStageId"), "sync must map id -> preset key via core helper");
+  // renderPresetSelector rebuilds stageId options incl. drafts and sets its value
+  const rps = html.slice(html.indexOf("function renderPresetSelector"), html.indexOf("function renderStageMeta"));
+  assert.ok(rps.includes("$('stageId')"), "renderPresetSelector must sync stageId select");
+  // core helper mapping
+  const core = await import("../src/editor-core.mjs");
+  assert.equal(core.presetKeyForStageId("camp", legal), "camp:camp");
+  assert.equal(core.presetKeyForStageId("s2_3", legal), "stage:s2_3");
+  assert.equal(core.presetKeyForStageId("custom_1", legal), "draft:custom_1");
+  assert.equal(core.presetKeyForStageId("copy_2", legal), "draft:copy_2");
+});
