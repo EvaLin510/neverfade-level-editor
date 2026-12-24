@@ -367,16 +367,14 @@ test("editor exposes add controls for gathering nodes and monsters plus product 
  assert.match(html,/新增採集點/);assert.match(html,/新增怪物/);assert.match(html,/data-k="weight"/);assert.match(html,/data-node-enabled/);assert.match(html,/data-monster-enabled/);
 });
 
-test("collection and monster catalogs expose inline editable ingredient visuals and drop rates",()=>{
+test("ingredient visuals edited once in ingredient catalog, drop rates inline",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
- assert.match(html,/data-node-output-color/);
- assert.match(html,/data-node-output-glyph/);
- assert.match(html,/data-node-output-name/);
+ assert.match(html,/data-ingredient-color/);
+ assert.match(html,/data-ingredient-glyph/);
+ assert.match(html,/data-ingredient-name/);
  assert.match(html,/data-monster-color/);
  assert.match(html,/data-monster-drop-item/);
  assert.match(html,/data-monster-drop-rate/);
- assert.match(html,/data-monster-drop-color/);
- assert.match(html,/data-monster-drop-glyph/);
  assert.match(html,/掉落機率（0–100%）/);
 });
 test("monster visuals expose inline color and size controls and product smoke toggle",()=>{
@@ -397,14 +395,39 @@ test("preset initialization tolerates optional advanced controls absent from sta
  assert.match(html,/const wave=\$\('metaWaveInterval'\);if\(wave\)wave\.onchange/);
  assert.match(html,/const nodeRespawn=\$\('metaNodeRespawn'\);if\(nodeRespawn\)nodeRespawn\.onchange/);
 });
-test("resource and monster catalog cards edit per-stage generation enablement and counts",()=>{
+test("per-stage generation counts have exactly one entry (right stage panel)",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
- assert.match(html,/data-node-catalog-enabled/);
- assert.match(html,/data-node-catalog-count/);
- assert.match(html,/data-monster-catalog-enabled/);
- assert.match(html,/data-monster-catalog-count/);
- assert.match(html,/stageMeta\.nodes\[input\.dataset\.nodeCatalogCount\]=Math\.max\(0,Math\.floor\(Number\(input\.value\)\|\|0\)\)/);
- assert.match(html,/if\(count\)list\.push\(\{id,count\}\);stageMeta\.enemies=list/);
+ // right stage panel owns quota/monster counts
+ assert.match(html,/data-node-count/);
+ assert.match(html,/data-monster-count/);
+ // right catalog cards must not duplicate them
+ assert.doesNotMatch(html,/data-node-catalog-enabled/);
+ assert.doesNotMatch(html,/data-node-catalog-count/);
+ assert.doesNotMatch(html,/data-monster-catalog-enabled/);
+ assert.doesNotMatch(html,/data-monster-catalog-count/);
+ // dead duplicate JSON entries removed (goals edited via dishes, stations via canvas)
+ assert.doesNotMatch(html,/metaGoals/);
+ assert.doesNotMatch(html,/metaStations/);
+ // stage timing fields have a real entry on the right
+ assert.match(html,/id="metaWaveInterval"/);
+ assert.match(html,/id="metaNodeRespawn"/);
+ assert.match(html,/id="metaNodeHp"/);
+ // ingredient identity edited in exactly one place (原料定義)
+ assert.match(html,/data-ingredient-name/);
+ assert.doesNotMatch(html,/data-node-output-name/);
+ assert.doesNotMatch(html,/data-node-output-color/);
+ assert.doesNotMatch(html,/data-node-output-glyph/);
+ assert.doesNotMatch(html,/data-monster-drop-name/);
+ assert.doesNotMatch(html,/data-monster-drop-color/);
+ assert.doesNotMatch(html,/data-monster-drop-glyph/);
+ // hierarchy (2026-12-24 user): left = global definitions, right = this stage
+ const rightAt=html.indexOf('class="panel right"');
+ assert.ok(html.indexOf("原料定義")<rightAt,"ingredient definitions must be in left panel");
+ assert.ok(html.indexOf("採集點種類（含產出原料）")<rightAt,"node types must be in left panel");
+ assert.ok(html.indexOf("怪物種類（含掉落原料）")<rightAt,"monster types must be in left panel");
+ assert.ok(html.indexOf("菜色與關卡目標")>rightAt,"menu/goals must be in right panel");
+ assert.ok(html.indexOf("本關生成與參數")>rightAt,"stage generation must be in right panel");
+ assert.ok(html.indexOf("<h3>選取物件")>rightAt,"inspector must be in right panel");
 });
 test("monster catalog supports inline drop ingredient and percentage editing",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
@@ -424,7 +447,7 @@ test("resource inspector exposes random and disabled collection modes",()=>{
 test("right inspector uses collapsible sections and batch export explains the repository destination",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
  assert.match(html,/<details class="section" open><summary><h3>選取物件/);
- assert.match(html,/<details class="section"><summary><h3>採集點總覽/);
+ assert.match(html,/<details class="section"><summary><h3>採集點種類/);
  assert.match(html,/將裡面的 <code>published\/<\/code> 資料夾整個上傳到/);
  assert.match(html,/neverfade-level-editor\//);
 });
@@ -453,7 +476,7 @@ test("right panel UI density and catalog fields contract", () => {
   assert.match(html, /class="catalog-card"/);
   assert.match(html, /catalog-card"\'\+\(i===0\?' open':''\)/);
   // all node catalog fields preserved
-  for (const attr of ["data-delete-node","data-node-name","data-node-output-ingredient","data-node-output-name","data-node-output-qty","data-node-output-color","data-node-output-glyph","data-node-output-add","data-node-output-delete","data-node-harvests","data-node-catalog-enabled","data-node-catalog-count","data-delete-monster","data-monster-id","data-monster-name","data-monster-color","data-monster-size","data-monster-tier","data-monster-drop-item","data-monster-drop-name","data-monster-drop-rate","data-monster-drop-color","data-monster-drop-glyph","data-monster-drop-add","data-monster-drop-delete","data-monster-catalog-enabled","data-monster-catalog-count"]) {
+  for (const attr of ["data-delete-node","data-node-name","data-node-output-ingredient","data-node-output-qty","data-node-output-add","data-node-output-delete","data-node-harvests","data-ingredient-name","data-ingredient-color","data-ingredient-glyph","data-delete-monster","data-monster-id","data-monster-name","data-monster-color","data-monster-size","data-monster-tier","data-monster-drop-item","data-monster-drop-rate","data-monster-drop-add","data-monster-drop-delete"]) {
     assert.ok(html.includes(attr), `missing field ${attr}`);
   }
   // field widths sized to content, multi-column rows (2026-12-24 user correction:
@@ -475,7 +498,7 @@ test("catalog cards group node/monster settings above outputs/drops", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   // Node card: 採集點設定 heading, then name/harvests/enabled/count, then 產出原料
   const nodeCard = html.slice(html.indexOf("function renderNodeCatalog"), html.indexOf("function renderMonsterCatalog"));
-  const nodeOrder = ["採集點設定", "data-node-name", "data-node-harvests", "data-node-catalog-enabled", "data-node-catalog-count", "產出原料", "data-node-output-ingredient"];
+  const nodeOrder = ["採集點設定", "data-node-name", "data-node-harvests", "產出原料", "data-node-output-ingredient"];
   let pos = -1;
   for (const marker of nodeOrder) {
     const next = nodeCard.indexOf(marker, pos + 1);
@@ -484,7 +507,7 @@ test("catalog cards group node/monster settings above outputs/drops", () => {
   }
   // Monster card: 怪物設定 heading, then id/name/enabled/count, then 掉落物
   const monsterCard = html.slice(html.indexOf("function renderMonsterCatalog"));
-  const monsterOrder = ["怪物設定", "data-monster-id", "data-monster-catalog-enabled", "data-monster-catalog-count", "掉落物與掉落機率", "data-monster-drop-item"];
+  const monsterOrder = ["怪物設定", "data-monster-id", "掉落物與掉落機率", "data-monster-drop-item"];
   pos = -1;
   for (const marker of monsterOrder) {
     const next = monsterCard.indexOf(marker, pos + 1);
