@@ -13,56 +13,56 @@
         "h": 70
       },
       {
-        "id": "editor_platform_147",
+        "id": "editor_platform_129",
         "x": 543,
         "y": 304,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_148",
+        "id": "editor_platform_130",
         "x": 1035,
         "y": 304,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_144",
+        "id": "editor_platform_126",
         "x": 152,
         "y": 268,
         "w": 170,
         "h": 14
       },
       {
-        "id": "editor_platform_146",
+        "id": "editor_platform_128",
         "x": 794,
         "y": 268,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_145",
+        "id": "editor_platform_127",
         "x": 375,
         "y": 196,
         "w": 190,
         "h": 14
       },
       {
-        "id": "editor_platform_176",
+        "id": "editor_platform_157",
         "x": 977,
         "y": 196,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_179",
+        "id": "editor_platform_160",
         "x": 734,
         "y": 196,
         "w": 33,
         "h": 14
       },
       {
-        "id": "editor_platform_178",
+        "id": "editor_platform_159",
         "x": 596,
         "y": 124,
         "w": 101,
@@ -73,7 +73,7 @@
       {
         "x": 289,
         "y": 244,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "__disabled__"
       },
       {
         "x": 370,
@@ -83,62 +83,57 @@
       {
         "x": 520,
         "y": 172,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 578,
         "y": 280,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "__disabled__"
       },
       {
-        "x": 770,
+        "x": 769,
         "y": 316,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "__disabled__"
       },
       {
         "x": 842,
         "y": 244,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 212,
         "y": 316,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "__disabled__"
       },
       {
         "x": 646,
         "y": 100,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "herb"
       },
       {
         "x": 650,
         "y": 280,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "__disabled__"
       },
       {
-        "x": 437,
+        "x": 436,
         "y": 172,
-        "resourceTypeId": "__random__"
-      },
-      {
-        "x": 1100,
-        "y": 280,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "__disabled__"
       },
       {
         "x": 1028,
         "y": 172,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "herb"
       },
       {
-        "x": 1166,
+        "x": 1165,
         "y": 316,
         "resourceTypeId": "__random__"
       }
     ],
     "props": [
       {
-        "id": "long_table_172",
+        "id": "long_table_153",
         "type": "table",
         "x": 719,
         "y": 340,
@@ -148,7 +143,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_173",
+        "id": "trash_can_154",
         "type": "trash",
         "x": 950,
         "y": 340,
@@ -219,35 +214,35 @@
     ],
     "ladders": [
       {
-        "id": "149",
+        "id": "131",
         "x": 152,
         "y": 268,
         "w": 28,
         "h": 72
       },
       {
-        "id": "150",
+        "id": "132",
         "x": 400,
         "y": 196,
         "w": 28,
         "h": 107
       },
       {
-        "id": "151",
+        "id": "133",
         "x": 905,
         "y": 268,
         "w": 28,
         "h": 72
       },
       {
-        "id": "152",
+        "id": "134",
         "x": 647,
         "y": 304,
         "w": 28,
         "h": 36
       },
       {
-        "id": "153",
+        "id": "135",
         "x": 1035,
         "y": 304,
         "w": 28,
@@ -283,23 +278,23 @@
       "roast_beef": 2
     },
     "reserveGoals": {
-      "stewed_chicken": 0,
-      "roast_pork": 0,
-      "roast_beef": 0
+      "stewed_chicken": 1,
+      "roast_pork": 1,
+      "roast_beef": 1
     },
     "nodes": {
-      "berry": 4,
-      "herb": 4,
-      "ore": 1
+      "berry": 3,
+      "herb": 3,
+      "ore": 0
     },
     "enemies": [
       {
         "id": "mob_1a",
-        "count": 2
+        "count": 3
       },
       {
         "id": "mob_1b",
-        "count": 2
+        "count": 3
       }
     ],
     "processingStations": [
@@ -313,7 +308,7 @@
     "deliveryStarThresholds": [
       180,
       255,
-      300
+      360
     ],
     "deliveryValues": {
       "stewed_chicken": 25,
