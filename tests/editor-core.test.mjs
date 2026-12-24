@@ -534,3 +534,19 @@ test("stage selector is always visible in header, single entry outside collapsib
     assert.ok(stageSettings.includes(`id="${id}"`), `關卡設定 keeps ${id}`);
   }
 });
+
+test("left panel: map objects first, palette 3 columns compact", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const left = html.slice(html.indexOf('<aside class="panel">'), html.indexOf('<section class="workspace">'));
+  const order = ["地圖物件", "原料定義", "採集點種類", "怪物種類", "畫布操作"];
+  let pos = -1;
+  for (const marker of order) {
+    const next = left.indexOf(marker, pos + 1);
+    assert.ok(next > pos, `left panel order: ${marker} must come after previous section`);
+    pos = next;
+  }
+  // palette: 3 columns, compact tool cells
+  assert.match(html, /\.palette\{display:grid;grid-template-columns:repeat\(3,1fr\)/);
+  assert.match(html, /\.tool\{[^}]*padding:5px 2px/);
+  assert.match(html, /\.tool \.emoji\{font-size:15px/);
+});
