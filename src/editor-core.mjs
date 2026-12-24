@@ -321,6 +321,12 @@ export function describePublishFailure(status, data) {
   const githubStatus = Number(data?.github?.status) || 0;
   if (status === 401) return serverError + "：發布密碼不正確，或與 Worker 的 PUBLISH_PASSWORD Secret 不一致。請確認密碼；若忘記，到 Cloudflare Worker 設定重設 PUBLISH_PASSWORD。";
   if (githubStatus === 401) return serverError + "：Worker 的 GITHUB_TOKEN 已過期或被撤銷（GitHub Bad credentials）。請在 GitHub 重新建立 fine-grained token（本 repo、Contents: Read and write），更新 Worker Secret GITHUB_TOKEN。";
+  // Verify/read stages only read public repo data; a 403 there is usually
+  // GitHub rate limiting (or an old Worker build calling the API without
+  // the token), not token permissions. Only write-stage 403/404 blames it.
+  const stage = String(data?.stage || "");
+  const readStage = /^(verify|read)\b/.test(stage);
+  if (githubStatus === 403 && readStage) return serverError + "：讀取階段被 GitHub 擋下（403），多半是 API 限額（rate limit）或 Worker 版本未帶 token，不是 GITHUB_TOKEN 權限問題。稍後重試；持續發生請確認 Worker 已部署最新版。";
   if (status === 403 || githubStatus === 403 || githubStatus === 404) return serverError + "：Worker 的 GITHUB_TOKEN 權限不足。請確認 token 限定本 repo 且有 Contents: Read and write 權限，必要時重新建立 token 並更新 Worker Secret。";
   if (status >= 500) return serverError + "（HTTP " + status + "）：發布 Worker 或 GitHub 暫時錯誤，稍後重試；持續失敗請看下方階段/GitHub 細節。";
   return serverError + "（HTTP " + status + "）";

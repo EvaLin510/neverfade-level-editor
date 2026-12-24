@@ -639,6 +639,12 @@ test("publish failure messages name the cause and next action", async () => {
   const core = await import("../src/editor-core.mjs");
   assert.match(core.describePublishFailure(401, { error: "發布驗證失敗" }), /密碼.*不正確|PUBLISH_PASSWORD/);
   assert.match(core.describePublishFailure(403, { error: "Forbidden", github: { status: 403, message: "Resource not accessible" } }), /GITHUB_TOKEN.*權限|Contents/);
+  const verify403 = core.describePublishFailure(502, { error: "GitHub API 403: Forbidden", stage: "verify repository access", github: { status: 403, message: "Forbidden" } });
+  assert.match(verify403, /限額|rate limit|未帶 token/);
+  assert.doesNotMatch(verify403, /GITHUB_TOKEN 權限不足/);
+  const read403 = core.describePublishFailure(502, { error: "GitHub API 403: Forbidden", stage: "read manifest", github: { status: 403, message: "Forbidden" } });
+  assert.doesNotMatch(read403, /GITHUB_TOKEN 權限不足/);
+  assert.match(core.describePublishFailure(502, { error: "GitHub API 403: Forbidden", stage: "write map", github: { status: 403, message: "Resource not accessible" } }), /GITHUB_TOKEN.*權限|Contents/);
   assert.match(core.describePublishFailure(502, { error: "GitHub 寫入失敗", stage: "write-map", github: { status: 401, message: "Bad credentials" } }), /GITHUB_TOKEN.*過期|重新.*token/i);
   assert.match(core.describePublishFailure(0, null), /GitHub Pages|CORS|網路/);
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
