@@ -608,3 +608,40 @@ test("stage generation labels state quota and wave semantics",()=>{
   assert.match(html,/每波數量（開場＋每波次間隔一波）/);
   assert.match(html,/怪物波次間隔（秒）[\s\S]{0,200}開場一批/);
 });
+
+test("batch export target derives from preset key, not desynced stageId dropdown", async () => {
+  const core = await import("../src/editor-core.mjs");
+  const legal = [1,2,3,4].flatMap(a => [1,2,3,4,5].map(b => `s${a}_${b}`));
+  // camp is a legal published map, never "找不到正式關卡 camp"
+  assert.deepEqual(core.resolvePublishedMapTarget("camp:camp", legal), { kind: "camp", mapId: "camp" });
+  assert.deepEqual(core.resolvePublishedMapTarget("stage:s1_1", legal), { kind: "stage", mapId: "s1_1" });
+  assert.equal(core.stageIdForPresetKey("camp:camp"), "camp");
+  assert.equal(core.stageIdForPresetKey("stage:s2_3"), "s2_3");
+  assert.equal(core.stageIdForPresetKey("draft:custom_1"), "custom_1");
+  // batch export walks camp + every official stage without throwing
+  const targets = ["camp:camp", ...legal.map(id => "stage:" + id)]
+    .map(key => core.resolvePublishedMapTarget(key, legal));
+  assert.equal(targets.length, 21);
+  assert.equal(targets[0].mapId, "camp");
+  // index.html must derive export/save ids from the preset key, not the dropdown,
+  // so a desynced saved preset (stage:s1_1 carrying stage.id='camp') cannot break export
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const pub = html.slice(html.indexOf("function publishedMapDocument"), html.indexOf("async function publishCurrentMap"));
+  assert.ok(pub.includes("resolvePublishedMapTarget(currentPreset"), "publishedMapDocument derives target from currentPreset");
+  assert.ok(!pub.includes("$(\"stageId\")"), "publishedMapDocument must not trust stageId dropdown");
+  const save = html.slice(html.indexOf("function saveCurrentPreset"), html.indexOf("function renderPresetSelector"));
+  assert.ok(save.includes("stageIdForPresetKey(currentPreset)"), "saveCurrentPreset writes id from preset key");
+  const act = html.slice(html.indexOf("function activatePreset"), html.indexOf("$('stageId').onchange"));
+  assert.ok(act.includes("stageIdForPresetKey(key)"), "activatePreset sets dropdown from preset key");
+});
+
+test("publish failure messages name the cause and next action", async () => {
+  const core = await import("../src/editor-core.mjs");
+  assert.match(core.describePublishFailure(401, { error: "發布驗證失敗" }), /密碼.*不正確|PUBLISH_PASSWORD/);
+  assert.match(core.describePublishFailure(403, { error: "Forbidden", github: { status: 403, message: "Resource not accessible" } }), /GITHUB_TOKEN.*權限|Contents/);
+  assert.match(core.describePublishFailure(502, { error: "GitHub 寫入失敗", stage: "write-map", github: { status: 401, message: "Bad credentials" } }), /GITHUB_TOKEN.*過期|重新.*token/i);
+  assert.match(core.describePublishFailure(0, null), /GitHub Pages|CORS|網路/);
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(html.includes("describePublishFailure(response.status"), "publish flow uses failure describer");
+  assert.ok(html.includes("describePublishFailure(0"), "network/CORS failure is explained, not raw Failed to fetch");
+});

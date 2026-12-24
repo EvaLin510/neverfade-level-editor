@@ -290,3 +290,38 @@ export function presetKeyForStageId(id, officialIds = []) {
   if ((officialIds || []).includes(stageId)) return "stage:" + stageId;
   return "draft:" + stageId;
 }
+
+// Inverse of presetKeyForStageId: the preset key is the source of truth for
+// a map's id. Saved presets can carry a desynced stage.id (dropdown value
+// written under the wrong preset), so export/save must derive from the key.
+export function stageIdForPresetKey(key) {
+  const presetKey = String(key || "");
+  if (presetKey === "camp:camp") return "camp";
+  const match = presetKey.match(/^(?:stage|draft):(.+)$/);
+  return match ? match[1] : "";
+}
+
+// Published-map target for a preset: camp is a legal formal map, official
+// stages publish as stages; drafts/unknown ids are rejected by name.
+export function resolvePublishedMapTarget(presetKey, officialIds = []) {
+  if (presetKey === "camp:camp") return { kind: "camp", mapId: "camp" };
+  const stageId = stageIdForPresetKey(presetKey);
+  if (presetKey.startsWith("stage:") && (officialIds || []).includes(stageId)) {
+    return { kind: "stage", mapId: stageId };
+  }
+  throw Error("找不到正式關卡 " + (stageId || presetKey) + "；請先選擇既有關卡。");
+}
+
+// Turn a publisher Worker failure into cause + next action. status 0 means
+// fetch itself threw (network down, or CORS: Worker only allows the
+// GitHub Pages origin, so publishing from a local file/other host fails here).
+export function describePublishFailure(status, data) {
+  if (!status) return "無法連上發布 Worker：請確認網路，並從 GitHub Pages 線上編輯器發布（Worker 只接受該來源，本機檔案或其他網址會被 CORS 擋下）。";
+  const serverError = data?.error || ("發布失敗（HTTP " + status + "）");
+  const githubStatus = Number(data?.github?.status) || 0;
+  if (status === 401) return serverError + "：發布密碼不正確，或與 Worker 的 PUBLISH_PASSWORD Secret 不一致。請確認密碼；若忘記，到 Cloudflare Worker 設定重設 PUBLISH_PASSWORD。";
+  if (githubStatus === 401) return serverError + "：Worker 的 GITHUB_TOKEN 已過期或被撤銷（GitHub Bad credentials）。請在 GitHub 重新建立 fine-grained token（本 repo、Contents: Read and write），更新 Worker Secret GITHUB_TOKEN。";
+  if (status === 403 || githubStatus === 403 || githubStatus === 404) return serverError + "：Worker 的 GITHUB_TOKEN 權限不足。請確認 token 限定本 repo 且有 Contents: Read and write 權限，必要時重新建立 token 並更新 Worker Secret。";
+  if (status >= 500) return serverError + "（HTTP " + status + "）：發布 Worker 或 GitHub 暫時錯誤，稍後重試；持續失敗請看下方階段/GitHub 細節。";
+  return serverError + "（HTTP " + status + "）";
+}
