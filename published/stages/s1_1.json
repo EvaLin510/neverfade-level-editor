@@ -13,116 +13,111 @@
         "h": 70
       },
       {
-        "id": "editor_platform_143",
-        "x": 543,
+        "id": "editor_platform_911",
+        "x": 532,
         "y": 304,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_144",
+        "id": "editor_platform_912",
         "x": 1035,
         "y": 304,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_140",
-        "x": 152,
+        "id": "editor_platform_908",
+        "x": 96,
         "y": 268,
         "w": 170,
         "h": 14
       },
       {
-        "id": "editor_platform_142",
-        "x": 794,
-        "y": 268,
+        "id": "editor_platform_910",
+        "x": 797,
+        "y": 232,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_141",
-        "x": 375,
+        "id": "editor_platform_909",
+        "x": 352,
         "y": 196,
         "w": 190,
         "h": 14
       },
       {
-        "id": "editor_platform_171",
-        "x": 977,
-        "y": 196,
+        "id": "editor_platform_938",
+        "x": 976,
+        "y": 160,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_174",
-        "x": 734,
-        "y": 196,
+        "id": "editor_platform_941",
+        "x": 726,
+        "y": 160,
         "w": 33,
         "h": 14
       },
       {
-        "id": "editor_platform_173",
-        "x": 596,
-        "y": 124,
+        "id": "editor_platform_940",
+        "x": 589,
+        "y": 88,
         "w": 101,
         "h": 14
       }
     ],
     "nodeSpots": [
       {
-        "x": 289,
+        "x": 223,
         "y": 244,
         "resourceTypeId": "__disabled__"
       },
       {
-        "x": 370,
+        "x": 319,
         "y": 316,
         "resourceTypeId": "__random__"
       },
       {
-        "x": 520,
+        "x": 489,
         "y": 172,
         "resourceTypeId": "berry"
       },
       {
-        "x": 578,
+        "x": 569,
         "y": 280,
-        "resourceTypeId": "__disabled__"
-      },
-      {
-        "x": 769,
-        "y": 316,
         "resourceTypeId": "__disabled__"
       },
       {
         "x": 842,
-        "y": 244,
+        "y": 208,
         "resourceTypeId": "berry"
       },
       {
-        "x": 212,
+        "x": 174,
         "y": 316,
         "resourceTypeId": "__disabled__"
       },
       {
-        "x": 646,
-        "y": 100,
+        "x": 639,
+        "y": 64,
         "resourceTypeId": "herb"
       },
       {
-        "x": 650,
+        "x": 632,
         "y": 280,
         "resourceTypeId": "__disabled__"
       },
       {
-        "x": 436,
+        "x": 403,
         "y": 172,
         "resourceTypeId": "__disabled__"
       },
       {
         "x": 1028,
-        "y": 172,
+        "y": 136,
         "resourceTypeId": "herb"
       },
       {
@@ -133,9 +128,9 @@
     ],
     "props": [
       {
-        "id": "long_table_167",
+        "id": "long_table_934",
         "type": "table",
-        "x": 719,
+        "x": 715,
         "y": 340,
         "width": 108,
         "slots": 4,
@@ -143,9 +138,9 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_168",
+        "id": "trash_can_935",
         "type": "trash",
-        "x": 950,
+        "x": 963,
         "y": 340,
         "interactionRadius": 36
       }
@@ -214,35 +209,35 @@
     ],
     "ladders": [
       {
-        "id": "145",
-        "x": 152,
+        "id": "913",
+        "x": 106,
         "y": 268,
         "w": 28,
         "h": 72
       },
       {
-        "id": "146",
-        "x": 400,
+        "id": "914",
+        "x": 374,
         "y": 196,
         "w": 28,
         "h": 107
       },
       {
-        "id": "147",
+        "id": "915",
         "x": 905,
-        "y": 268,
+        "y": 232,
         "w": 28,
-        "h": 72
+        "h": 54
       },
       {
-        "id": "148",
-        "x": 647,
+        "id": "916",
+        "x": 634,
         "y": 304,
         "w": 28,
         "h": 36
       },
       {
-        "id": "149",
+        "id": "917",
         "x": 1035,
         "y": 304,
         "w": 28,
@@ -262,7 +257,7 @@
   "processingStations": [
     {
       "id": "station_1",
-      "x": 488,
+      "x": 467,
       "y": 340,
       "interactionRadius": 58
     }
@@ -300,7 +295,7 @@
     "processingStations": [
       {
         "id": "station_1",
-        "x": 488,
+        "x": 467,
         "y": 340,
         "interactionRadius": 58
       }
