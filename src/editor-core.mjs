@@ -160,6 +160,15 @@ export function getJumpGuideLines(stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_HE
     return {multiplier,height:height*multiplier,y:Math.round(floorY-height*multiplier)};
   }).filter(line=>line.y>=0);
 }
+export function getJumpDistance(jumpHeight=DEFAULT_PLAYER_JUMP_HEIGHT, moveSpeed=170, gravity=1800) {
+  const height=Math.max(1,Number(jumpHeight)||DEFAULT_PLAYER_JUMP_HEIGHT);
+  return Math.round(moveSpeed*2*Math.sqrt(2*height/gravity));
+}
+export function getJumpDistanceLines(stageWidth, jumpHeight=DEFAULT_PLAYER_JUMP_HEIGHT) {
+  const distance=getJumpDistance(jumpHeight);
+  const count=Math.floor(Math.max(0,Number(stageWidth)||0)/distance);
+  return Array.from({length:count},(_,index)=>({multiplier:index+1,distance,x:distance*(index+1)}));
+}
 export function snapYToJumpGuide(y, stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_HEIGHT, tolerance=10, baselineY=Math.max(0,Number(stageHeight)-7)) {
   const current=Number(y)||0;
   const nearest=getJumpGuideLines(stageHeight,jumpHeight,baselineY).sort((a,b)=>Math.abs(a.y-current)-Math.abs(b.y-current))[0];
