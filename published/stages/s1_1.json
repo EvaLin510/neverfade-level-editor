@@ -14,57 +14,57 @@
       },
       {
         "id": "editor_platform_67",
-        "x": 534,
-        "y": 308,
+        "x": 532,
+        "y": 304,
         "w": 140,
         "h": 14
       },
       {
         "id": "editor_platform_68",
-        "x": 1033,
-        "y": 308,
+        "x": 1035,
+        "y": 304,
         "w": 101,
         "h": 14
       },
       {
         "id": "editor_platform_69",
-        "x": 97,
-        "y": 275,
+        "x": 96,
+        "y": 268,
         "w": 170,
         "h": 14
       },
       {
         "id": "editor_platform_70",
-        "x": 800,
-        "y": 243,
+        "x": 818,
+        "y": 230,
         "w": 155,
         "h": 14
       },
       {
         "id": "editor_platform_71",
         "x": 352,
-        "y": 210,
+        "y": 196,
         "w": 190,
         "h": 14
       },
       {
         "id": "editor_platform_72",
-        "x": 977,
-        "y": 178,
+        "x": 976,
+        "y": 160,
         "w": 101,
         "h": 14
       },
       {
         "id": "editor_platform_73",
-        "x": 710,
-        "y": 178,
+        "x": 726,
+        "y": 160,
         "w": 33,
         "h": 14
       },
       {
         "id": "editor_platform_74",
-        "x": 564,
-        "y": 113,
+        "x": 589,
+        "y": 88,
         "w": 101,
         "h": 14
       }
@@ -72,7 +72,7 @@
     "nodeSpots": [
       {
         "x": 223,
-        "y": 251,
+        "y": 244,
         "resourceTypeId": "__disabled__"
       },
       {
@@ -82,17 +82,17 @@
       },
       {
         "x": 489,
-        "y": 186,
+        "y": 172,
         "resourceTypeId": "berry"
       },
       {
         "x": 569,
-        "y": 284,
+        "y": 280,
         "resourceTypeId": "__disabled__"
       },
       {
-        "x": 842,
-        "y": 219,
+        "x": 856,
+        "y": 206,
         "resourceTypeId": "berry"
       },
       {
@@ -101,23 +101,23 @@
         "resourceTypeId": "__disabled__"
       },
       {
-        "x": 618,
-        "y": 89,
+        "x": 639,
+        "y": 64,
         "resourceTypeId": "herb"
       },
       {
         "x": 632,
-        "y": 284,
+        "y": 280,
         "resourceTypeId": "__disabled__"
       },
       {
         "x": 403,
-        "y": 186,
+        "y": 172,
         "resourceTypeId": "__disabled__"
       },
       {
         "x": 1028,
-        "y": 154,
+        "y": 136,
         "resourceTypeId": "herb"
       },
       {
@@ -130,7 +130,7 @@
       {
         "id": "long_table_103",
         "type": "table",
-        "x": 687,
+        "x": 750,
         "y": 340,
         "width": 108,
         "slots": 4,
@@ -147,8 +147,8 @@
     ],
     "enemyRanges": [
       {
-        "minX": 116,
-        "maxX": 276,
+        "minX": 94,
+        "maxX": 254,
         "monsterTypeId": "__random__"
       },
       {
@@ -157,13 +157,13 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 372,
-        "maxX": 564,
+        "minX": 261,
+        "maxX": 453,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 291,
-        "maxX": 431,
+        "minX": 399,
+        "maxX": 539,
         "monsterTypeId": "__random__"
       },
       {
@@ -177,33 +177,33 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 794,
-        "maxX": 949,
+        "minX": 819,
+        "maxX": 974,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 974,
-        "maxX": 1078,
+        "minX": 975,
+        "maxX": 1079,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 800,
-        "maxX": 939,
+        "minX": 438,
+        "maxX": 577,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 99,
-        "maxX": 259,
+        "minX": 98,
+        "maxX": 258,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 568,
-        "maxX": 672,
+        "minX": 588,
+        "maxX": 692,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 385,
-        "maxX": 521,
+        "minX": 524,
+        "maxX": 660,
         "monsterTypeId": "__random__"
       }
     ],
@@ -211,46 +211,46 @@
       {
         "id": "75",
         "x": 106,
-        "y": 275,
+        "y": 268,
         "w": 28,
         "h": 8
       },
       {
         "id": "76",
         "x": 374,
-        "y": 210,
+        "y": 196,
         "w": 28,
         "h": 8
       },
       {
         "id": "77",
         "x": 905,
-        "y": 243,
+        "y": 230,
         "w": 28,
         "h": 8
       },
       {
         "id": "78",
         "x": 634,
-        "y": 308,
+        "y": 304,
         "w": 28,
         "h": 8
       },
       {
         "id": "79",
         "x": 1035,
-        "y": 308,
+        "y": 304,
         "w": 28,
         "h": 8
       }
     ],
     "deliveryBox": {
       "x": 1100,
-      "y": 308,
+      "y": 304,
       "interactionRadius": 58
     },
     "playerSpawn": {
-      "x": 246,
+      "x": 301,
       "y": 340
     }
   },
