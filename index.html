@@ -84,7 +84,7 @@ function initLayerControls(){
  $('showAllLayersBtn').onclick=()=>setAllLayersVisibility(true);
  $('hideAllLayersBtn').onclick=()=>setAllLayersVisibility(false);
 }
-function stageSize(){let w=+$('mapW').value||960,h=+$('mapH').value||544;stage.style.width=w+'px';stage.style.height=h+'px';stage.style.backgroundSize=$('gridSize').value+'px '+$('gridSize').value+'px';$('canvasLabel').textContent=$('stageName').value+' · '+w+' × '+h+' px';const csl=$('currentStageLabel');if(csl)csl.textContent=$('stageId').value+' · '+$('stageName').value}
+function stageSize(){let w=+$('mapW').value||960,h=+$('mapH').value||544;stage.style.width=w+'px';stage.style.height=h+'px';stage.style.backgroundSize=$('gridSize').value+'px '+$('gridSize').value+'px';$('canvasLabel').textContent=$('stageName').value+' · '+w+' × '+h+' px';const csl=$('currentStageLabel');if(csl)csl.textContent=$('stageId').value+' · '+$('stageName').value;return{width:w,height:h}}
 function jumpGuideBaseY(){return getJumpGuideBaseY(objects,stage.clientHeight)}
 function renderJumpGuides(){if(!jumpGuidesEnabled)return;getJumpGuideLines(stage.clientHeight,jumpGuideHeight,jumpGuideBaseY()).forEach(line=>{const guide=document.createElement('div');guide.className='jump-guide';guide.style.top=line.y+'px';guide.innerHTML='<span>'+line.multiplier+'× 跳躍高度</span>';stage.append(guide)});getJumpDistanceLines(stage.clientWidth,jumpGuideHeight).forEach(line=>{const guide=document.createElement('div');guide.className='jump-guide-v';guide.style.left=line.x+'px';guide.innerHTML='<span>'+line.multiplier+'× 跳躍寬度 '+line.distance+'px</span>';stage.append(guide)})}
 function snapLandToJumpGuide(o,rawY){if(!jumpGuidesEnabled)return {y:rawY,delta:0,snapped:false};return snapYToJumpGuide(rawY,stage.clientHeight,jumpGuideHeight,10,jumpGuideBaseY())}
@@ -233,7 +233,7 @@ function productionPatch(){
  const deliveryBox=deliveryObject?{x:Math.round(deliveryObject.x+deliveryObject.w/2),y:Math.round(deliveryObject.y+deliveryObject.h),interactionRadius:58}:null;
  const spawnObject=objects.find(o=>o.type==='spawn');
  const playerSpawn=spawnObject?{x:Math.round(spawnObject.x+spawnObject.w/2),y:Math.round(spawnObject.y+spawnObject.h)}:null;
- const groundY=getJumpGuideBaseY(objects,stageSize().height);const ladders=objects.filter(o=>o.type==='ladder').map(o=>({id:String(o.id),x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w),h:Math.min(Math.round(o.h),Math.max(8,Math.round(groundY)-Math.round(o.y)))}));
+ const groundY=getJumpGuideBaseY(objects,stageSize().height);const plats=objects.filter(o=>o.type==='platform');const ladders=objects.filter(o=>o.type==='ladder').map(o=>{const tops=plats.filter(pl=>o.x+o.w>pl.x&&o.x<pl.x+pl.w&&pl.y>=o.y).map(pl=>pl.y);const limit=tops.length?Math.min(...tops):groundY;return{id:String(o.id),x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w),h:Math.min(Math.round(o.h),Math.max(8,Math.round(limit)-Math.round(o.y)))}});
  const props=[];
  for(const o of objects){
   if(o.type==='longtable')props.push({id:'long_table_'+o.id,type:'table',x:Math.round(o.x),y:Math.round(o.y+o.h),width:Math.round(o.w),slots:4,maxLoad:4,interactionRadius:28});
@@ -403,7 +403,7 @@ $('canvasFullscreenBtn').onclick=()=>{const w=document.querySelector('.workspace
 $('lockAllBtn').onclick=()=>{objects.forEach(o=>o.locked=true);render();toast('已鎖定全部佈局，點物件可個別解鎖')};
 $('lockAllBtn2').onclick=()=>{objects.forEach(o=>o.locked=true);render();toast('已鎖定全部佈局，點物件可個別解鎖')};
 (function(){let scale=1;const wrap=document.querySelector('.stage-wrap'),ws=document.querySelector('.workspace');
-const apply=()=>{wrap.style.transform='scale('+scale+')';$('zoomLabel').textContent=Math.round(scale*100)+'%';};
+const apply=()=>{wrap.style.transform='scale('+scale+')';$('zoomLabel').textContent=Math.round(scale*100)+'%';};window.__fitCanvas=()=>{const st=document.querySelector('.stage');if(!st)return;scale=Math.max(.3,Math.min(3,(ws.clientWidth-30)/Math.max(1,st.clientWidth)));apply();};document.addEventListener('fullscreenchange',()=>setTimeout(window.__fitCanvas,50));window.addEventListener('resize',()=>window.__fitCanvas());
 let pinch=null,pan=null;
 ws.addEventListener('touchstart',e=>{if(e.touches.length===2){pinch={d:Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY),s:scale};pan=null;}else if(e.touches.length===1&&!e.target.closest('.item,button,input,select,label')){pan={x:e.touches[0].clientX,y:e.touches[0].clientY,l:ws.scrollLeft,t:ws.scrollTop};}},{passive:true});
 ws.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.max(.3,Math.min(3,pinch.s*d/pinch.d));apply();}else if(pan&&e.touches.length===1){ws.scrollLeft=pan.l-(e.touches[0].clientX-pan.x);ws.scrollTop=pan.t-(e.touches[0].clientY-pan.y);}},{passive:false});
@@ -423,8 +423,8 @@ if(!objs.length)throw Error('已發布地圖沒有物件');
 objects=objs;nextId=nid;selected=null;saveCurrentPreset();render();toast('已載入目前已發布地圖：'+target.mapId);}catch(e){toast('自動抓地圖失敗：'+e.message);}};
 (function(){const ws=document.querySelector('.workspace');let moved=[];
 function togglePanel(sel,side){const panel=document.querySelector(sel);if(!panel)return;if(panel.classList.contains('fs-panel')){panel.classList.remove('fs-panel');panel.style.left='';panel.style.right='';const home=moved.find(m=>m.panel===panel);if(home){home.parent.insertBefore(panel,home.next);moved=moved.filter(m=>m!==home);}}else{moved.push({panel,parent:panel.parentNode,next:panel.nextSibling});panel.classList.add('fs-panel');panel.style[side]='0';ws.appendChild(panel);}}
-$('fsLeftBtn').onclick=()=>togglePanel('.panel:not(.right)','left');
-$('fsRightBtn').onclick=()=>togglePanel('.panel.right,aside:last-of-type','right');
+$('fsLeftBtn').onclick=()=>{togglePanel('.panel:not(.right)','left');setTimeout(()=>window.__fitCanvas&&window.__fitCanvas(),50)};
+$('fsRightBtn').onclick=()=>{togglePanel('.panel.right,aside:last-of-type','right');setTimeout(()=>window.__fitCanvas&&window.__fitCanvas(),50)};
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){[...moved].forEach(m=>{m.panel.classList.remove('fs-panel');m.parent.insertBefore(m.panel,m.next);});moved=[];}});
 })();
 </script></body></html>
