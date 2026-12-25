@@ -344,7 +344,7 @@ async function initializeEditor(){
   contentCatalog=catalog;defaultWorld.gameContent=contentCatalog;
   renderPresetSelector();
   activatePreset('stage:s1_1');
-  const saved=localStorage.getItem('neverfade-level-editor');
+  const saved=localStorage.getItem('neverfade-level-editor-v2');
   if(saved){
    const v=JSON.parse(saved);
    if(v&&v.stage&&Array.isArray(v.objects))loadData(v);
@@ -372,7 +372,7 @@ $('gridToggle').onclick=()=>{grid=!grid;stage.style.backgroundImage=grid?'linear
 $('clearBtn').onclick=()=>{if(confirm('確定清空目前畫布？')){objects=[];selected=null;render()}};
 $('previewBtn').onclick=togglePreview;
 ['mapW','mapH','gridSize','stageName'].forEach(id=>$(id).onchange=()=>{stageSize();if(id==='mapW'||id==='mapH')render()});
-$('saveBtn').onclick=()=>{localStorage.setItem('neverfade-level-editor',JSON.stringify(data()));toast('草稿已儲存在此瀏覽器')};
+$('saveBtn').onclick=()=>{localStorage.setItem('neverfade-level-editor-v2',JSON.stringify(data()));toast('草稿已儲存在此瀏覽器')};
 $('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(($('stageName').value||'level').replace(/[\\/:*?"<>|]/g,'_'))+'.json';a.click();URL.revokeObjectURL(a.href);toast('JSON 已匯出')};
 $('exportProductionBtn').onclick=()=>{try{let payload=productionPatch(),blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(($('stageId').value||'stage').replace(/[^a-zA-Z0-9_-]/g,'_'))+'-production-patch.json';a.click();URL.revokeObjectURL(a.href);toast('正式設定片段已匯出；請先檢查 warnings 與 ignoredObjects')}catch(err){alert('無法匯出：'+err.message)}};
 try{localStorage.removeItem('neverfade-publish-password')}catch{}$('publishBtn').onclick=async()=>{try{await publishCurrentMap()}catch(err){alert('發布失敗：'+err.message)}};$('publishAllBtn').onclick=async()=>{try{await publishAllChangedMaps()}catch(err){alert('發布全部失敗：'+err.message)}};$('manualPublishBtn').onclick=async()=>{try{await downloadManualPublishFiles()}catch(err){alert('手動匯出失敗：'+err.message)}};$('batchExportBtn').onclick=async()=>{try{await exportAllPublishedMaps()}catch(err){alert('批次匯出失敗：'+err.message)}};
@@ -397,7 +397,7 @@ document.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();if(e.shiftKey)redo();else undo()}else if(k==='y'){e.preventDefault();redo()}
 });
 updateHistoryButtons();
-try{let saved=localStorage.getItem('neverfade-level-editor');if(saved){let v=JSON.parse(saved);$('stageId').value=v.stage.id||'s1_1';$('stageName').value=v.stage.name;$('mapW').value=v.stage.width;$('mapH').value=v.stage.height;objects=(v.objects||[]).map(o=>({...o,id:nextId++}));ingredients=v.ingredients||ingredients;dishes=(v.menu||dishes).map(d=>({...d,recipe:Array.isArray(d.recipe)?d.recipe:[]}))}}catch(e){}
+try{let saved=localStorage.getItem('neverfade-level-editor-v2');if(saved){let v=JSON.parse(saved);$('stageId').value=v.stage.id||'s1_1';$('stageName').value=v.stage.name;$('mapW').value=v.stage.width;$('mapH').value=v.stage.height;objects=(v.objects||[]).map(o=>({...o,id:nextId++}));ingredients=v.ingredients||ingredients;dishes=(v.menu||dishes).map(d=>({...d,recipe:Array.isArray(d.recipe)?d.recipe:[]}))}}catch(e){}
 initLayerControls();renderPalette();render();
 $('canvasFullscreenBtn').onclick=()=>{const w=document.querySelector('.workspace');if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen();};
 $('lockAllBtn2').onclick=()=>{objects.forEach(o=>o.locked=true);render();toast('已鎖定全部佈局，點物件可個別解鎖')};
