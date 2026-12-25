@@ -13,56 +13,56 @@
         "h": 70
       },
       {
-        "id": "editor_platform_2",
+        "id": "editor_platform_79",
         "x": 1032,
         "y": 308,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_3",
+        "id": "editor_platform_80",
         "x": 531,
         "y": 289,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_4",
+        "id": "editor_platform_81",
         "x": 77,
         "y": 275,
         "w": 170,
         "h": 14
       },
       {
-        "id": "editor_platform_5",
+        "id": "editor_platform_82",
         "x": 824,
         "y": 243,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_6",
+        "id": "editor_platform_83",
         "x": 319,
         "y": 210,
         "w": 190,
         "h": 14
       },
       {
-        "id": "editor_platform_7",
+        "id": "editor_platform_84",
         "x": 1045,
         "y": 178,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_8",
+        "id": "editor_platform_85",
         "x": 728,
         "y": 178,
         "w": 33,
         "h": 14
       },
       {
-        "id": "editor_platform_9",
+        "id": "editor_platform_86",
         "x": 559,
         "y": 113,
         "w": 101,
@@ -128,7 +128,7 @@
     ],
     "props": [
       {
-        "id": "long_table_38",
+        "id": "long_table_115",
         "type": "table",
         "x": 801,
         "y": 340,
@@ -138,7 +138,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_39",
+        "id": "trash_can_116",
         "type": "trash",
         "x": 963,
         "y": 340,
@@ -147,8 +147,8 @@
     ],
     "enemyRanges": [
       {
-        "minX": 94,
-        "maxX": 254,
+        "minX": 76,
+        "maxX": 236,
         "monsterTypeId": "__random__"
       },
       {
@@ -192,8 +192,8 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 79,
-        "maxX": 239,
+        "minX": 80,
+        "maxX": 240,
         "monsterTypeId": "__random__"
       },
       {
@@ -209,35 +209,35 @@
     ],
     "ladders": [
       {
-        "id": "10",
+        "id": "87",
         "x": 106,
         "y": 275,
         "w": 28,
         "h": 8
       },
       {
-        "id": "11",
+        "id": "88",
         "x": 346,
         "y": 210,
         "w": 28,
         "h": 8
       },
       {
-        "id": "12",
+        "id": "89",
         "x": 905,
         "y": 243,
         "w": 28,
         "h": 8
       },
       {
-        "id": "13",
+        "id": "90",
         "x": 634,
         "y": 289,
         "w": 28,
         "h": 8
       },
       {
-        "id": "14",
+        "id": "91",
         "x": 1035,
         "y": 308,
         "w": 28,
