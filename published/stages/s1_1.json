@@ -13,56 +13,56 @@
         "h": 70
       },
       {
-        "id": "editor_platform_67",
+        "id": "editor_platform_79",
         "x": 532,
         "y": 304,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_68",
+        "id": "editor_platform_80",
         "x": 1035,
         "y": 304,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_69",
+        "id": "editor_platform_81",
         "x": 96,
         "y": 268,
         "w": 170,
         "h": 14
       },
       {
-        "id": "editor_platform_70",
+        "id": "editor_platform_82",
         "x": 818,
         "y": 230,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_71",
+        "id": "editor_platform_83",
         "x": 352,
         "y": 196,
         "w": 190,
         "h": 14
       },
       {
-        "id": "editor_platform_72",
+        "id": "editor_platform_84",
         "x": 976,
         "y": 160,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_73",
+        "id": "editor_platform_85",
         "x": 726,
         "y": 160,
         "w": 33,
         "h": 14
       },
       {
-        "id": "editor_platform_74",
+        "id": "editor_platform_86",
         "x": 589,
         "y": 88,
         "w": 101,
@@ -128,7 +128,7 @@
     ],
     "props": [
       {
-        "id": "long_table_103",
+        "id": "long_table_115",
         "type": "table",
         "x": 750,
         "y": 340,
@@ -138,7 +138,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_104",
+        "id": "trash_can_116",
         "type": "trash",
         "x": 963,
         "y": 340,
@@ -209,35 +209,35 @@
     ],
     "ladders": [
       {
-        "id": "75",
+        "id": "87",
         "x": 106,
         "y": 268,
         "w": 28,
         "h": 8
       },
       {
-        "id": "76",
+        "id": "88",
         "x": 374,
         "y": 196,
         "w": 28,
         "h": 8
       },
       {
-        "id": "77",
+        "id": "89",
         "x": 905,
         "y": 230,
         "w": 28,
         "h": 8
       },
       {
-        "id": "78",
+        "id": "90",
         "x": 634,
         "y": 304,
         "w": 28,
         "h": 8
       },
       {
-        "id": "79",
+        "id": "91",
         "x": 1035,
         "y": 304,
         "w": 28,
