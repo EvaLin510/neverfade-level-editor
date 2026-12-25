@@ -147,8 +147,8 @@
     ],
     "enemyRanges": [
       {
-        "minX": 182,
-        "maxX": 342,
+        "minX": 116,
+        "maxX": 276,
         "monsterTypeId": "__random__"
       },
       {
@@ -162,8 +162,8 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 340,
-        "maxX": 480,
+        "minX": 291,
+        "maxX": 431,
         "monsterTypeId": "__random__"
       },
       {
@@ -182,28 +182,28 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 976,
-        "maxX": 1080,
+        "minX": 974,
+        "maxX": 1078,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 1032,
-        "maxX": 1171,
+        "minX": 800,
+        "maxX": 939,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 135,
-        "maxX": 295,
+        "minX": 99,
+        "maxX": 259,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 593,
-        "maxX": 697,
+        "minX": 568,
+        "maxX": 672,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 545,
-        "maxX": 681,
+        "minX": 385,
+        "maxX": 521,
         "monsterTypeId": "__random__"
       }
     ],
@@ -250,7 +250,7 @@
       "interactionRadius": 58
     },
     "playerSpawn": {
-      "x": 291,
+      "x": 246,
       "y": 340
     }
   },
