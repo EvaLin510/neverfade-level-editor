@@ -15,6 +15,7 @@ main{display:grid;grid-template-columns:340px minmax(340px,1fr) 340px;height:cal
 main.hide-left{grid-template-columns:0 minmax(340px,1fr) 340px}main.hide-right{grid-template-columns:340px minmax(340px,1fr) 0}main.hide-left.hide-right{grid-template-columns:0 minmax(340px,1fr) 0}main.hide-left>.panel:first-child,main.hide-right>.panel.right{display:none}.workspace:fullscreen{overflow:auto;background:#e9edf1;padding:10px}.item.locked{outline:2px dashed #b7791f;outline-offset:1px;opacity:.8}@media(max-width:1050px){main{grid-template-columns:250px minmax(300px,1fr) 310px}.panel{padding:10px}}@media(max-width:760px){header{height:auto;flex-wrap:wrap;padding:9px 12px}.stage-picker{order:3;width:100%}main{grid-template-columns:1fr;height:auto}.panel,.right{border:0;border-bottom:1px solid #ddd}.workspace{min-height:500px}.right{order:3}}
 body{background:#141a22;color:#e6edf3}.panel,.section,.card{background:#1c242f!important;color:#e6edf3!important;border-color:#33404f!important}.workspace{background:#141a22!important}.workspace:fullscreen{background:#141a22}.btn,button,select,input{background:#26313f;color:#e6edf3;border:1px solid #3a4757}.muted{color:#9fb0c0!important}.stage{background:#1a2531!important}.item .label{color:#e6edf3}
 .workspace:fullscreen .fs-panel{position:fixed;top:0;bottom:0;width:min(320px,85vw);z-index:50;overflow:auto;background:#1c242f;padding:10px;box-shadow:0 0 24px rgba(0,0,0,.5)}
+/*editor-fix-20261225*/.tool{background:#26313f!important;color:#e5edf5!important}.tool span{color:#e5edf5!important}input,select{color:#e5edf5!important;background:#26313f!important}body{font-size:14px}h2{font-size:16px!important}h3{font-size:14px!important}.item[data-type=ladder]{background:repeating-linear-gradient(0deg,#8a6d3b 0 3px,#c9a86a 3px 14px)!important;min-height:8px}
 </style>
 </head>
 <body>
@@ -137,7 +138,6 @@ function renderNodeCatalog(){
  '<div class="fi w150"><label>原料</label><select data-node-output-ingredient="'+i+'" data-output-index="'+j+'">'+options(o.ingredient)+'</select></div>'+
  
  '<div class="fi w52"><label>產量</label><input type="number" min="0.01" step="0.1" title="每次採集產量" data-node-output-qty="'+i+'" data-output-index="'+j+'" value="'+(Number(o.qty)||1)+'"></div>'+
- 
  +
  '<button class="btn" data-node-output-delete="'+i+'" data-output-index="'+j+'">移除此產出</button></div></div>'}).join('')+
  '</details>'
@@ -164,7 +164,6 @@ function renderMonsterCatalog(){
  '<div class="fi w150"><label>掉落原料</label><select data-monster-drop-item="'+i+'" data-drop-index="'+j+'">'+options(d.item)+'</select></div>'+
  
  '<div class="fi w64"><label>機率 %</label><input type="number" min="0" max="100" step="0.1" title="掉落機率（0–100%）" data-monster-drop-rate="'+i+'" data-drop-index="'+j+'" value="'+(Math.max(0,Math.min(100,Number(d.rate)||0))*100).toFixed(1)+'"></div>'+
- 
  +
  '<button class="btn" data-monster-drop-delete="'+i+'" data-drop-index="'+j+'">移除</button></div></div>'}).join('')+
  '</details>'
