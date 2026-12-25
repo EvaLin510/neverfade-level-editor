@@ -401,7 +401,6 @@ updateHistoryButtons();
 try{let saved=localStorage.getItem('neverfade-level-editor');if(saved){let v=JSON.parse(saved);$('stageId').value=v.stage.id||'s1_1';$('stageName').value=v.stage.name;$('mapW').value=v.stage.width;$('mapH').value=v.stage.height;objects=(v.objects||[]).map(o=>({...o,id:nextId++}));ingredients=v.ingredients||ingredients;dishes=(v.menu||dishes).map(d=>({...d,recipe:Array.isArray(d.recipe)?d.recipe:[]}))}}catch(e){}
 initLayerControls();renderPalette();render();
 $('canvasFullscreenBtn').onclick=()=>{const w=document.querySelector('.workspace');if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen();};
-render();toast('已鎖定全部佈局，點物件可個別解鎖')};
 $('lockAllBtn2').onclick=()=>{objects.forEach(o=>o.locked=true);render();toast('已鎖定全部佈局，點物件可個別解鎖')};
 (function(){let scale=1;const wrap=document.querySelector('.stage-wrap'),ws=document.querySelector('.workspace');
 const apply=()=>{wrap.style.transform='scale('+scale+')';$('zoomLabel').textContent=Math.round(scale*100)+'%';};window.__fitCanvas=()=>{const st=document.querySelector('.stage');if(!st)return;scale=Math.max(.3,Math.min(3,(ws.clientWidth-30)/Math.max(1,st.clientWidth)));apply();};document.addEventListener('fullscreenchange',()=>setTimeout(window.__fitCanvas,50));window.addEventListener('resize',()=>window.__fitCanvas());
