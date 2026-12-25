@@ -13,58 +13,58 @@
         "h": 70
       },
       {
-        "id": "editor_platform_911",
-        "x": 532,
-        "y": 304,
+        "id": "editor_platform_67",
+        "x": 534,
+        "y": 308,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_912",
-        "x": 1035,
-        "y": 304,
+        "id": "editor_platform_68",
+        "x": 1033,
+        "y": 308,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_908",
-        "x": 96,
-        "y": 268,
+        "id": "editor_platform_69",
+        "x": 97,
+        "y": 275,
         "w": 170,
         "h": 14
       },
       {
-        "id": "editor_platform_910",
-        "x": 797,
-        "y": 232,
+        "id": "editor_platform_70",
+        "x": 800,
+        "y": 243,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_909",
+        "id": "editor_platform_71",
         "x": 352,
-        "y": 196,
+        "y": 210,
         "w": 190,
         "h": 14
       },
       {
-        "id": "editor_platform_938",
-        "x": 976,
-        "y": 160,
+        "id": "editor_platform_72",
+        "x": 977,
+        "y": 178,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_941",
-        "x": 726,
-        "y": 160,
+        "id": "editor_platform_73",
+        "x": 710,
+        "y": 178,
         "w": 33,
         "h": 14
       },
       {
-        "id": "editor_platform_940",
-        "x": 589,
-        "y": 88,
+        "id": "editor_platform_74",
+        "x": 564,
+        "y": 113,
         "w": 101,
         "h": 14
       }
@@ -72,7 +72,7 @@
     "nodeSpots": [
       {
         "x": 223,
-        "y": 244,
+        "y": 251,
         "resourceTypeId": "__disabled__"
       },
       {
@@ -82,17 +82,17 @@
       },
       {
         "x": 489,
-        "y": 172,
+        "y": 186,
         "resourceTypeId": "berry"
       },
       {
         "x": 569,
-        "y": 280,
+        "y": 284,
         "resourceTypeId": "__disabled__"
       },
       {
         "x": 842,
-        "y": 208,
+        "y": 219,
         "resourceTypeId": "berry"
       },
       {
@@ -101,23 +101,23 @@
         "resourceTypeId": "__disabled__"
       },
       {
-        "x": 639,
-        "y": 64,
+        "x": 618,
+        "y": 89,
         "resourceTypeId": "herb"
       },
       {
         "x": 632,
-        "y": 280,
+        "y": 284,
         "resourceTypeId": "__disabled__"
       },
       {
         "x": 403,
-        "y": 172,
+        "y": 186,
         "resourceTypeId": "__disabled__"
       },
       {
         "x": 1028,
-        "y": 136,
+        "y": 154,
         "resourceTypeId": "herb"
       },
       {
@@ -128,9 +128,9 @@
     ],
     "props": [
       {
-        "id": "long_table_934",
+        "id": "long_table_103",
         "type": "table",
-        "x": 715,
+        "x": 687,
         "y": 340,
         "width": 108,
         "slots": 4,
@@ -138,7 +138,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_935",
+        "id": "trash_can_104",
         "type": "trash",
         "x": 963,
         "y": 340,
@@ -209,44 +209,44 @@
     ],
     "ladders": [
       {
-        "id": "913",
+        "id": "75",
         "x": 106,
-        "y": 268,
+        "y": 275,
         "w": 28,
-        "h": 72
+        "h": 8
       },
       {
-        "id": "914",
+        "id": "76",
         "x": 374,
-        "y": 196,
+        "y": 210,
         "w": 28,
-        "h": 107
+        "h": 8
       },
       {
-        "id": "915",
+        "id": "77",
         "x": 905,
-        "y": 232,
+        "y": 243,
         "w": 28,
-        "h": 54
+        "h": 8
       },
       {
-        "id": "916",
+        "id": "78",
         "x": 634,
-        "y": 304,
+        "y": 308,
         "w": 28,
-        "h": 36
+        "h": 8
       },
       {
-        "id": "917",
+        "id": "79",
         "x": 1035,
-        "y": 304,
+        "y": 308,
         "w": 28,
-        "h": 36
+        "h": 8
       }
     ],
     "deliveryBox": {
       "x": 1100,
-      "y": 304,
+      "y": 308,
       "interactionRadius": 58
     },
     "playerSpawn": {
@@ -273,23 +273,23 @@
       "roast_beef": 2
     },
     "reserveGoals": {
-      "stewed_chicken": 1,
-      "roast_pork": 1,
-      "roast_beef": 1
+      "stewed_chicken": 0,
+      "roast_pork": 0,
+      "roast_beef": 0
     },
     "nodes": {
-      "berry": 3,
-      "herb": 3,
-      "ore": 0
+      "berry": 4,
+      "herb": 4,
+      "ore": 1
     },
     "enemies": [
       {
         "id": "mob_1a",
-        "count": 3
+        "count": 2
       },
       {
         "id": "mob_1b",
-        "count": 3
+        "count": 2
       }
     ],
     "processingStations": [
