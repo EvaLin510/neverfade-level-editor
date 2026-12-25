@@ -13,14 +13,14 @@
         "h": 70
       },
       {
-        "id": "editor_platform_3",
+        "id": "editor_platform_2",
         "x": 1032,
         "y": 308,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_2",
+        "id": "editor_platform_3",
         "x": 531,
         "y": 289,
         "w": 140,
@@ -56,15 +56,15 @@
       },
       {
         "id": "editor_platform_8",
-        "x": 726,
-        "y": 160,
+        "x": 728,
+        "y": 178,
         "w": 33,
         "h": 14
       },
       {
         "id": "editor_platform_9",
-        "x": 589,
-        "y": 88,
+        "x": 559,
+        "y": 113,
         "w": 101,
         "h": 14
       }
@@ -101,8 +101,8 @@
         "resourceTypeId": "__disabled__"
       },
       {
-        "x": 639,
-        "y": 64,
+        "x": 609,
+        "y": 89,
         "resourceTypeId": "herb"
       },
       {
@@ -130,7 +130,7 @@
       {
         "id": "long_table_38",
         "type": "table",
-        "x": 747,
+        "x": 801,
         "y": 340,
         "width": 108,
         "slots": 4,
@@ -157,13 +157,13 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 318,
-        "maxX": 510,
+        "minX": 315,
+        "maxX": 507,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 391,
-        "maxX": 531,
+        "minX": 355,
+        "maxX": 495,
         "monsterTypeId": "__random__"
       },
       {
@@ -172,23 +172,23 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 532,
-        "maxX": 672,
+        "minX": 533,
+        "maxX": 673,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 825,
-        "maxX": 980,
+        "minX": 824,
+        "maxX": 979,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 1042,
-        "maxX": 1146,
+        "minX": 1045,
+        "maxX": 1149,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 254,
-        "maxX": 393,
+        "minX": 237,
+        "maxX": 376,
         "monsterTypeId": "__random__"
       },
       {
@@ -202,8 +202,8 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 501,
-        "maxX": 637,
+        "minX": 461,
+        "maxX": 597,
         "monsterTypeId": "__random__"
       }
     ],
@@ -234,7 +234,7 @@
         "x": 634,
         "y": 289,
         "w": 28,
-        "h": 51
+        "h": 8
       },
       {
         "id": "14",
