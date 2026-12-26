@@ -28,7 +28,7 @@
       },
       {
         "id": "editor_platform_81",
-        "x": 77,
+        "x": 81,
         "y": 275,
         "w": 170,
         "h": 14
@@ -71,7 +71,7 @@
     ],
     "nodeSpots": [
       {
-        "x": 209,
+        "x": 213,
         "y": 251,
         "resourceTypeId": "__disabled__"
       },
@@ -192,8 +192,8 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 80,
-        "maxX": 240,
+        "minX": 84,
+        "maxX": 244,
         "monsterTypeId": "__random__"
       },
       {
