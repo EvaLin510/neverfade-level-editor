@@ -13,56 +13,56 @@
         "h": 70
       },
       {
-        "id": "editor_platform_843",
+        "id": "editor_platform_79",
         "x": 1032,
         "y": 308,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_844",
+        "id": "editor_platform_80",
         "x": 531,
         "y": 289,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_845",
-        "x": 87,
-        "y": 243,
+        "id": "editor_platform_81",
+        "x": 77,
+        "y": 275,
         "w": 170,
         "h": 14
       },
       {
-        "id": "editor_platform_846",
+        "id": "editor_platform_82",
         "x": 824,
         "y": 243,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_847",
-        "x": 310,
-        "y": 178,
+        "id": "editor_platform_83",
+        "x": 319,
+        "y": 210,
         "w": 190,
         "h": 14
       },
       {
-        "id": "editor_platform_848",
+        "id": "editor_platform_84",
         "x": 1045,
         "y": 178,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_849",
+        "id": "editor_platform_85",
         "x": 728,
         "y": 178,
         "w": 33,
         "h": 14
       },
       {
-        "id": "editor_platform_850",
+        "id": "editor_platform_86",
         "x": 559,
         "y": 113,
         "w": 101,
@@ -71,8 +71,8 @@
     ],
     "nodeSpots": [
       {
-        "x": 219,
-        "y": 219,
+        "x": 209,
+        "y": 251,
         "resourceTypeId": "__disabled__"
       },
       {
@@ -81,8 +81,8 @@
         "resourceTypeId": "__random__"
       },
       {
-        "x": 462,
-        "y": 154,
+        "x": 471,
+        "y": 186,
         "resourceTypeId": "berry"
       },
       {
@@ -111,8 +111,8 @@
         "resourceTypeId": "__disabled__"
       },
       {
-        "x": 357,
-        "y": 154,
+        "x": 366,
+        "y": 186,
         "resourceTypeId": "__disabled__"
       },
       {
@@ -128,9 +128,9 @@
     ],
     "props": [
       {
-        "id": "long_table_879",
+        "id": "long_table_115",
         "type": "table",
-        "x": 755,
+        "x": 801,
         "y": 340,
         "width": 108,
         "slots": 4,
@@ -138,7 +138,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_880",
+        "id": "trash_can_116",
         "type": "trash",
         "x": 963,
         "y": 340,
@@ -157,8 +157,8 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 305,
-        "maxX": 497,
+        "minX": 315,
+        "maxX": 507,
         "monsterTypeId": "__random__"
       },
       {
@@ -192,52 +192,52 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 91,
-        "maxX": 251,
+        "minX": 80,
+        "maxX": 240,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 557,
-        "maxX": 661,
+        "minX": 591,
+        "maxX": 695,
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 491,
-        "maxX": 627,
+        "minX": 461,
+        "maxX": 597,
         "monsterTypeId": "__random__"
       }
     ],
     "ladders": [
       {
-        "id": "851",
+        "id": "87",
         "x": 106,
-        "y": 243,
+        "y": 275,
         "w": 28,
         "h": 8
       },
       {
-        "id": "852",
+        "id": "88",
         "x": 346,
-        "y": 178,
+        "y": 210,
         "w": 28,
         "h": 8
       },
       {
-        "id": "853",
+        "id": "89",
         "x": 905,
         "y": 243,
         "w": 28,
         "h": 8
       },
       {
-        "id": "854",
+        "id": "90",
         "x": 634,
         "y": 289,
         "w": 28,
         "h": 8
       },
       {
-        "id": "855",
+        "id": "91",
         "x": 1035,
         "y": 308,
         "w": 28,
@@ -273,14 +273,14 @@
       "roast_beef": 1
     },
     "reserveGoals": {
-      "stewed_chicken": 0,
-      "roast_pork": 0,
-      "roast_beef": 0
+      "stewed_chicken": 1,
+      "roast_pork": 1,
+      "roast_beef": 1
     },
     "nodes": {
       "berry": 4,
       "herb": 4,
-      "ore": 0
+      "ore": 1
     },
     "enemies": [
       {
