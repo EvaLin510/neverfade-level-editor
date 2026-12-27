@@ -394,3 +394,45 @@ export function labDeployMessage(labDeploy) {
   const reason = labDeploy && labDeploy.error ? "（" + labDeploy.error + "）" : "";
   return "地圖已發布，但 Lab 自動部署未觸發" + reason + "；正式版未更動，Lab 需手動觸發部署後才會更新。";
 }
+
+// Global catalog (ingredients, node types, monsters incl. drop rates) is
+// shared by every stage; only stage config/menu is per-stage. The catalog is
+// published inside each stage document as stageConfig.customContent so the
+// game importer and a reopened editor both read the author's saved values
+// instead of falling back to the seeded defaults.
+export function buildCustomContent(catalog = {}, dishes = []) {
+  return {
+    ingredients: JSON.parse(JSON.stringify(catalog.ingredients || [])),
+    nodeTypes: JSON.parse(JSON.stringify(catalog.collection?.nodeTypes || [])),
+    monsters: JSON.parse(JSON.stringify(catalog.monsters || [])),
+    dishes: (dishes || []).map(d => ({ ...d, recipe: (d.recipe || []).map(r => ({ ...r })) }))
+  };
+}
+
+export function catalogFromCustomContent(baseCatalog = {}, custom = null) {
+  if (!custom || typeof custom !== "object") return baseCatalog;
+  const next = { ...baseCatalog, collection: { ...(baseCatalog.collection || {}) } };
+  if (Array.isArray(custom.ingredients) && custom.ingredients.length) {
+    next.ingredients = JSON.parse(JSON.stringify(custom.ingredients));
+  }
+  if (Array.isArray(custom.nodeTypes) && custom.nodeTypes.length) {
+    next.collection.nodeTypes = JSON.parse(JSON.stringify(custom.nodeTypes));
+  }
+  if (Array.isArray(custom.monsters) && custom.monsters.length) {
+    next.monsters = JSON.parse(JSON.stringify(custom.monsters));
+  }
+  // custom.dishes is the publishing stage's menu, not the global dish
+  // templates; never let one stage's menu overwrite the shared catalog.
+  return next;
+}
+
+export function pickPublishedCustomContent(documents = []) {
+  const found = [];
+  for (const doc of documents || []) {
+    const custom = doc?.stageConfig?.customContent;
+    if (custom && typeof custom === "object") found.push(custom);
+  }
+  if (!found.length) return { custom: null, conflict: false };
+  const first = stableStringify(found[0]);
+  return { custom: found[0], conflict: found.some(c => stableStringify(c) !== first) };
+}

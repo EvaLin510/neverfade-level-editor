@@ -280,12 +280,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.016
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.042
+          "rate": 1
         }
       ],
       "color": "#bd665e",
@@ -307,12 +307,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.016
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.042
+          "rate": 1
         }
       ],
       "color": "#a36c50",
@@ -334,12 +334,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.13
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.36
+          "rate": 1
         },
         {
           "item": "crystal",
@@ -366,12 +366,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.24
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.66
+          "rate": 1
         },
         {
           "item": "scroll",
@@ -403,12 +403,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.021
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.054
+          "rate": 1
         }
       ],
       "color": "#bd665e",
@@ -430,12 +430,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.021
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.054
+          "rate": 1
         }
       ],
       "color": "#a36c50",
@@ -457,12 +457,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.13
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.36
+          "rate": 1
         },
         {
           "item": "crystal",
@@ -489,12 +489,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.24
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.66
+          "rate": 1
         },
         {
           "item": "scroll",
@@ -526,12 +526,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.026
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.066
+          "rate": 1
         }
       ],
       "color": "#bd665e",
@@ -553,12 +553,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.026
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.066
+          "rate": 1
         }
       ],
       "color": "#a36c50",
@@ -580,12 +580,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.13
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.36
+          "rate": 1
         },
         {
           "item": "crystal",
@@ -612,12 +612,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.24
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.66
+          "rate": 1
         },
         {
           "item": "scroll",
@@ -649,12 +649,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.032
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.078
+          "rate": 1
         }
       ],
       "color": "#bd665e",
@@ -676,12 +676,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.032
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.078
+          "rate": 1
         }
       ],
       "color": "#a36c50",
@@ -703,12 +703,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.13
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.36
+          "rate": 1
         },
         {
           "item": "crystal",
@@ -735,12 +735,12 @@
         {
           "item": "leather",
           "itemName": "獸皮",
-          "rate": 0.24
+          "rate": 0
         },
         {
           "item": "meat",
           "itemName": "獸肉",
-          "rate": 0.66
+          "rate": 1
         },
         {
           "item": "scroll",

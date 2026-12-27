@@ -68,6 +68,10 @@ Public editor repository: https://github.com/EvaLin510/neverfade-level-editor
 The site deploys from `main` through GitHub Actions. The private Neverfade game repository remains separate and is not published by this editor repository.
 
 
+## Global catalog vs per-stage settings
+
+The left panel is the global catalog shared by every stage: ingredient definitions, node types (with outputs), and monster types including drop rates. Saving/publishing applies it to all stages: every published stage document carries the catalog as `stageConfig.customContent`, the game importer applies its drop rates to single-player and multiplayer, and reopening the editor restores the catalog from the published stages (a local draft still wins). The right panel is per-stage only: layout objects, spawn quotas, objectives, menu targets, and timing for the selected stage; editing those never changes the global catalog, and one stage's menu never overwrites the shared dish templates. If published stages ever carry conflicting catalogs, the editor warns and the game importer stops instead of silently picking a stale rate; republish all to unify.
+
 ## Published map data
 
 The public `published/` directory contains only production map configuration consumed by the private game's build:
