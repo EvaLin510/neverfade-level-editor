@@ -415,7 +415,7 @@ test("per-stage generation counts have exactly one entry (right stage panel)",()
  // stage timing fields have a real entry on the right
  assert.match(html,/id="metaWaveInterval"/);
  assert.match(html,/id="metaNodeRespawn"/);
- assert.match(html,/id="metaNodeHp"/);
+ assert.doesNotMatch(html,/id="metaNodeHp"|採集點 HP/);
  // ingredient identity edited in exactly one place (原料定義)
  assert.match(html,/data-ingredient-name/);
  assert.doesNotMatch(html,/data-node-output-name/);

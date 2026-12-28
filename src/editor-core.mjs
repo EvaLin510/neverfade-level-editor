@@ -460,9 +460,10 @@ export function pickPublishedCustomContent(documents = []) {
 // could not be fetched.
 export function withGlobalCatalog(publishedDocument, customContent) {
   if (!publishedDocument || publishedDocument.kind !== "stage") return publishedDocument;
+  const { nodeHp: _legacyNodeHp, ...stageConfig } = publishedDocument.stageConfig || {};
   return {
     ...publishedDocument,
-    stageConfig: { ...(publishedDocument.stageConfig || {}), customContent }
+    stageConfig: { ...stageConfig, customContent }
   };
 }
 

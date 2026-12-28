@@ -655,8 +655,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 55,
-      "nodeHp": 1
+      "nodeRespawnSec": 55
     },
     {
       "id": "s1_2",
@@ -1013,8 +1012,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 55,
-      "nodeHp": 1
+      "nodeRespawnSec": 55
     },
     {
       "id": "s1_3",
@@ -1369,8 +1367,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 55,
-      "nodeHp": 1
+      "nodeRespawnSec": 55
     },
     {
       "id": "s1_4",
@@ -1729,8 +1726,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 55,
-      "nodeHp": 1
+      "nodeRespawnSec": 55
     },
     {
       "id": "s1_5",
@@ -2085,8 +2081,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 55,
-      "nodeHp": 1
+      "nodeRespawnSec": 55
     },
     {
       "id": "s2_1",
@@ -2441,8 +2436,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 50,
-      "nodeHp": 2
+      "nodeRespawnSec": 50
     },
     {
       "id": "s2_2",
@@ -2797,8 +2791,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 50,
-      "nodeHp": 2
+      "nodeRespawnSec": 50
     },
     {
       "id": "s2_3",
@@ -3153,8 +3146,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 50,
-      "nodeHp": 2
+      "nodeRespawnSec": 50
     },
     {
       "id": "s2_4",
@@ -3513,8 +3505,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 50,
-      "nodeHp": 2
+      "nodeRespawnSec": 50
     },
     {
       "id": "s2_5",
@@ -3869,8 +3860,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 50,
-      "nodeHp": 2
+      "nodeRespawnSec": 50
     },
     {
       "id": "s3_1",
@@ -4225,8 +4215,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 45,
-      "nodeHp": 3
+      "nodeRespawnSec": 45
     },
     {
       "id": "s3_2",
@@ -4581,8 +4570,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 45,
-      "nodeHp": 3
+      "nodeRespawnSec": 45
     },
     {
       "id": "s3_3",
@@ -4937,8 +4925,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 45,
-      "nodeHp": 3
+      "nodeRespawnSec": 45
     },
     {
       "id": "s3_4",
@@ -5297,8 +5284,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 45,
-      "nodeHp": 3
+      "nodeRespawnSec": 45
     },
     {
       "id": "s3_5",
@@ -5653,8 +5639,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 45,
-      "nodeHp": 3
+      "nodeRespawnSec": 45
     },
     {
       "id": "s4_1",
@@ -6009,8 +5994,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 40,
-      "nodeHp": 4
+      "nodeRespawnSec": 40
     },
     {
       "id": "s4_2",
@@ -6365,8 +6349,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 40,
-      "nodeHp": 4
+      "nodeRespawnSec": 40
     },
     {
       "id": "s4_3",
@@ -6721,8 +6704,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 40,
-      "nodeHp": 4
+      "nodeRespawnSec": 40
     },
     {
       "id": "s4_4",
@@ -7081,8 +7063,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 40,
-      "nodeHp": 4
+      "nodeRespawnSec": 40
     },
     {
       "id": "s4_5",
@@ -7437,8 +7418,7 @@
         }
       ],
       "enemyWaveIntervalSec": 90,
-      "nodeRespawnSec": 40,
-      "nodeHp": 4
+      "nodeRespawnSec": 40
     }
   ]
 }

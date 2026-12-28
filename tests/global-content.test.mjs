@@ -93,12 +93,13 @@ test("editor UI splits global dish definition from per-stage counts", () => {
 });
 
 test("publish-all injects global catalog into untouched stages without overwriting layout", () => {
-  const published = { kind: "stage", mapId: "s1_2", layout: { platforms: [{ id: "authored" }] }, stageConfig: { goals: { roast_pork: 2 } } };
+  const published = { kind: "stage", mapId: "s1_2", layout: { platforms: [{ id: "authored" }] }, stageConfig: { goals: { roast_pork: 2 }, nodeHp: 2 } };
   const generated = { kind: "stage", mapId: "s1_2", layout: { platforms: [{ id: "seed" }] }, stageConfig: { customContent: { dishes: [{ id: "roast_pork", smoke: true }] } } };
   const changed = selectPublishAll([{ label: "s1_2", path: "published/stages/s1_2.json", document: generated, publishedDocument: published, touched: false }]);
   assert.equal(changed.length, 1);
   assert.deepEqual(changed[0].document.layout, published.layout);
   assert.deepEqual(changed[0].document.stageConfig.goals, { roast_pork: 2 });
+  assert.equal("nodeHp" in changed[0].document.stageConfig, false);
   assert.equal(changed[0].document.stageConfig.customContent.dishes[0].smoke, true);
   // Already carrying the same catalog: nothing to publish.
   const upToDate = withGlobalCatalog(published, generated.stageConfig.customContent);
