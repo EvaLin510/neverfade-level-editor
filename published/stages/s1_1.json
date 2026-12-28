@@ -28,8 +28,8 @@
       },
       {
         "id": "editor_platform_81",
-        "x": 77,
-        "y": 275,
+        "x": 86,
+        "y": 243,
         "w": 170,
         "h": 14
       },
@@ -42,8 +42,8 @@
       },
       {
         "id": "editor_platform_83",
-        "x": 319,
-        "y": 210,
+        "x": 300,
+        "y": 178,
         "w": 190,
         "h": 14
       },
@@ -71,8 +71,8 @@
     ],
     "nodeSpots": [
       {
-        "x": 209,
-        "y": 251,
+        "x": 218,
+        "y": 219,
         "resourceTypeId": "__disabled__"
       },
       {
@@ -81,8 +81,8 @@
         "resourceTypeId": "__random__"
       },
       {
-        "x": 471,
-        "y": 186,
+        "x": 452,
+        "y": 154,
         "resourceTypeId": "berry"
       },
       {
@@ -111,8 +111,8 @@
         "resourceTypeId": "__disabled__"
       },
       {
-        "x": 366,
-        "y": 186,
+        "x": 347,
+        "y": 154,
         "resourceTypeId": "__disabled__"
       },
       {
@@ -130,7 +130,7 @@
       {
         "id": "long_table_115",
         "type": "table",
-        "x": 855,
+        "x": 758,
         "y": 340,
         "width": 108,
         "slots": 4,
@@ -161,9 +161,9 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 319,
-        "maxX": 511,
-        "y": 210,
+        "minX": 300,
+        "maxX": 492,
+        "y": 178,
         "platformId": "editor_platform_83",
         "monsterTypeId": "__random__"
       },
@@ -210,9 +210,9 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 81,
-        "maxX": 241,
-        "y": 275,
+        "minX": 90,
+        "maxX": 250,
+        "y": 243,
         "platformId": "editor_platform_81",
         "monsterTypeId": "__random__"
       },
@@ -235,16 +235,16 @@
       {
         "id": "87",
         "x": 106,
-        "y": 275,
+        "y": 243,
         "w": 28,
-        "h": 65
+        "h": 97
       },
       {
         "id": "88",
         "x": 346,
-        "y": 210,
+        "y": 178,
         "w": 28,
-        "h": 130
+        "h": 98
       },
       {
         "id": "89",
