@@ -468,7 +468,7 @@ test("monster activity range inspector supports specific, random, and disabled m
  assert.match(html,/隨機生成（本關啟用的怪物種類）/);
  assert.match(html,/關閉怪物（保留活動範圍、不產出）/);
  assert.match(html,/o\.monsterTypeId=\$\('objRangeMonsterType'\)\.value/);
- assert.match(html,/monsterTypeId:o\.monsterTypeId\|\|'__random__'/);
+ assert.match(html,/publishedRangeObject\(r\)/);
 });
 
 test("right panel UI density and catalog fields contract", () => {
@@ -721,4 +721,39 @@ test("lab deploy message tells user Lab is deploying with link, or warns on fail
   assert.match(labDeployMessage({ triggered: true }), /Lab 部署中.*neverfade-carry-history-lab\.eva5107911\.workers\.dev/);
   assert.match(labDeployMessage({ triggered: false, error: "HTTP 500" }), /Lab.*未觸發|Lab.*失敗/);
   assert.match(labDeployMessage(null), /Lab/);
+});
+
+import { exportLadders, exportEnemyRanges, publishedRangeObject } from "../src/editor-core.mjs";
+test("old-save round trip: ladder top on a platform keeps its height, not clamped to 8 by its own platform",()=>{
+  const objects=[
+    {id:"ground",type:"platform",x:0,y:340,w:1200,h:70},
+    {id:81,type:"platform",x:87,y:243,w:170,h:14},
+    {id:87,type:"ladder",x:106,y:243,w:28,h:97},
+    {id:88,type:"ladder",x:346,y:178,w:28,h:65}
+  ];
+  const ladders=exportLadders(objects,340);
+  assert.equal(ladders[0].h,97);
+  assert.equal(ladders[1].h,65);
+});
+test("old-save round trip: platform monster range exports its surface and reloads on the platform",()=>{
+  const objects=[
+    {id:"ground",type:"platform",x:0,y:340,w:1200,h:70},
+    {id:81,type:"platform",x:87,y:243,w:170,h:14},
+    {id:9,type:"monsterRange",x:76,y:211,w:160,h:32,monsterTypeId:"__random__"}
+  ];
+  const ranges=exportEnemyRanges(objects,o=>o.id==="ground"?"ground":"editor_platform_"+o.id);
+  assert.deepEqual(ranges,[{minX:76,maxX:236,y:243,platformId:"editor_platform_81",monsterTypeId:"__random__"}]);
+  const reloaded=publishedRangeObject(ranges[0]);
+  assert.equal(reloaded.y,211,"range reloads on its platform, not the ground");
+  // legacy range without y still loads (ground fallback, data already lost)
+  assert.equal(publishedRangeObject({minX:0,maxX:100}).y,308);
+});
+test("normalizing an old save does not drop a wide platform monster range to the ground",()=>{
+  const objects=[
+    {id:"ground",type:"platform",x:0,y:340,w:1200,h:70},
+    {id:81,type:"platform",x:87,y:243,w:170,h:14},
+    {id:9,type:"monsterRange",x:0,y:211,w:160,h:32}
+  ];
+  const normalized=normalizeObjectsToLand(objects);
+  assert.equal(normalized.objects[2].y,211);
 });

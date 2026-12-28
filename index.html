@@ -40,7 +40,7 @@ body{background:#141a22;color:#e6edf3}.panel,.section,.card{background:#1c242f!i
 <details class="section"><summary><h3>資料管理</h3></summary><button class="btn" id="fetchPublishedBtn" style="width:100%;margin-bottom:6px" title="自動抓目前已發布地圖">⬇已發布</button><button class="btn" id="importBtn" style="width:100%" title="匯入 JSON 檔案">⬆JSON</button><input type="file" id="fileInput" accept=".json,application/json" hidden><button class="btn primary" id="exportProductionBtn" style="width:100%;margin-top:6px" title="匯出正式設定片段">⬇正式</button><div style="margin-top:10px;display:flex;flex-direction:column;gap:6px"><label class="hint" for="publishPassword">發布密碼（由管理者設定）</label><input id="publishPassword" type="password" autocomplete="current-password" placeholder="輸入發布密碼" style="width:190px;box-sizing:border-box"><button class="btn primary" id="publishBtn" style="width:100%" title="直接發布目前地圖到 GitHub（自動）">🚀發布</button><button class="btn primary" id="publishAllBtn" style="width:100%" title="發布全部改過的地圖（自動）">🚀全部</button><button class="btn" id="manualPublishBtn" style="width:100%" title="下載手動發布檔案">⬇手動</button><button class="btn primary" id="batchExportBtn" style="width:100%;margin-top:6px" title="批次匯出全部 21 張地圖（ZIP）">⬇ZIP</button><p class="hint"><b>匯出後放置位置：</b>解壓縮 ZIP，將裡面的 <code>published/</code> 資料夾整個上傳到 <code>neverfade-level-editor/</code> Repository 根目錄（與 index.html、src、data 同層）。覆蓋舊的 published 地圖檔，保留完整 manifest.json。</p><p class="hint">ZIP 包含營地、20 個正式關卡、manifest.json 與上傳說明。下載本身不會發布或修改遊戲。</p><p class="hint">自動：透過 Cloudflare Worker 寫入公開 Repository。手動：下載地圖 JSON 與更新後的 manifest.json，再上傳到 GitHub 對應路徑。</p><div class="hint" id="publishPath">發布目標：依目前選取的營地／關卡自動決定。</div></div><p class="hint">營地可匯出 config.campLayout（地形、梯子、營火、帳篷、魔鏡與出生點）；關卡可匯出固定地面、資源點、加工台、長桌與垃圾桶。移動地面尚未接入遊戲物理系統，存在移動地面時會阻止正式匯出。</p><p class="hint">匯出包含地圖物件、移動路徑、菜色售價、配方及食材需求資料。</p></details>
 </aside></main><div id="toast"></div>
 <script type="module">
-import {DEFAULT_INGREDIENTS,DEFAULT_DISHES,getDishRuntimeItemId as resolveDishRuntimeItemId,createStageMenuFromGoals,mergeMenuTargetsIntoGoals,calculateDeliveryStarThresholds,buildDeliveryMenuConfig,duplicateStagePreset,DEFAULT_PLAYER_JUMP_HEIGHT,getJumpGuideBaseY,getJumpGuideLines,getJumpDistanceLines,snapYToJumpGuide,snapObjectToLand,normalizeObjectsToLand,isLandObject,createZipArchive,analyzeIngredientAvailability,monsterDisplayName,presetKeyForStageId,stageIdForPresetKey,resolvePublishedMapTarget,describePublishFailure,selectChangedMaps,summarizePublishResults,documentHash,selectChangedByHash,labDeployMessage,shouldTriggerLabDeploy,buildCustomContent,catalogFromCustomContent,pickPublishedCustomContent,selectPublishAll} from './src/editor-core.mjs?v=20261227';
+import {DEFAULT_INGREDIENTS,DEFAULT_DISHES,getDishRuntimeItemId as resolveDishRuntimeItemId,createStageMenuFromGoals,mergeMenuTargetsIntoGoals,calculateDeliveryStarThresholds,buildDeliveryMenuConfig,duplicateStagePreset,DEFAULT_PLAYER_JUMP_HEIGHT,getJumpGuideBaseY,getJumpGuideLines,getJumpDistanceLines,snapYToJumpGuide,snapObjectToLand,normalizeObjectsToLand,isLandObject,createZipArchive,analyzeIngredientAvailability,monsterDisplayName,presetKeyForStageId,stageIdForPresetKey,resolvePublishedMapTarget,describePublishFailure,selectChangedMaps,summarizePublishResults,documentHash,selectChangedByHash,labDeployMessage,shouldTriggerLabDeploy,buildCustomContent,catalogFromCustomContent,pickPublishedCustomContent,selectPublishAll,exportLadders,exportEnemyRanges,publishedRangeObject} from './src/editor-core.mjs?v=20261227';
 const $=id=>document.getElementById(id),stage=$('stage');
 const defs=[['platform','🟩','固定地面',160,24],['movingPlatform','↔️','移動地面',128,24],['ladder','🪜','梯子',32,128],['processing','⚙️','加工台',64,48],['delivery','📦','交付台',64,48],['longtable','🪵','長桌',128,48],['trash','🗑️','垃圾桶',48,48],['resource','🌲','資源點',48,48],['monster','👾','怪物出生點',32,32],['monsterRange','👾','怪物活動範圍',160,32],['spawn','🧍','玩家出生點',32,32],['bonfire','🔥','營火',132,66],['tent','⛺','帳篷',88,58],['mirror','🪞','魔鏡／關卡入口',64,74]];
 const LAYER_KEYS=['resource','monster','land','facility','spawn'];
@@ -208,7 +208,7 @@ function productionPatch(){
   if(!platformObjects.length)throw Error('營地至少需要一個固定地面。');
   const ground=platformObjects.find(o=>String(o.id)==='ground')||platformObjects[0];
   const platforms=platformObjects.map(o=>({id:String(o.id)==='ground'||o===ground?'ground':String(o.id),x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w),h:Math.round(o.h)}));
-  const ladders=objects.filter(o=>o.type==='ladder').map(o=>({id:String(o.id),x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w),h:Math.min(Math.round(o.h),Math.max(8,Math.round(ground.y)-Math.round(o.y)))}));
+  const ladders=exportLadders(objects,ground.y);
   const campObjects=objects.filter(o=>['bonfire','tent','mirror'].includes(o.type)).map(o=>({id:String(o.id),type:o.type,x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w),h:Math.round(o.h),label:String(o.label||o.type)}));
   const spawn=objects.find(o=>o.type==='spawn');
   const playerSpawn=spawn?{x:Math.round(spawn.x+spawn.w/2),y:Math.round(spawn.y+spawn.h)}:{x:Math.min(600,width-13),y:Math.round(ground.y)};
@@ -231,14 +231,14 @@ function productionPatch(){
  const ground=platforms[0];
  const productionPlatforms=platforms.map((o,i)=>({id:o===ground?'ground':'editor_platform_'+o.id,x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w),h:Math.round(o.h)}));
  const resources=objects.filter(o=>o.type==='resource').map(o=>({x:Math.round(o.x+o.w/2),y:Math.round(o.y+o.h/2),resourceTypeId:o.nodeTypeId||'__random__'}));
- const enemyRanges=objects.filter(o=>o.type==='monsterRange'&&o.id!=='boss_range').map(o=>({minX:Math.round(o.x),maxX:Math.round(o.x+o.w),monsterTypeId:o.monsterTypeId||'__random__'}));
+ const enemyRanges=exportEnemyRanges(objects,o=>o===ground?'ground':'editor_platform_'+o.id);
  const bossObject=objects.find(o=>o.type==='monsterRange'&&o.id==='boss_range');
- const bossRange=bossObject?{minX:Math.round(bossObject.x),maxX:Math.round(bossObject.x+bossObject.w)}:null;
+ const bossRange=bossObject?(()=>{const r=exportEnemyRanges([...objects.filter(o=>o.type==='platform'),{...bossObject,id:'boss_range_export'}],o=>o===ground?'ground':'editor_platform_'+o.id)[0];const{monsterTypeId,...rest}=r;return rest})():null;
  const deliveryObject=objects.find(o=>o.type==='delivery');
  const deliveryBox=deliveryObject?{x:Math.round(deliveryObject.x+deliveryObject.w/2),y:Math.round(deliveryObject.y+deliveryObject.h),interactionRadius:58}:null;
  const spawnObject=objects.find(o=>o.type==='spawn');
  const playerSpawn=spawnObject?{x:Math.round(spawnObject.x+spawnObject.w/2),y:Math.round(spawnObject.y+spawnObject.h)}:null;
- const groundY=getJumpGuideBaseY(objects,stageSize().height);const plats=objects.filter(o=>o.type==='platform');const ladders=objects.filter(o=>o.type==='ladder').map(o=>{const tops=plats.filter(pl=>o.x+o.w>pl.x&&o.x<pl.x+pl.w&&pl.y>=o.y).map(pl=>pl.y);const limit=tops.length?Math.min(...tops):groundY;return{id:String(o.id),x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w),h:Math.min(Math.round(o.h),Math.max(8,Math.round(limit)-Math.round(o.y)))}});
+ const groundY=getJumpGuideBaseY(objects,stageSize().height);const ladders=exportLadders(objects,groundY);
  const props=[];
  for(const o of objects){
   if(o.type==='longtable')props.push({id:'long_table_'+o.id,type:'table',x:Math.round(o.x+o.w/2),y:Math.round(o.y+o.h),width:Math.round(o.w),slots:4,maxLoad:4,interactionRadius:28});
@@ -427,7 +427,7 @@ $('fetchPublishedBtn').onclick=async()=>{try{const target=resolvePublishedMapTar
 (L.platforms||[]).forEach(pl=>add({type:'platform',x:pl.x,y:pl.y,w:pl.w,h:pl.h,label:pl.id==='ground'?'主地面':'固定地面'}));
 (L.ladders||[]).forEach(la=>add({type:'ladder',x:la.x,y:la.y,w:la.w,h:la.h,label:'梯子'}));
 (L.nodeSpots||[]).forEach(n=>add({type:'resource',x:n.x-24,y:n.y-24,w:48,h:48,label:'資源點',nodeTypeId:n.resourceTypeId||'__random__'}));
-(L.enemyRanges||[]).forEach(r=>add({type:'monsterRange',x:r.minX,y:308,w:Math.max(32,r.maxX-r.minX),h:32,label:'怪物活動範圍',monsterTypeId:r.monsterTypeId||'__random__'}));
+(L.enemyRanges||[]).forEach(r=>add(publishedRangeObject(r)));
 (L.props||[]).forEach(pr=>{if(pr.type==='table')add({type:'longtable',x:pr.x,y:pr.y-48,w:pr.width||128,h:48,label:'長桌'});if(pr.type==='trash')add({type:'trash',x:pr.x,y:pr.y-48,w:48,h:48,label:'垃圾桶'});});
 (doc.processingStations||L.processingStations||[]).forEach(st=>add({type:'processing',x:st.x-32,y:st.y-48,w:64,h:48,label:'加工台'}));
 if(L.deliveryBox)add({type:'delivery',x:L.deliveryBox.x-32,y:L.deliveryBox.y-48,w:64,h:48,label:'交付台'});

@@ -92,7 +92,9 @@ export function findSupportingLand(object, objects=[]) {
   const centerX=Number(object.x||0)+Math.max(1,Number(object.w)||1)/2;
   const bottom=Number(object.y||0)+Math.max(1,Number(object.h)||1);
   const candidates=objects
-    .filter(surface=>isLandObject(surface)&&centerX>=Number(surface.x||0)&&centerX<=Number(surface.x||0)+Math.max(1,Number(surface.w)||1))
+    .filter(surface=>isLandObject(surface)&&(object.type==="monsterRange"
+      ? Number(object.x||0)+Math.max(1,Number(object.w)||1)>Number(surface.x||0)&&Number(object.x||0)<Number(surface.x||0)+Math.max(1,Number(surface.w)||1)
+      : centerX>=Number(surface.x||0)&&centerX<=Number(surface.x||0)+Math.max(1,Number(surface.w)||1)))
     .map(surface=>({...surface,_top:Number(surface.y)||0}));
   if(!candidates.length) return null;
   if(object.type==="ladder") {
@@ -478,4 +480,43 @@ export function selectPublishAll(candidates = []) {
     changed.push({ ...c, document });
   }
   return changed;
+}
+
+// Ladder export: a ladder hangs from its top platform, so the height clamp
+// must use the next surface strictly BELOW the ladder top. Including the
+// top platform itself (pl.y >= o.y) clamped every platform ladder to h=8
+// on publish, and loading that published map overwrote the draft with h=8.
+export function exportLadders(objects=[], fallbackBottomY=340) {
+  const plats=(objects||[]).filter(o=>o.type==="platform");
+  return (objects||[]).filter(o=>o.type==="ladder").map(o=>{
+    const below=plats.filter(pl=>o.x+o.w>pl.x&&o.x<pl.x+pl.w&&Number(pl.y)>Number(o.y)+1).map(pl=>Number(pl.y));
+    const limit=below.length?Math.min(...below):Number(fallbackBottomY);
+    return {id:String(o.id),x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w),
+      h:Math.min(Math.round(o.h),Math.max(8,Math.round(limit)-Math.round(o.y)))};
+  });
+}
+
+// Monster activity ranges must carry their surface: exporting only
+// minX/maxX lost the platform, so reloading a published map put every
+// range back on the ground (y=308) and the game spawned them randomly
+// on any overlapping platform including the ground.
+export function exportEnemyRanges(objects=[], platformIdFor=(o=>String(o.id))) {
+  const plats=(objects||[]).filter(o=>o.type==="platform");
+  return (objects||[]).filter(o=>o.type==="monsterRange"&&o.id!=="boss_range").map(o=>{
+    const bottom=Math.round(Number(o.y)+Number(o.h));
+    const surface=plats
+      .filter(pl=>o.x+o.w>pl.x&&o.x<pl.x+pl.w)
+      .sort((a,b)=>Math.abs(Number(a.y)-bottom)-Math.abs(Number(b.y)-bottom))[0];
+    return {minX:Math.round(o.x),maxX:Math.round(o.x+o.w),
+      ...(surface?{y:Math.round(surface.y),platformId:platformIdFor(surface)}:{y:bottom}),
+      monsterTypeId:o.monsterTypeId||"__random__"};
+  });
+}
+
+export function publishedRangeObject(range={}) {
+  const surfaceY=Number(range.y);
+  return {type:"monsterRange",x:range.minX,
+    y:Number.isFinite(surfaceY)&&surfaceY>0?surfaceY-32:308,
+    w:Math.max(32,Number(range.maxX)-Number(range.minX)),h:32,
+    label:"怪物活動範圍",monsterTypeId:range.monsterTypeId||"__random__"};
 }
