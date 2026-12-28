@@ -757,3 +757,17 @@ test("normalizing an old save does not drop a wide platform monster range to the
   const normalized=normalizeObjectsToLand(objects);
   assert.equal(normalized.objects[2].y,211);
 });
+
+test("loading published map rebuilds menu target and reserve counts",()=>{
+  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+  const handler=html.split("$('fetchPublishedBtn').onclick")[1]?.split("})();")[0]||"";
+  assert.match(handler,/dishes=createStageMenuFromGoals\(stageMeta\?\.goals,gameDishTemplates\(\),stageMeta\?\.reserveGoals\)/);
+  assert.match(html,/goals:source\.goals,reserveGoals:source\.reserveGoals\|\|\{\}/);
+  // Round trip: published goals+reserveGoals restore both counts per dish.
+  const restored=createStageMenuFromGoals(
+    {stewed_chicken:2,roast_pork:2,roast_beef:1},undefined,
+    {stewed_chicken:2,roast_pork:1,roast_beef:1});
+  assert.deepEqual(restored.map(d=>[getDishRuntimeItemId(d),d.target,d.reserve]),[
+    ["stewed_chicken",2,2],["roast_pork",2,1],["roast_beef",1,1]
+  ]);
+});
