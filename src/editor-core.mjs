@@ -395,17 +395,25 @@ export function labDeployMessage(labDeploy) {
   return "地圖已發布，但 Lab 自動部署未觸發" + reason + "；正式版未更動，Lab 需手動觸發部署後才會更新。";
 }
 
-// Global catalog (ingredients, node types, monsters incl. drop rates) is
-// shared by every stage; only stage config/menu is per-stage. The catalog is
-// published inside each stage document as stageConfig.customContent so the
-// game importer and a reopened editor both read the author's saved values
-// instead of falling back to the seeded defaults.
+// Global catalog (ingredients, node types, monsters incl. drop rates, and
+// dish definitions: composition/recipe, price, weight, smoke) is shared by
+// every stage; a stage only picks how many of each dish appear (target) and
+// how many are reserve. The catalog is published inside each stage document
+// as stageConfig.customContent so the game importer and a reopened editor
+// both read the author's saved values instead of seeded defaults.
 export function buildCustomContent(catalog = {}, dishes = []) {
+  const globalDishes = Array.isArray(catalog.dishes) && catalog.dishes.length
+    ? catalog.dishes
+    : (dishes || []);
   return {
     ingredients: JSON.parse(JSON.stringify(catalog.ingredients || [])),
     nodeTypes: JSON.parse(JSON.stringify(catalog.collection?.nodeTypes || [])),
     monsters: JSON.parse(JSON.stringify(catalog.monsters || [])),
-    dishes: (dishes || []).map(d => ({ ...d, recipe: (d.recipe || []).map(r => ({ ...r })) }))
+    // Global dish definitions only: strip per-stage target/reserve counts.
+    dishes: globalDishes.map(d => {
+      const { target, reserve, ...definition } = d || {};
+      return { ...definition, recipe: (d.recipe || []).map(r => ({ ...r })) };
+    })
   };
 }
 
@@ -421,8 +429,15 @@ export function catalogFromCustomContent(baseCatalog = {}, custom = null) {
   if (Array.isArray(custom.monsters) && custom.monsters.length) {
     next.monsters = JSON.parse(JSON.stringify(custom.monsters));
   }
-  // custom.dishes is the publishing stage's menu, not the global dish
-  // templates; never let one stage's menu overwrite the shared catalog.
+  if (Array.isArray(custom.dishes) && custom.dishes.length) {
+    // Dish definitions are global. Older publishes carried the stage menu
+    // here; strip any per-stage counts so one stage cannot leak its
+    // target/reserve into the shared catalog.
+    next.dishes = custom.dishes.map(d => {
+      const { target, reserve, ...definition } = d || {};
+      return { ...definition, recipe: (d.recipe || []).map(r => ({ ...r })) };
+    });
+  }
   return next;
 }
 

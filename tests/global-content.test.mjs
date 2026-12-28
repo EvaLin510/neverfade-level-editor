@@ -23,8 +23,8 @@ test("global catalog round-trips through published customContent", () => {
   assert.deepEqual(restored.monsters[0].drops, [{ item: "leather", rate: 0 }, { item: "meat", rate: 1 }]);
   assert.deepEqual(restored.collection.nodeTypes, catalog().collection.nodeTypes);
   assert.deepEqual(restored.ingredients, catalog().ingredients);
-  // Stage menu dishes must not overwrite the global dish templates.
-  assert.deepEqual(restored.dishes, catalog().dishes);
+  // Global dish definitions round-trip; stage counts never leak into them.
+  assert.deepEqual(restored.dishes, [{ ...catalog().dishes[0], recipe: [] }]);
 });
 
 test("pickPublishedCustomContent uses the one catalog and flags conflicts", () => {
@@ -57,4 +57,35 @@ test("seeded game-content keeps the author's drop rates", () => {
     assert.equal(meat?.rate, 1, monster.id + " meat rate");
     assert.equal(leather?.rate, 0, monster.id + " leather rate");
   }
+});
+
+test("dish composition and smoke are global, stage only picks counts", () => {
+  const globalCatalog = {
+    ...catalog(),
+    dishes: [{
+      id: "roast_pork", name: "烤豬", deliveryValue: 50, weight: 2, smoke: false,
+      recipe: [{ ingredient: "獸肉", qty: 4 }, { ingredient: "果實", qty: 2 }]
+    }]
+  };
+  // Stage menu carries only target/reserve counts for the dish.
+  const custom = buildCustomContent(globalCatalog, [{ name: "烤豬", target: 2, reserve: 1 }]);
+  assert.deepEqual(custom.dishes, globalCatalog.dishes,
+    "published customContent dishes are the global definitions, without stage counts");
+  const restored = catalogFromCustomContent(
+    { ...catalog(), dishes: [{ id: "roast_pork", name: "烤豬", deliveryValue: 50, smoke: true, recipe: [] }] },
+    JSON.parse(JSON.stringify(custom))
+  );
+  assert.deepEqual(restored.dishes, globalCatalog.dishes,
+    "reopening the editor restores global recipe and smoke, not seeded defaults");
+});
+
+test("editor UI splits global dish definition from per-stage counts", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const left = html.split('<aside class="panel">')[1].split('<section class="workspace">')[0];
+  const right = html.split('<aside class="panel right">')[1].split("</aside>")[0];
+  assert.ok(left.includes("菜色定義"), "left column owns global dish definitions");
+  assert.ok(left.includes("globalDishList"), "global dish editor lives in the left column");
+  assert.ok(right.includes("本關菜單"), "right column only picks per-stage counts");
+  assert.ok(!right.includes("成品冒煙效果"), "smoke toggle is not per-stage");
+  assert.ok(!right.includes("食材配方"), "recipe editing is not per-stage");
 });

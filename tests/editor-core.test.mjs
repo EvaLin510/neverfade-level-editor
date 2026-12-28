@@ -429,7 +429,8 @@ test("per-stage generation counts have exactly one entry (right stage panel)",()
  assert.ok(html.indexOf("原料定義")<rightAt,"ingredient definitions must be in left panel");
  assert.ok(html.indexOf("採集點種類（含產出原料）")<rightAt,"node types must be in left panel");
  assert.ok(html.indexOf("怪物種類（含掉落原料）")<rightAt,"monster types must be in left panel");
- assert.ok(html.indexOf("菜色與關卡目標")>rightAt,"menu/goals must be in right panel");
+ assert.ok(html.indexOf("菜色定義（含配方與冒煙）")<rightAt,"dish definitions (recipe/smoke) are global, left panel");
+ assert.ok(html.indexOf("本關菜單（出現／備用道數）")>rightAt,"stage menu counts must be in right panel");
  assert.ok(html.indexOf("本關生成與參數")>rightAt,"stage generation must be in right panel");
  assert.ok(html.indexOf("<h3>選取物件")>rightAt,"inspector must be in right panel");
 });

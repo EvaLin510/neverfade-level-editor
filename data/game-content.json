@@ -108,7 +108,8 @@
           "name": "獸肉",
           "qty": 2
         }
-      ]
+      ],
+      "smoke": true
     },
     {
       "id": "roast_pork",
@@ -132,7 +133,8 @@
           "name": "獸肉",
           "qty": 4
         }
-      ]
+      ],
+      "smoke": true
     },
     {
       "id": "roast_beef",
@@ -156,7 +158,8 @@
           "name": "獸肉",
           "qty": 6
         }
-      ]
+      ],
+      "smoke": true
     }
   ],
   "collection": {
