@@ -149,61 +149,85 @@
       {
         "minX": 76,
         "maxX": 236,
+        "y": 340,
+        "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 631,
         "maxX": 851,
+        "y": 340,
+        "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 315,
-        "maxX": 507,
+        "minX": 319,
+        "maxX": 511,
+        "y": 210,
+        "platformId": "editor_platform_83",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 355,
-        "maxX": 495,
+        "minX": 360,
+        "maxX": 500,
+        "y": 340,
+        "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 849,
         "maxX": 1189,
+        "y": 340,
+        "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 533,
-        "maxX": 673,
+        "minX": 531,
+        "maxX": 671,
+        "y": 289,
+        "platformId": "editor_platform_80",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 824,
-        "maxX": 979,
+        "minX": 822,
+        "maxX": 977,
+        "y": 243,
+        "platformId": "editor_platform_82",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 1045,
-        "maxX": 1149,
+        "minX": 1044,
+        "maxX": 1148,
+        "y": 178,
+        "platformId": "editor_platform_84",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 237,
         "maxX": 376,
+        "y": 340,
+        "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 80,
-        "maxX": 240,
+        "minX": 81,
+        "maxX": 241,
+        "y": 275,
+        "platformId": "editor_platform_81",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 591,
-        "maxX": 695,
+        "minX": 558,
+        "maxX": 662,
+        "y": 113,
+        "platformId": "editor_platform_86",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 461,
-        "maxX": 597,
+        "minX": 500,
+        "maxX": 636,
+        "y": 340,
+        "platformId": "ground",
         "monsterTypeId": "__random__"
       }
     ],
@@ -213,35 +237,35 @@
         "x": 106,
         "y": 275,
         "w": 28,
-        "h": 8
+        "h": 65
       },
       {
         "id": "88",
         "x": 346,
         "y": 210,
         "w": 28,
-        "h": 8
+        "h": 130
       },
       {
         "id": "89",
-        "x": 905,
+        "x": 907,
         "y": 243,
         "w": 28,
-        "h": 8
+        "h": 97
       },
       {
         "id": "90",
         "x": 634,
         "y": 289,
         "w": 28,
-        "h": 8
+        "h": 51
       },
       {
         "id": "91",
         "x": 1035,
         "y": 308,
         "w": 28,
-        "h": 8
+        "h": 32
       }
     ],
     "deliveryBox": {
@@ -266,7 +290,6 @@
     "timeSec": 420,
     "enemyWaveIntervalSec": 80,
     "nodeRespawnSec": 55,
-    "nodeHp": 1,
     "goals": {
       "stewed_chicken": 2,
       "roast_pork": 2,
