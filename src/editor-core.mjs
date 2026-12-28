@@ -451,3 +451,30 @@ export function pickPublishedCustomContent(documents = []) {
   const first = stableStringify(found[0]);
   return { custom: found[0], conflict: found.some(c => stableStringify(c) !== first) };
 }
+
+// Publish-all must carry the global catalog into every stage document, but
+// an untouched stage's generated document comes from seed defaults, so
+// publishing it wholesale would overwrite the author's published layout.
+// For untouched stages keep the published document exactly and only inject
+// the current global catalog; skip the stage if its published document
+// could not be fetched.
+export function withGlobalCatalog(publishedDocument, customContent) {
+  if (!publishedDocument || publishedDocument.kind !== "stage") return publishedDocument;
+  return {
+    ...publishedDocument,
+    stageConfig: { ...(publishedDocument.stageConfig || {}), customContent }
+  };
+}
+
+export function selectPublishAll(candidates = []) {
+  const changed = [];
+  for (const c of candidates || []) {
+    if (!c.touched && !c.publishedDocument) continue;
+    const document = c.touched
+      ? c.document
+      : withGlobalCatalog(c.publishedDocument, c.document?.stageConfig?.customContent);
+    if (c.publishedDocument && documentHash(document) === documentHash(c.publishedDocument)) continue;
+    changed.push({ ...c, document });
+  }
+  return changed;
+}

@@ -4,7 +4,9 @@ import fs from "node:fs";
 import {
   buildCustomContent,
   catalogFromCustomContent,
-  pickPublishedCustomContent
+  pickPublishedCustomContent,
+  selectPublishAll,
+  withGlobalCatalog
 } from "../src/editor-core.mjs";
 
 const catalog = () => ({
@@ -86,6 +88,21 @@ test("editor UI splits global dish definition from per-stage counts", () => {
   assert.ok(left.includes("菜色定義"), "left column owns global dish definitions");
   assert.ok(left.includes("globalDishList"), "global dish editor lives in the left column");
   assert.ok(right.includes("本關菜單"), "right column only picks per-stage counts");
-  assert.ok(!right.includes("成品冒煙效果"), "smoke toggle is not per-stage");
+  assert.ok(!right.includes("冒煙"), "smoke toggle is not per-stage");
   assert.ok(!right.includes("食材配方"), "recipe editing is not per-stage");
+});
+
+test("publish-all injects global catalog into untouched stages without overwriting layout", () => {
+  const published = { kind: "stage", mapId: "s1_2", layout: { platforms: [{ id: "authored" }] }, stageConfig: { goals: { roast_pork: 2 } } };
+  const generated = { kind: "stage", mapId: "s1_2", layout: { platforms: [{ id: "seed" }] }, stageConfig: { customContent: { dishes: [{ id: "roast_pork", smoke: true }] } } };
+  const changed = selectPublishAll([{ label: "s1_2", path: "published/stages/s1_2.json", document: generated, publishedDocument: published, touched: false }]);
+  assert.equal(changed.length, 1);
+  assert.deepEqual(changed[0].document.layout, published.layout);
+  assert.deepEqual(changed[0].document.stageConfig.goals, { roast_pork: 2 });
+  assert.equal(changed[0].document.stageConfig.customContent.dishes[0].smoke, true);
+  // Already carrying the same catalog: nothing to publish.
+  const upToDate = withGlobalCatalog(published, generated.stageConfig.customContent);
+  assert.equal(selectPublishAll([{ label: "s1_2", document: generated, publishedDocument: upToDate, touched: false }]).length, 0);
+  // Untouched and published copy unavailable: never overwrite with seed defaults.
+  assert.equal(selectPublishAll([{ label: "s1_2", document: generated, publishedDocument: null, touched: false }]).length, 0);
 });

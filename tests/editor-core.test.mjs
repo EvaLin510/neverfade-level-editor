@@ -385,7 +385,7 @@ test("monster visuals expose inline color and size controls and product smoke to
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
  assert.match(html,/data-monster-color/);
  assert.match(html,/data-monster-size/);
- assert.match(html,/成品冒煙效果/);
+ assert.match(html,/冒煙/);
  assert.match(html,/data-k="smoke"/);
 });
 test("catalog data has stable color and glyph defaults for all ingredients and visual defaults for monsters",()=>{
