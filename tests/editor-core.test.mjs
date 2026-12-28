@@ -56,7 +56,9 @@ test("automatic delivery star thresholds match the 60/85/120 percent policy",()=
     {target:2,price:120},{target:2,price:180},{target:2,price:220}
   ]),[624,884,1248]);
   const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
-  assert.match(html,/自動計算（目標全額的 60%／85%／120%）/);
+  assert.match(html,/自動計算（雙人目標全額的 60%／85%／120%）/);
+  assert.match(html,/通關與星級標準（雙人門檻）/);
+  assert.match(html,/此門檻為雙人基準：雙人原值、3 人 ×1\.5、4 人 ×2/);
   assert.doesNotMatch(html,/60%／85%／100%/);
 });
 
