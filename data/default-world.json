@@ -16,55 +16,55 @@
     "nodeSpots": [
       {
         "x": 260,
-        "y": 223
+        "y": 243
       },
       {
         "x": 370,
-        "y": 223
+        "y": 243
       },
       {
         "x": 510,
-        "y": 163
+        "y": 183
       },
       {
         "x": 610,
-        "y": 163
+        "y": 183
       },
       {
         "x": 770,
-        "y": 218
+        "y": 238
       },
       {
         "x": 870,
-        "y": 218
+        "y": 238
       },
       {
         "x": 180,
-        "y": 308
+        "y": 328
       },
       {
         "x": 430,
-        "y": 308
+        "y": 328
       },
       {
         "x": 650,
-        "y": 308
+        "y": 328
       },
       {
         "x": 980,
-        "y": 308
+        "y": 328
       },
       {
         "x": 1100,
-        "y": 308
+        "y": 328
       },
       {
         "x": 320,
-        "y": 163
+        "y": 183
       },
       {
         "x": 1040,
-        "y": 218
+        "y": 238
       }
     ],
     "enemyRanges": [
@@ -97,42 +97,42 @@
       {
         "id": "ground",
         "x": 0,
-        "y": 340,
+        "y": 360,
         "w": 1200,
-        "h": 70
+        "h": 50
       },
       {
         "id": "upper_left",
         "x": 240,
-        "y": 268,
+        "y": 288,
         "w": 170,
         "h": 14
       },
       {
         "id": "upper_mid",
         "x": 470,
-        "y": 196,
+        "y": 216,
         "w": 190,
         "h": 14
       },
       {
         "id": "upper_right",
         "x": 740,
-        "y": 268,
+        "y": 288,
         "w": 180,
         "h": 14
       },
       {
         "id": "lower_mid",
         "x": 530,
-        "y": 304,
+        "y": 324,
         "w": 140,
         "h": 14
       },
       {
         "id": "lower_right",
         "x": 1030,
-        "y": 304,
+        "y": 324,
         "w": 140,
         "h": 14
       }
@@ -142,7 +142,7 @@
         "id": "long_table",
         "type": "table",
         "x": 790,
-        "y": 340,
+        "y": 360,
         "width": 108,
         "slots": 4,
         "maxLoad": 4,
@@ -152,7 +152,7 @@
         "id": "trash_can",
         "type": "trash",
         "x": 930,
-        "y": 340,
+        "y": 360,
         "interactionRadius": 36
       }
     ]
@@ -165,16 +165,16 @@
         "id": "ground",
         "type": "platform",
         "x": 0,
-        "y": 340,
+        "y": 360,
         "w": 910,
-        "h": 70,
+        "h": 50,
         "label": "營地主地面"
       },
       {
         "id": "upper_left",
         "type": "platform",
         "x": 182,
-        "y": 268,
+        "y": 288,
         "w": 129,
         "h": 14,
         "label": "upper_left"
@@ -183,7 +183,7 @@
         "id": "upper_mid",
         "type": "platform",
         "x": 356,
-        "y": 196,
+        "y": 216,
         "w": 144,
         "h": 14,
         "label": "upper_mid"
@@ -192,7 +192,7 @@
         "id": "upper_right",
         "type": "platform",
         "x": 561,
-        "y": 268,
+        "y": 288,
         "w": 136,
         "h": 14,
         "label": "upper_right"
@@ -201,7 +201,7 @@
         "id": "lower_mid",
         "type": "platform",
         "x": 402,
-        "y": 304,
+        "y": 324,
         "w": 106,
         "h": 14,
         "label": "lower_mid"
@@ -210,7 +210,7 @@
         "id": "lower_right",
         "type": "platform",
         "x": 781,
-        "y": 304,
+        "y": 324,
         "w": 106,
         "h": 14,
         "label": "lower_right"
@@ -219,7 +219,7 @@
         "id": "ladder_1",
         "type": "ladder",
         "x": 239,
-        "y": 268,
+        "y": 288,
         "w": 32,
         "h": 72,
         "label": "梯子 1"
@@ -228,7 +228,7 @@
         "id": "ladder_2",
         "type": "ladder",
         "x": 417,
-        "y": 196,
+        "y": 216,
         "w": 32,
         "h": 144,
         "label": "梯子 2"
@@ -237,7 +237,7 @@
         "id": "ladder_3",
         "type": "ladder",
         "x": 614,
-        "y": 268,
+        "y": 288,
         "w": 32,
         "h": 72,
         "label": "梯子 3"
@@ -246,7 +246,7 @@
         "id": "ladder_4",
         "type": "ladder",
         "x": 444,
-        "y": 304,
+        "y": 324,
         "w": 32,
         "h": 36,
         "label": "梯子 4"
@@ -255,7 +255,7 @@
         "id": "ladder_5",
         "type": "ladder",
         "x": 822,
-        "y": 304,
+        "y": 324,
         "w": 32,
         "h": 36,
         "label": "梯子 5"
@@ -264,7 +264,7 @@
         "id": "campfire",
         "type": "bonfire",
         "x": 337,
-        "y": 273,
+        "y": 293,
         "w": 150,
         "h": 66,
         "label": "營火"
@@ -273,7 +273,7 @@
         "id": "tent",
         "type": "tent",
         "x": 290,
-        "y": 282,
+        "y": 302,
         "w": 100,
         "h": 58,
         "label": "帳篷"
@@ -282,7 +282,7 @@
         "id": "mirror",
         "type": "mirror",
         "x": 404,
-        "y": 121,
+        "y": 141,
         "w": 73,
         "h": 74,
         "label": "魔鏡・關卡"
@@ -291,7 +291,7 @@
         "id": "player_spawn",
         "type": "spawn",
         "x": 473,
-        "y": 308,
+        "y": 328,
         "w": 36,
         "h": 32,
         "label": "玩家出生點"
@@ -328,13 +328,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -342,16 +342,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -360,7 +360,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -369,7 +369,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -378,7 +378,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -387,7 +387,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -396,7 +396,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -405,7 +405,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -414,7 +414,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -423,7 +423,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -432,7 +432,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -441,7 +441,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -450,7 +450,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -459,7 +459,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -468,7 +468,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -477,7 +477,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -486,7 +486,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -495,7 +495,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -504,7 +504,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -513,7 +513,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -522,7 +522,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -531,7 +531,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -540,7 +540,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -549,7 +549,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -558,7 +558,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -567,7 +567,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -576,7 +576,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -585,7 +585,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -594,7 +594,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -603,7 +603,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -612,7 +612,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -621,7 +621,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -630,7 +630,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -639,7 +639,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -648,7 +648,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -685,13 +685,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -699,16 +699,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -717,7 +717,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -726,7 +726,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -735,7 +735,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -744,7 +744,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -753,7 +753,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -762,7 +762,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -771,7 +771,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -780,7 +780,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -789,7 +789,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -798,7 +798,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -807,7 +807,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -816,7 +816,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -825,7 +825,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -834,7 +834,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -843,7 +843,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -852,7 +852,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -861,7 +861,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -870,7 +870,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -879,7 +879,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -888,7 +888,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -897,7 +897,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -906,7 +906,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -915,7 +915,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -924,7 +924,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -933,7 +933,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -942,7 +942,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -951,7 +951,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -960,7 +960,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -969,7 +969,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -978,7 +978,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -987,7 +987,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -996,7 +996,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -1005,7 +1005,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -1040,13 +1040,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -1054,16 +1054,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -1072,7 +1072,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -1081,7 +1081,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -1090,7 +1090,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -1099,7 +1099,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -1108,7 +1108,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -1117,7 +1117,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -1126,7 +1126,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -1135,7 +1135,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -1144,7 +1144,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -1153,7 +1153,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -1162,7 +1162,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -1171,7 +1171,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -1180,7 +1180,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -1189,7 +1189,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -1198,7 +1198,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -1207,7 +1207,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -1216,7 +1216,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -1225,7 +1225,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -1234,7 +1234,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -1243,7 +1243,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -1252,7 +1252,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -1261,7 +1261,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -1270,7 +1270,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -1279,7 +1279,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -1288,7 +1288,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -1297,7 +1297,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -1306,7 +1306,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -1315,7 +1315,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -1324,7 +1324,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -1333,7 +1333,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -1342,7 +1342,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -1351,7 +1351,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -1360,7 +1360,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -1399,13 +1399,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -1413,16 +1413,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -1431,7 +1431,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -1440,7 +1440,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -1449,7 +1449,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -1458,7 +1458,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -1467,7 +1467,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -1476,7 +1476,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -1485,7 +1485,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -1494,7 +1494,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -1503,7 +1503,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -1512,7 +1512,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -1521,7 +1521,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -1530,7 +1530,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -1539,7 +1539,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -1548,7 +1548,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -1557,7 +1557,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -1566,7 +1566,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -1575,7 +1575,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -1584,7 +1584,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -1593,7 +1593,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -1602,7 +1602,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -1611,7 +1611,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -1620,7 +1620,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -1629,7 +1629,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -1638,7 +1638,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -1647,7 +1647,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -1656,7 +1656,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -1665,7 +1665,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -1674,7 +1674,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -1683,7 +1683,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -1692,7 +1692,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -1701,7 +1701,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -1710,7 +1710,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -1719,7 +1719,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -1754,13 +1754,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -1768,16 +1768,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -1786,7 +1786,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -1795,7 +1795,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -1804,7 +1804,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -1813,7 +1813,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -1822,7 +1822,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -1831,7 +1831,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -1840,7 +1840,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -1849,7 +1849,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -1858,7 +1858,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -1867,7 +1867,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -1876,7 +1876,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -1885,7 +1885,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -1894,7 +1894,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -1903,7 +1903,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -1912,7 +1912,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -1921,7 +1921,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -1930,7 +1930,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -1939,7 +1939,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -1948,7 +1948,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -1957,7 +1957,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -1966,7 +1966,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -1975,7 +1975,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -1984,7 +1984,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -1993,7 +1993,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -2002,7 +2002,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -2011,7 +2011,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -2020,7 +2020,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -2029,7 +2029,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -2038,7 +2038,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -2047,7 +2047,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -2056,7 +2056,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -2065,7 +2065,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -2074,7 +2074,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -2109,13 +2109,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -2123,16 +2123,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -2141,7 +2141,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -2150,7 +2150,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -2159,7 +2159,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -2168,7 +2168,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -2177,7 +2177,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -2186,7 +2186,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -2195,7 +2195,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -2204,7 +2204,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -2213,7 +2213,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -2222,7 +2222,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -2231,7 +2231,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -2240,7 +2240,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -2249,7 +2249,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -2258,7 +2258,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -2267,7 +2267,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -2276,7 +2276,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -2285,7 +2285,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -2294,7 +2294,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -2303,7 +2303,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -2312,7 +2312,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -2321,7 +2321,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -2330,7 +2330,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -2339,7 +2339,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -2348,7 +2348,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -2357,7 +2357,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -2366,7 +2366,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -2375,7 +2375,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -2384,7 +2384,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -2393,7 +2393,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -2402,7 +2402,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -2411,7 +2411,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -2420,7 +2420,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -2429,7 +2429,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -2464,13 +2464,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -2478,16 +2478,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -2496,7 +2496,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -2505,7 +2505,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -2514,7 +2514,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -2523,7 +2523,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -2532,7 +2532,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -2541,7 +2541,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -2550,7 +2550,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -2559,7 +2559,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -2568,7 +2568,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -2577,7 +2577,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -2586,7 +2586,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -2595,7 +2595,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -2604,7 +2604,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -2613,7 +2613,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -2622,7 +2622,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -2631,7 +2631,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -2640,7 +2640,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -2649,7 +2649,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -2658,7 +2658,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -2667,7 +2667,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -2676,7 +2676,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -2685,7 +2685,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -2694,7 +2694,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -2703,7 +2703,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -2712,7 +2712,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -2721,7 +2721,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -2730,7 +2730,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -2739,7 +2739,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -2748,7 +2748,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -2757,7 +2757,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -2766,7 +2766,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -2775,7 +2775,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -2784,7 +2784,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -2819,13 +2819,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -2833,16 +2833,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -2851,7 +2851,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -2860,7 +2860,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -2869,7 +2869,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -2878,7 +2878,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -2887,7 +2887,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -2896,7 +2896,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -2905,7 +2905,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -2914,7 +2914,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -2923,7 +2923,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -2932,7 +2932,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -2941,7 +2941,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -2950,7 +2950,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -2959,7 +2959,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -2968,7 +2968,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -2977,7 +2977,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -2986,7 +2986,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -2995,7 +2995,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -3004,7 +3004,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -3013,7 +3013,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -3022,7 +3022,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -3031,7 +3031,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -3040,7 +3040,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -3049,7 +3049,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -3058,7 +3058,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -3067,7 +3067,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -3076,7 +3076,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -3085,7 +3085,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -3094,7 +3094,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -3103,7 +3103,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -3112,7 +3112,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -3121,7 +3121,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -3130,7 +3130,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -3139,7 +3139,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -3178,13 +3178,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -3192,16 +3192,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -3210,7 +3210,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -3219,7 +3219,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -3228,7 +3228,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -3237,7 +3237,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -3246,7 +3246,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -3255,7 +3255,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -3264,7 +3264,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -3273,7 +3273,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -3282,7 +3282,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -3291,7 +3291,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -3300,7 +3300,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -3309,7 +3309,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -3318,7 +3318,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -3327,7 +3327,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -3336,7 +3336,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -3345,7 +3345,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -3354,7 +3354,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -3363,7 +3363,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -3372,7 +3372,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -3381,7 +3381,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -3390,7 +3390,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -3399,7 +3399,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -3408,7 +3408,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -3417,7 +3417,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -3426,7 +3426,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -3435,7 +3435,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -3444,7 +3444,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -3453,7 +3453,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -3462,7 +3462,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -3471,7 +3471,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -3480,7 +3480,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -3489,7 +3489,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -3498,7 +3498,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -3533,13 +3533,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -3547,16 +3547,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -3565,7 +3565,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -3574,7 +3574,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -3583,7 +3583,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -3592,7 +3592,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -3601,7 +3601,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -3610,7 +3610,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -3619,7 +3619,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -3628,7 +3628,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -3637,7 +3637,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -3646,7 +3646,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -3655,7 +3655,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -3664,7 +3664,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -3673,7 +3673,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -3682,7 +3682,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -3691,7 +3691,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -3700,7 +3700,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -3709,7 +3709,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -3718,7 +3718,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -3727,7 +3727,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -3736,7 +3736,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -3745,7 +3745,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -3754,7 +3754,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -3763,7 +3763,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -3772,7 +3772,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -3781,7 +3781,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -3790,7 +3790,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -3799,7 +3799,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -3808,7 +3808,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -3817,7 +3817,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -3826,7 +3826,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -3835,7 +3835,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -3844,7 +3844,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -3853,7 +3853,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -3888,13 +3888,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -3902,16 +3902,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -3920,7 +3920,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -3929,7 +3929,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -3938,7 +3938,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -3947,7 +3947,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -3956,7 +3956,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -3965,7 +3965,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -3974,7 +3974,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -3983,7 +3983,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -3992,7 +3992,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -4001,7 +4001,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -4010,7 +4010,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -4019,7 +4019,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -4028,7 +4028,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -4037,7 +4037,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -4046,7 +4046,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -4055,7 +4055,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -4064,7 +4064,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -4073,7 +4073,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -4082,7 +4082,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -4091,7 +4091,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -4100,7 +4100,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -4109,7 +4109,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -4118,7 +4118,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -4127,7 +4127,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -4136,7 +4136,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -4145,7 +4145,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -4154,7 +4154,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -4163,7 +4163,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -4172,7 +4172,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -4181,7 +4181,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -4190,7 +4190,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -4199,7 +4199,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -4208,7 +4208,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -4243,13 +4243,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -4257,16 +4257,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -4275,7 +4275,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -4284,7 +4284,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -4293,7 +4293,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -4302,7 +4302,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -4311,7 +4311,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -4320,7 +4320,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -4329,7 +4329,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -4338,7 +4338,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -4347,7 +4347,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -4356,7 +4356,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -4365,7 +4365,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -4374,7 +4374,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -4383,7 +4383,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -4392,7 +4392,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -4401,7 +4401,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -4410,7 +4410,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -4419,7 +4419,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -4428,7 +4428,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -4437,7 +4437,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -4446,7 +4446,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -4455,7 +4455,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -4464,7 +4464,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -4473,7 +4473,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -4482,7 +4482,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -4491,7 +4491,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -4500,7 +4500,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -4509,7 +4509,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -4518,7 +4518,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -4527,7 +4527,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -4536,7 +4536,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -4545,7 +4545,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -4554,7 +4554,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -4563,7 +4563,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -4598,13 +4598,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -4612,16 +4612,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -4630,7 +4630,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -4639,7 +4639,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -4648,7 +4648,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -4657,7 +4657,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -4666,7 +4666,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -4675,7 +4675,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -4684,7 +4684,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -4693,7 +4693,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -4702,7 +4702,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -4711,7 +4711,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -4720,7 +4720,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -4729,7 +4729,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -4738,7 +4738,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -4747,7 +4747,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -4756,7 +4756,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -4765,7 +4765,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -4774,7 +4774,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -4783,7 +4783,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -4792,7 +4792,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -4801,7 +4801,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -4810,7 +4810,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -4819,7 +4819,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -4828,7 +4828,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -4837,7 +4837,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -4846,7 +4846,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -4855,7 +4855,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -4864,7 +4864,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -4873,7 +4873,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -4882,7 +4882,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -4891,7 +4891,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -4900,7 +4900,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -4909,7 +4909,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -4918,7 +4918,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -4957,13 +4957,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -4971,16 +4971,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -4989,7 +4989,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -4998,7 +4998,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -5007,7 +5007,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -5016,7 +5016,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -5025,7 +5025,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -5034,7 +5034,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -5043,7 +5043,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -5052,7 +5052,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -5061,7 +5061,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -5070,7 +5070,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -5079,7 +5079,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -5088,7 +5088,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -5097,7 +5097,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -5106,7 +5106,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -5115,7 +5115,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -5124,7 +5124,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -5133,7 +5133,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -5142,7 +5142,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -5151,7 +5151,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -5160,7 +5160,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -5169,7 +5169,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -5178,7 +5178,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -5187,7 +5187,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -5196,7 +5196,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -5205,7 +5205,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -5214,7 +5214,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -5223,7 +5223,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -5232,7 +5232,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -5241,7 +5241,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -5250,7 +5250,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -5259,7 +5259,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -5268,7 +5268,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -5277,7 +5277,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -5312,13 +5312,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -5326,16 +5326,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -5344,7 +5344,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -5353,7 +5353,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -5362,7 +5362,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -5371,7 +5371,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -5380,7 +5380,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -5389,7 +5389,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -5398,7 +5398,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -5407,7 +5407,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -5416,7 +5416,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -5425,7 +5425,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -5434,7 +5434,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -5443,7 +5443,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -5452,7 +5452,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -5461,7 +5461,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -5470,7 +5470,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -5479,7 +5479,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -5488,7 +5488,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -5497,7 +5497,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -5506,7 +5506,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -5515,7 +5515,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -5524,7 +5524,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -5533,7 +5533,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -5542,7 +5542,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -5551,7 +5551,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -5560,7 +5560,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -5569,7 +5569,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -5578,7 +5578,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -5587,7 +5587,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -5596,7 +5596,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -5605,7 +5605,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -5614,7 +5614,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -5623,7 +5623,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -5632,7 +5632,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -5667,13 +5667,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -5681,16 +5681,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -5699,7 +5699,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -5708,7 +5708,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -5717,7 +5717,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -5726,7 +5726,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -5735,7 +5735,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -5744,7 +5744,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -5753,7 +5753,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -5762,7 +5762,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -5771,7 +5771,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -5780,7 +5780,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -5789,7 +5789,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -5798,7 +5798,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -5807,7 +5807,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -5816,7 +5816,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -5825,7 +5825,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -5834,7 +5834,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -5843,7 +5843,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -5852,7 +5852,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -5861,7 +5861,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -5870,7 +5870,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -5879,7 +5879,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -5888,7 +5888,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -5897,7 +5897,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -5906,7 +5906,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -5915,7 +5915,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -5924,7 +5924,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -5933,7 +5933,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -5942,7 +5942,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -5951,7 +5951,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -5960,7 +5960,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -5969,7 +5969,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -5978,7 +5978,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -5987,7 +5987,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -6022,13 +6022,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -6036,16 +6036,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -6054,7 +6054,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -6063,7 +6063,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -6072,7 +6072,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -6081,7 +6081,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -6090,7 +6090,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -6099,7 +6099,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -6108,7 +6108,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -6117,7 +6117,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -6126,7 +6126,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -6135,7 +6135,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -6144,7 +6144,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -6153,7 +6153,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -6162,7 +6162,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -6171,7 +6171,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -6180,7 +6180,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -6189,7 +6189,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -6198,7 +6198,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -6207,7 +6207,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -6216,7 +6216,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -6225,7 +6225,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -6234,7 +6234,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -6243,7 +6243,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -6252,7 +6252,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -6261,7 +6261,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -6270,7 +6270,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -6279,7 +6279,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -6288,7 +6288,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -6297,7 +6297,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -6306,7 +6306,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -6315,7 +6315,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -6324,7 +6324,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -6333,7 +6333,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -6342,7 +6342,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -6377,13 +6377,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -6391,16 +6391,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -6409,7 +6409,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -6418,7 +6418,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -6427,7 +6427,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -6436,7 +6436,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -6445,7 +6445,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -6454,7 +6454,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -6463,7 +6463,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -6472,7 +6472,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -6481,7 +6481,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -6490,7 +6490,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -6499,7 +6499,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -6508,7 +6508,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -6517,7 +6517,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -6526,7 +6526,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -6535,7 +6535,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -6544,7 +6544,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -6553,7 +6553,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -6562,7 +6562,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -6571,7 +6571,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -6580,7 +6580,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -6589,7 +6589,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -6598,7 +6598,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -6607,7 +6607,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -6616,7 +6616,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -6625,7 +6625,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -6634,7 +6634,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -6643,7 +6643,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -6652,7 +6652,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -6661,7 +6661,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -6670,7 +6670,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -6679,7 +6679,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -6688,7 +6688,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -6697,7 +6697,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -6736,13 +6736,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -6750,16 +6750,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -6768,7 +6768,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -6777,7 +6777,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -6786,7 +6786,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -6795,7 +6795,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -6804,7 +6804,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -6813,7 +6813,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -6822,7 +6822,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -6831,7 +6831,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -6840,7 +6840,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -6849,7 +6849,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -6858,7 +6858,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -6867,7 +6867,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -6876,7 +6876,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -6885,7 +6885,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -6894,7 +6894,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -6903,7 +6903,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -6912,7 +6912,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -6921,7 +6921,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -6930,7 +6930,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -6939,7 +6939,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -6948,7 +6948,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -6957,7 +6957,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -6966,7 +6966,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -6975,7 +6975,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -6984,7 +6984,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -6993,7 +6993,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -7002,7 +7002,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -7011,7 +7011,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -7020,7 +7020,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -7029,7 +7029,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -7038,7 +7038,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -7047,7 +7047,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -7056,7 +7056,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"
@@ -7091,13 +7091,13 @@
         {
           "id": "station_main",
           "x": 600,
-          "y": 304,
+          "y": 324,
           "interactionRadius": 58
         }
       ],
       "deliveryBox": {
         "x": 1100,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       },
       "objects": [
@@ -7105,16 +7105,16 @@
           "id": "ground",
           "type": "platform",
           "x": 0,
-          "y": 340,
+          "y": 360,
           "w": 1200,
-          "h": 70,
+          "h": 50,
           "label": "主地面"
         },
         {
           "id": "upper_left",
           "type": "platform",
           "x": 240,
-          "y": 268,
+          "y": 288,
           "w": 170,
           "h": 14,
           "label": "upper_left"
@@ -7123,7 +7123,7 @@
           "id": "upper_mid",
           "type": "platform",
           "x": 470,
-          "y": 196,
+          "y": 216,
           "w": 190,
           "h": 14,
           "label": "upper_mid"
@@ -7132,7 +7132,7 @@
           "id": "upper_right",
           "type": "platform",
           "x": 740,
-          "y": 268,
+          "y": 288,
           "w": 180,
           "h": 14,
           "label": "upper_right"
@@ -7141,7 +7141,7 @@
           "id": "lower_mid",
           "type": "platform",
           "x": 530,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_mid"
@@ -7150,7 +7150,7 @@
           "id": "lower_right",
           "type": "platform",
           "x": 1030,
-          "y": 304,
+          "y": 324,
           "w": 140,
           "h": 14,
           "label": "lower_right"
@@ -7159,7 +7159,7 @@
           "id": "ladder_1",
           "type": "ladder",
           "x": 315,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 1"
@@ -7168,7 +7168,7 @@
           "id": "ladder_2",
           "type": "ladder",
           "x": 550,
-          "y": 196,
+          "y": 216,
           "w": 28,
           "h": 144,
           "label": "梯子 2"
@@ -7177,7 +7177,7 @@
           "id": "ladder_3",
           "type": "ladder",
           "x": 810,
-          "y": 268,
+          "y": 288,
           "w": 28,
           "h": 72,
           "label": "梯子 3"
@@ -7186,7 +7186,7 @@
           "id": "ladder_4",
           "type": "ladder",
           "x": 585,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 4"
@@ -7195,7 +7195,7 @@
           "id": "ladder_5",
           "type": "ladder",
           "x": 1085,
-          "y": 304,
+          "y": 324,
           "w": 28,
           "h": 36,
           "label": "梯子 5"
@@ -7204,7 +7204,7 @@
           "id": "resource_1",
           "type": "resource",
           "x": 236,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 1"
@@ -7213,7 +7213,7 @@
           "id": "resource_2",
           "type": "resource",
           "x": 346,
-          "y": 199,
+          "y": 219,
           "w": 48,
           "h": 48,
           "label": "資源候選點 2"
@@ -7222,7 +7222,7 @@
           "id": "resource_3",
           "type": "resource",
           "x": 486,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 3"
@@ -7231,7 +7231,7 @@
           "id": "resource_4",
           "type": "resource",
           "x": 586,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 4"
@@ -7240,7 +7240,7 @@
           "id": "resource_5",
           "type": "resource",
           "x": 746,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 5"
@@ -7249,7 +7249,7 @@
           "id": "resource_6",
           "type": "resource",
           "x": 846,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 6"
@@ -7258,7 +7258,7 @@
           "id": "resource_7",
           "type": "resource",
           "x": 156,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 7"
@@ -7267,7 +7267,7 @@
           "id": "resource_8",
           "type": "resource",
           "x": 406,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 8"
@@ -7276,7 +7276,7 @@
           "id": "resource_9",
           "type": "resource",
           "x": 626,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 9"
@@ -7285,7 +7285,7 @@
           "id": "resource_10",
           "type": "resource",
           "x": 956,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 10"
@@ -7294,7 +7294,7 @@
           "id": "resource_11",
           "type": "resource",
           "x": 1076,
-          "y": 284,
+          "y": 304,
           "w": 48,
           "h": 48,
           "label": "資源候選點 11"
@@ -7303,7 +7303,7 @@
           "id": "resource_12",
           "type": "resource",
           "x": 296,
-          "y": 139,
+          "y": 159,
           "w": 48,
           "h": 48,
           "label": "資源候選點 12"
@@ -7312,7 +7312,7 @@
           "id": "resource_13",
           "type": "resource",
           "x": 1016,
-          "y": 194,
+          "y": 214,
           "w": 48,
           "h": 48,
           "label": "資源候選點 13"
@@ -7321,7 +7321,7 @@
           "id": "enemy_range_1",
           "type": "monsterRange",
           "x": 360,
-          "y": 308,
+          "y": 328,
           "w": 160,
           "h": 32,
           "label": "怪物活動範圍 1"
@@ -7330,7 +7330,7 @@
           "id": "enemy_range_2",
           "type": "monsterRange",
           "x": 600,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 2"
@@ -7339,7 +7339,7 @@
           "id": "enemy_range_3",
           "type": "monsterRange",
           "x": 900,
-          "y": 308,
+          "y": 328,
           "w": 220,
           "h": 32,
           "label": "怪物活動範圍 3"
@@ -7348,7 +7348,7 @@
           "id": "enemy_range_4",
           "type": "monsterRange",
           "x": 200,
-          "y": 308,
+          "y": 328,
           "w": 140,
           "h": 32,
           "label": "怪物活動範圍 4"
@@ -7357,7 +7357,7 @@
           "id": "enemy_range_5",
           "type": "monsterRange",
           "x": 430,
-          "y": 308,
+          "y": 328,
           "w": 210,
           "h": 32,
           "label": "怪物活動範圍 5"
@@ -7366,7 +7366,7 @@
           "id": "boss_range",
           "type": "monsterRange",
           "x": 800,
-          "y": 300,
+          "y": 320,
           "w": 340,
           "h": 40,
           "label": "Boss 活動範圍"
@@ -7375,7 +7375,7 @@
           "id": "long_table",
           "type": "longtable",
           "x": 790,
-          "y": 292,
+          "y": 312,
           "w": 108,
           "h": 48,
           "label": "長桌"
@@ -7384,7 +7384,7 @@
           "id": "trash_can",
           "type": "trash",
           "x": 906,
-          "y": 292,
+          "y": 312,
           "w": 48,
           "h": 48,
           "label": "垃圾桶"
@@ -7393,7 +7393,7 @@
           "id": "processing_station_main",
           "type": "processing",
           "x": 568,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "加工台"
@@ -7402,7 +7402,7 @@
           "id": "delivery_box",
           "type": "delivery",
           "x": 1068,
-          "y": 256,
+          "y": 276,
           "w": 64,
           "h": 48,
           "label": "交付台"
@@ -7411,7 +7411,7 @@
           "id": "player_spawn",
           "type": "spawn",
           "x": 584,
-          "y": 308,
+          "y": 328,
           "w": 32,
           "h": 32,
           "label": "玩家出生點"

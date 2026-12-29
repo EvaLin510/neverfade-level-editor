@@ -83,12 +83,12 @@ test("camp and all 20 stage presets expose explicit editor-controlled player spa
   const campSpawn=world.camp.objects.find(object=>object.type==="spawn");
   const publishedCamp=JSON.parse(fs.readFileSync(new URL("../published/camp.json",import.meta.url),"utf8").replace(/(?:\\n)+\s*$/u,"").trim());
   assert.deepEqual([campSpawn.x+campSpawn.w/2,campSpawn.y+campSpawn.h],[publishedCamp.layout.playerSpawn.x,publishedCamp.layout.playerSpawn.y]);
-  assert.deepEqual([campSpawn.x+campSpawn.w/2,campSpawn.y+campSpawn.h],[491,340]);
+  assert.deepEqual([campSpawn.x+campSpawn.w/2,campSpawn.y+campSpawn.h],[491,360]);
   assert.equal(world.stages.length,20);
   for(const stage of world.stages){
     const spawn=stage.objects.find(object=>object.type==="spawn");
     assert.ok(spawn,stage.id+" must have an explicit spawn object");
-    assert.deepEqual([spawn.x+spawn.w/2,spawn.y+spawn.h],[600,340],stage.id+" keeps the existing spawn location until edited");
+    assert.deepEqual([spawn.x+spawn.w/2,spawn.y+spawn.h],[600,360],stage.id+" keeps the existing spawn location until edited");
   }
 });
 
@@ -748,7 +748,7 @@ test("old-save round trip: platform monster range exports its surface and reload
   const reloaded=publishedRangeObject(ranges[0]);
   assert.equal(reloaded.y,211,"range reloads on its platform, not the ground");
   // legacy range without y still loads (ground fallback, data already lost)
-  assert.equal(publishedRangeObject({minX:0,maxX:100}).y,308);
+  assert.equal(publishedRangeObject({minX:0,maxX:100}).y,328);
 });
 test("normalizing an old save does not drop a wide platform monster range to the ground",()=>{
   const objects=[

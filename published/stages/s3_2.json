@@ -8,42 +8,42 @@
       {
         "id": "ground",
         "x": 0,
-        "y": 340,
+        "y": 360,
         "w": 1200,
-        "h": 70
+        "h": 50
       },
       {
         "id": "editor_platform_1304",
         "x": 530,
-        "y": 304,
+        "y": 324,
         "w": 140,
         "h": 14
       },
       {
         "id": "editor_platform_1305",
         "x": 1030,
-        "y": 304,
+        "y": 324,
         "w": 140,
         "h": 14
       },
       {
         "id": "editor_platform_1301",
         "x": 240,
-        "y": 268,
+        "y": 288,
         "w": 170,
         "h": 14
       },
       {
         "id": "editor_platform_1303",
         "x": 740,
-        "y": 268,
+        "y": 288,
         "w": 180,
         "h": 14
       },
       {
         "id": "editor_platform_1302",
         "x": 470,
-        "y": 196,
+        "y": 216,
         "w": 190,
         "h": 14
       }
@@ -51,67 +51,67 @@
     "nodeSpots": [
       {
         "x": 260,
-        "y": 244,
+        "y": 264,
         "resourceTypeId": "__random__"
       },
       {
         "x": 370,
-        "y": 244,
+        "y": 264,
         "resourceTypeId": "__random__"
       },
       {
         "x": 510,
-        "y": 172,
+        "y": 192,
         "resourceTypeId": "__random__"
       },
       {
         "x": 610,
-        "y": 172,
+        "y": 192,
         "resourceTypeId": "__random__"
       },
       {
         "x": 770,
-        "y": 244,
+        "y": 264,
         "resourceTypeId": "__random__"
       },
       {
         "x": 870,
-        "y": 244,
+        "y": 264,
         "resourceTypeId": "__random__"
       },
       {
         "x": 180,
-        "y": 316,
+        "y": 336,
         "resourceTypeId": "__random__"
       },
       {
         "x": 430,
-        "y": 316,
+        "y": 336,
         "resourceTypeId": "__random__"
       },
       {
         "x": 650,
-        "y": 280,
+        "y": 300,
         "resourceTypeId": "__random__"
       },
       {
         "x": 980,
-        "y": 316,
+        "y": 336,
         "resourceTypeId": "__random__"
       },
       {
         "x": 1100,
-        "y": 280,
+        "y": 300,
         "resourceTypeId": "__random__"
       },
       {
         "x": 320,
-        "y": 244,
+        "y": 264,
         "resourceTypeId": "__random__"
       },
       {
         "x": 1040,
-        "y": 280,
+        "y": 300,
         "resourceTypeId": "__random__"
       }
     ],
@@ -120,7 +120,7 @@
         "id": "long_table_1330",
         "type": "table",
         "x": 790,
-        "y": 340,
+        "y": 360,
         "width": 108,
         "slots": 4,
         "maxLoad": 4,
@@ -130,7 +130,7 @@
         "id": "trash_can_1331",
         "type": "trash",
         "x": 906,
-        "y": 340,
+        "y": 360,
         "interactionRadius": 36
       }
     ],
@@ -170,54 +170,54 @@
       {
         "id": "1306",
         "x": 315,
-        "y": 268,
+        "y": 288,
         "w": 28,
         "h": 72
       },
       {
         "id": "1307",
         "x": 550,
-        "y": 196,
+        "y": 216,
         "w": 28,
         "h": 144
       },
       {
         "id": "1308",
         "x": 810,
-        "y": 268,
+        "y": 288,
         "w": 28,
         "h": 72
       },
       {
         "id": "1309",
         "x": 585,
-        "y": 304,
+        "y": 324,
         "w": 28,
         "h": 36
       },
       {
         "id": "1310",
         "x": 1085,
-        "y": 304,
+        "y": 324,
         "w": 28,
         "h": 36
       }
     ],
     "deliveryBox": {
       "x": 1100,
-      "y": 304,
+      "y": 324,
       "interactionRadius": 58
     },
     "playerSpawn": {
       "x": 600,
-      "y": 340
+      "y": 360
     }
   },
   "processingStations": [
     {
       "id": "station_1",
       "x": 600,
-      "y": 304,
+      "y": 324,
       "interactionRadius": 58
     }
   ],
@@ -249,7 +249,7 @@
       {
         "id": "station_1",
         "x": 600,
-        "y": 304,
+        "y": 324,
         "interactionRadius": 58
       }
     ],

@@ -486,7 +486,7 @@ export function selectPublishAll(candidates = []) {
 // must use the next surface strictly BELOW the ladder top. Including the
 // top platform itself (pl.y >= o.y) clamped every platform ladder to h=8
 // on publish, and loading that published map overwrote the draft with h=8.
-export function exportLadders(objects=[], fallbackBottomY=340) {
+export function exportLadders(objects=[], fallbackBottomY=360) {
   const plats=(objects||[]).filter(o=>o.type==="platform");
   return (objects||[]).filter(o=>o.type==="ladder").map(o=>{
     const below=plats.filter(pl=>o.x+o.w>pl.x&&o.x<pl.x+pl.w&&Number(pl.y)>Number(o.y)+1).map(pl=>Number(pl.y));
@@ -498,7 +498,7 @@ export function exportLadders(objects=[], fallbackBottomY=340) {
 
 // Monster activity ranges must carry their surface: exporting only
 // minX/maxX lost the platform, so reloading a published map put every
-// range back on the ground (y=308) and the game spawned them randomly
+// range back on the ground (y=328) and the game spawned them randomly
 // on any overlapping platform including the ground.
 export function exportEnemyRanges(objects=[], platformIdFor=(o=>String(o.id))) {
   const plats=(objects||[]).filter(o=>o.type==="platform");
@@ -516,7 +516,7 @@ export function exportEnemyRanges(objects=[], platformIdFor=(o=>String(o.id))) {
 export function publishedRangeObject(range={}) {
   const surfaceY=Number(range.y);
   return {type:"monsterRange",x:range.minX,
-    y:Number.isFinite(surfaceY)&&surfaceY>0?surfaceY-32:308,
+    y:Number.isFinite(surfaceY)&&surfaceY>0?surfaceY-32:328,
     w:Math.max(32,Number(range.maxX)-Number(range.minX)),h:32,
     label:"怪物活動範圍",monsterTypeId:range.monsterTypeId||"__random__"};
 }
