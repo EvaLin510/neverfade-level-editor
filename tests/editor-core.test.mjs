@@ -470,7 +470,7 @@ test("monster activity range inspector supports specific, random, and disabled m
  assert.match(html,/隨機生成（本關啟用的怪物種類）/);
  assert.match(html,/關閉怪物（保留活動範圍、不產出）/);
  assert.match(html,/o\.monsterTypeId=\$\('objRangeMonsterType'\)\.value/);
- assert.match(html,/publishedRangeObject\(r\)/);
+ assert.match(html,/publishedMapObjects\(doc\)/);
 });
 
 test("right panel UI density and catalog fields contract", () => {

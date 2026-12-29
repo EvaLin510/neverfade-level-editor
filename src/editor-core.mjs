@@ -520,3 +520,29 @@ export function publishedRangeObject(range={}) {
     w:Math.max(32,Number(range.maxX)-Number(range.minX)),h:32,
     label:"怪物活動範圍",monsterTypeId:range.monsterTypeId||"__random__"};
 }
+
+// Convert a published map document back into editor objects (left/top).
+// Facility x conventions must invert productionPatch export exactly:
+// long table / processing / delivery / spawn x is the CENTER, resource
+// x/y is the center, trash x is the left edge, y is the support surface.
+// (Long table previously imported center as left edge, shifting it right
+// by half its width on every publish -> reload cycle.)
+export function publishedMapObjects(doc) {
+  const L = doc?.layout || {};
+  const objs = [];
+  let nid = 1;
+  const add = o => objs.push({ id: nid++, ...o });
+  (L.platforms || []).forEach(pl => add({ type: 'platform', x: pl.x, y: pl.y, w: pl.w, h: pl.h, label: pl.id === 'ground' ? '主地面' : '固定地面' }));
+  (L.ladders || []).forEach(la => add({ type: 'ladder', x: la.x, y: la.y, w: la.w, h: la.h, label: '梯子' }));
+  (L.nodeSpots || []).forEach(n => add({ type: 'resource', x: n.x - 24, y: n.y - 24, w: 48, h: 48, label: '資源點', nodeTypeId: n.resourceTypeId || '__random__' }));
+  (L.enemyRanges || []).forEach(r => add(publishedRangeObject(r)));
+  (L.props || []).forEach(pr => {
+    if (pr.type === 'table') { const w = pr.width || 128; add({ type: 'longtable', x: pr.x - w / 2, y: pr.y - 48, w, h: 48, label: '長桌' }); }
+    if (pr.type === 'trash') add({ type: 'trash', x: pr.x, y: pr.y - 48, w: 48, h: 48, label: '垃圾桶' });
+  });
+  (doc?.processingStations || L.processingStations || []).forEach(st => add({ type: 'processing', x: st.x - 32, y: st.y - 48, w: 64, h: 48, label: '加工台' }));
+  if (L.deliveryBox) add({ type: 'delivery', x: L.deliveryBox.x - 32, y: L.deliveryBox.y - 48, w: 64, h: 48, label: '交付台' });
+  if (L.playerSpawn) add({ type: 'spawn', x: L.playerSpawn.x - 16, y: L.playerSpawn.y - 32, w: 32, h: 32, label: '玩家出生點' });
+  (L.objects || []).forEach(o => add({ ...o }));
+  return objs;
+}
