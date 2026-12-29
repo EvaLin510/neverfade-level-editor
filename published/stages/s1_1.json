@@ -13,56 +13,56 @@
         "h": 50
       },
       {
-        "id": "editor_platform_44",
+        "id": "editor_platform_101",
         "x": 1032,
         "y": 328,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_45",
-        "x": 531,
-        "y": 309,
+        "id": "editor_platform_102",
+        "x": 534,
+        "y": 263,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_46",
+        "id": "editor_platform_103",
         "x": 86,
         "y": 263,
-        "w": 170,
+        "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_47",
+        "id": "editor_platform_104",
         "x": 824,
         "y": 263,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_48",
+        "id": "editor_platform_105",
         "x": 300,
         "y": 198,
         "w": 190,
         "h": 14
       },
       {
-        "id": "editor_platform_49",
+        "id": "editor_platform_106",
         "x": 1045,
         "y": 198,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_50",
+        "id": "editor_platform_107",
         "x": 728,
         "y": 198,
         "w": 33,
         "h": 14
       },
       {
-        "id": "editor_platform_51",
+        "id": "editor_platform_108",
         "x": 559,
         "y": 133,
         "w": 101,
@@ -71,7 +71,7 @@
     ],
     "nodeSpots": [
       {
-        "x": 218,
+        "x": 206,
         "y": 239,
         "resourceTypeId": "__disabled__"
       },
@@ -86,8 +86,8 @@
         "resourceTypeId": "berry"
       },
       {
-        "x": 569,
-        "y": 285,
+        "x": 572,
+        "y": 239,
         "resourceTypeId": "__disabled__"
       },
       {
@@ -106,8 +106,8 @@
         "resourceTypeId": "herb"
       },
       {
-        "x": 632,
-        "y": 285,
+        "x": 635,
+        "y": 239,
         "resourceTypeId": "__disabled__"
       },
       {
@@ -128,7 +128,7 @@
     ],
     "props": [
       {
-        "id": "long_table_80",
+        "id": "long_table_137",
         "type": "table",
         "x": 866,
         "y": 360,
@@ -138,7 +138,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_81",
+        "id": "trash_can_138",
         "type": "trash",
         "x": 963,
         "y": 360,
@@ -164,7 +164,7 @@
         "minX": 300,
         "maxX": 492,
         "y": 198,
-        "platformId": "editor_platform_48",
+        "platformId": "editor_platform_105",
         "monsterTypeId": "__random__"
       },
       {
@@ -182,24 +182,24 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 531,
-        "maxX": 671,
-        "y": 309,
-        "platformId": "editor_platform_45",
+        "minX": 534,
+        "maxX": 674,
+        "y": 263,
+        "platformId": "editor_platform_102",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 822,
         "maxX": 977,
         "y": 263,
-        "platformId": "editor_platform_47",
+        "platformId": "editor_platform_104",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 1044,
         "maxX": 1148,
         "y": 198,
-        "platformId": "editor_platform_49",
+        "platformId": "editor_platform_106",
         "monsterTypeId": "__random__"
       },
       {
@@ -213,14 +213,14 @@
         "minX": 90,
         "maxX": 250,
         "y": 263,
-        "platformId": "editor_platform_46",
+        "platformId": "editor_platform_103",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 558,
         "maxX": 662,
         "y": 133,
-        "platformId": "editor_platform_51",
+        "platformId": "editor_platform_108",
         "monsterTypeId": "__random__"
       },
       {
@@ -233,35 +233,35 @@
     ],
     "ladders": [
       {
-        "id": "52",
-        "x": 106,
+        "id": "109",
+        "x": 98,
         "y": 263,
         "w": 28,
         "h": 97
       },
       {
-        "id": "53",
+        "id": "110",
         "x": 346,
         "y": 198,
         "w": 28,
         "h": 98
       },
       {
-        "id": "54",
+        "id": "111",
         "x": 907,
         "y": 263,
         "w": 28,
         "h": 97
       },
       {
-        "id": "55",
-        "x": 634,
-        "y": 309,
+        "id": "112",
+        "x": 632,
+        "y": 263,
         "w": 28,
-        "h": 51
+        "h": 97
       },
       {
-        "id": "56",
+        "id": "113",
         "x": 1035,
         "y": 328,
         "w": 28,
