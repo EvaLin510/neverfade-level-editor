@@ -199,6 +199,15 @@ export function applyStageClipboard(clipboard, targetPreset) {
 
 
 export const DEFAULT_PLAYER_JUMP_HEIGHT = 60;
+// The jump guide height mirrors game physics, it is not an author
+// preference. A draft saved before the jump height changed 65 -> 60
+// persisted editorGuides.jumpHeight=65; restoring it made relative snap
+// target a 65px gap and the drag label judge green against 65, publishing
+// platforms at y=198 above a 263 top that the player cannot jump
+// (2026-12-30 s1_2). Always resolve to the current game constant.
+export function resolveJumpGuideHeight(_saved) {
+  return DEFAULT_PLAYER_JUMP_HEIGHT;
+}
 export const JUMP_GUIDE_STEP_MULTIPLIER = 0.5;
 export function getJumpGuideBaseY(objects=[], stageHeight=544) {
   const ground=objects.filter(object=>isLandObject(object)&&(
