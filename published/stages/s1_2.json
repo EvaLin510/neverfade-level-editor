@@ -8,47 +8,47 @@
       {
         "id": "ground",
         "x": 0,
-        "y": 359,
+        "y": 360,
         "w": 1200,
         "h": 50
       },
       {
-        "id": "editor_platform_85",
+        "id": "editor_platform_183",
         "x": 1032,
         "y": 328,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_86",
+        "id": "editor_platform_184",
         "x": 499,
         "y": 263,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_87",
+        "id": "editor_platform_185",
         "x": 86,
         "y": 263,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_88",
+        "id": "editor_platform_186",
         "x": 824,
         "y": 263,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_89",
+        "id": "editor_platform_187",
         "x": 1045,
         "y": 198,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_90",
+        "id": "editor_platform_188",
         "x": 449,
         "y": 132,
         "w": 191,
@@ -57,7 +57,7 @@
     ],
     "movingPlatforms": [
       {
-        "id": "editor_moving_platform_123",
+        "id": "editor_moving_platform_220",
         "x": 285,
         "y": 197,
         "w": 46,
@@ -70,7 +70,7 @@
         "label": "移動地面"
       },
       {
-        "id": "editor_moving_platform_124",
+        "id": "editor_moving_platform_221",
         "x": 662,
         "y": 197,
         "w": 46,
@@ -91,7 +91,7 @@
       },
       {
         "x": 319,
-        "y": 335,
+        "y": 336,
         "resourceTypeId": "__random__"
       },
       {
@@ -111,7 +111,7 @@
       },
       {
         "x": 174,
-        "y": 335,
+        "y": 336,
         "resourceTypeId": "__disabled__"
       },
       {
@@ -136,26 +136,26 @@
       },
       {
         "x": 1165,
-        "y": 335,
+        "y": 336,
         "resourceTypeId": "__disabled__"
       }
     ],
     "props": [
       {
-        "id": "long_table_118",
+        "id": "long_table_215",
         "type": "table",
         "x": 754,
-        "y": 359,
+        "y": 360,
         "width": 108,
         "slots": 4,
         "maxLoad": 4,
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_119",
+        "id": "trash_can_216",
         "type": "trash",
         "x": 963,
-        "y": 359,
+        "y": 360,
         "interactionRadius": 36
       }
     ],
@@ -163,28 +163,28 @@
       {
         "minX": 76,
         "maxX": 236,
-        "y": 359,
+        "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 631,
         "maxX": 851,
-        "y": 359,
+        "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 360,
         "maxX": 500,
-        "y": 359,
+        "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 849,
         "maxX": 1189,
-        "y": 359,
+        "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
       },
@@ -192,27 +192,27 @@
         "minX": 498,
         "maxX": 638,
         "y": 263,
-        "platformId": "editor_platform_86",
+        "platformId": "editor_platform_184",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 822,
         "maxX": 977,
         "y": 263,
-        "platformId": "editor_platform_88",
+        "platformId": "editor_platform_186",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 1044,
         "maxX": 1148,
         "y": 198,
-        "platformId": "editor_platform_89",
+        "platformId": "editor_platform_187",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 237,
         "maxX": 376,
-        "y": 359,
+        "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
       },
@@ -220,59 +220,52 @@
         "minX": 90,
         "maxX": 250,
         "y": 263,
-        "platformId": "editor_platform_87",
+        "platformId": "editor_platform_185",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 448,
         "maxX": 640,
         "y": 132,
-        "platformId": "editor_platform_90",
+        "platformId": "editor_platform_188",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 500,
         "maxX": 636,
-        "y": 359,
+        "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
       }
     ],
     "ladders": [
       {
-        "id": "91",
+        "id": "189",
         "x": 98,
         "y": 263,
         "w": 28,
-        "h": 96
+        "h": 97
       },
       {
-        "id": "92",
-        "x": 104,
-        "y": 263,
-        "w": 28,
-        "h": 96
-      },
-      {
-        "id": "93",
+        "id": "190",
         "x": 907,
         "y": 263,
         "w": 28,
-        "h": 96
+        "h": 97
       },
       {
-        "id": "94",
+        "id": "191",
         "x": 611,
         "y": 263,
         "w": 28,
-        "h": 96
+        "h": 97
       },
       {
-        "id": "95",
+        "id": "192",
         "x": 1035,
         "y": 328,
         "w": 28,
-        "h": 31
+        "h": 32
       }
     ],
     "deliveryBox": {
@@ -282,14 +275,14 @@
     },
     "playerSpawn": {
       "x": 235,
-      "y": 359
+      "y": 360
     }
   },
   "processingStations": [
     {
       "id": "station_1",
       "x": 467,
-      "y": 359,
+      "y": 360,
       "interactionRadius": 58
     }
   ],
@@ -326,7 +319,7 @@
       {
         "id": "station_1",
         "x": 467,
-        "y": 359,
+        "y": 360,
         "interactionRadius": 58
       }
     ],
