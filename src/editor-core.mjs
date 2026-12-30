@@ -234,6 +234,12 @@ export const JUMP_GUIDE_SNAP_TOLERANCE = 15;
 // Relative top-to-top snap engages when the gap to the platform below is
 // within this many px of the jump height.
 export const PLATFORM_TOP_RELATIVE_TOLERANCE = 10;
+// A platform below counts as the jump origin even without horizontal
+// overlap, as long as the horizontal gap is within one jump width
+// (2026-12-30 screenshot: moving platform offset 40px from the pink fixed
+// platform below, overlap-only rule fell through to the ground and the
+// label read 195px instead of 75px).
+export const PLATFORM_BELOW_HORIZONTAL_REACH = 91;
 
 export function snapYToJumpGuide(y, stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_HEIGHT, tolerance=JUMP_GUIDE_SNAP_TOLERANCE, baselineY=Math.max(0,Number(stageHeight)-7)) {
   const current=Number(y)||0;
@@ -245,19 +251,24 @@ export function snapYToJumpGuide(y, stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_
 /**
  * Nearest land top strictly below the dragged platform's top, among land
  * objects (platform / movingPlatform, main ground included) that overlap
- * the dragged platform horizontally. The dragged object itself is excluded
- * (by reference or id). Returns {object, top, gap} or null.
+ * the dragged platform horizontally or sit within one jump width of it
+ * (options.horizontalReach, default PLATFORM_BELOW_HORIZONTAL_REACH) --
+ * a jump origin does not need to be directly underneath. The dragged
+ * object itself is excluded (by reference or id).
+ * Returns {object, top, gap, horizontalGap} or null.
  */
-export function findBelowPlatformTop(dragged={}, objects=[]) {
+export function findBelowPlatformTop(dragged={}, objects=[], options={}) {
   const x=Number(dragged.x)||0, w=Math.max(1,Number(dragged.w)||1), top=Number(dragged.y)||0;
+  const reach=Math.max(0,Number(options.horizontalReach??PLATFORM_BELOW_HORIZONTAL_REACH)||0);
   let best=null;
   for(const object of objects||[]){
     if(!object || object===dragged || !isLandObject(object)) continue;
     if(dragged.id!==undefined && object.id===dragged.id) continue;
     const ox=Number(object.x)||0, ow=Math.max(1,Number(object.w)||1), otop=Number(object.y)||0;
     if(otop<=top) continue;
-    if(Math.min(x+w,ox+ow)-Math.max(x,ox)<=0) continue;
-    if(!best || otop<best.top) best={object,top:otop,gap:otop-top};
+    const horizontalGap=Math.max(0,ox-(x+w),x-(ox+ow));
+    if(horizontalGap>reach) continue;
+    if(!best || otop<best.top) best={object,top:otop,gap:otop-top,horizontalGap};
   }
   return best;
 }
@@ -274,7 +285,7 @@ export function findBelowPlatformTop(dragged={}, objects=[]) {
 export function resolvePlatformTopSnap(dragged={}, objects=[], options={}) {
   const rawY=Number(dragged.y)||0;
   const jumpHeight=Math.max(1,Number(options.jumpHeight)||DEFAULT_PLAYER_JUMP_HEIGHT);
-  const below=findBelowPlatformTop(dragged,objects);
+  const below=findBelowPlatformTop(dragged,objects,{horizontalReach:options.horizontalReach});
   let y=rawY, snapped=false, snapKind=null;
   if(options.guidesEnabled!==false){
     const relativeTolerance=Math.max(0,Number(options.relativeTolerance??PLATFORM_TOP_RELATIVE_TOLERANCE)||0);

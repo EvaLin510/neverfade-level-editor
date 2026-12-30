@@ -8,6 +8,7 @@ import {
   resolvePlatformTopSnap,
   JUMP_GUIDE_SNAP_TOLERANCE,
   PLATFORM_TOP_RELATIVE_TOLERANCE,
+  PLATFORM_BELOW_HORIZONTAL_REACH,
 } from "../src/editor-core.mjs";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
@@ -123,4 +124,49 @@ test("editor wires drag overlay: top marker line and gap label for body and B gh
   assert.match(html, /頂面間距/);
   // No hardcoded tolerance 10 left in the snap call sites.
   assert.doesNotMatch(html, /snapYToJumpGuide\(rawY,stage\.clientHeight,jumpGuideHeight,10/);
+});
+
+test("screenshot case: horizontally offset platform within jump width is the below platform, not the ground", () => {
+  // 2026-12-30 screenshot: moving platform top 165, pink fixed platform top
+  // 240 but horizontally offset by 40px (no overlap). Old overlap-only rule
+  // fell through to the ground and the label read 195px.
+  const pink = { id: 10, type: "platform", x: 140, y: 240, w: 210, h: 14 };
+  const dragged = { id: 11, type: "movingPlatform", x: 390, y: 165, w: 70, h: 24 };
+  const below = findBelowPlatformTop(dragged, [ground, pink, dragged]);
+  assert.equal(below.object.id, 10);
+  assert.equal(below.top, 240);
+  assert.equal(below.gap, 75);
+  assert.equal(below.horizontalGap, 40);
+});
+
+test("below-platform horizontal reach is one jump width (91px), boundary included", () => {
+  assert.equal(PLATFORM_BELOW_HORIZONTAL_REACH, 91);
+  const pink = { id: 10, type: "platform", x: 140, y: 240, w: 210, h: 14 }; // right edge 350
+  const at91 = findBelowPlatformTop({ id: 11, type: "movingPlatform", x: 441, y: 165, w: 70, h: 24 }, [ground, pink]);
+  assert.equal(at91.object.id, 10);
+  const at92 = findBelowPlatformTop({ id: 11, type: "movingPlatform", x: 442, y: 165, w: 70, h: 24 }, [ground, pink]);
+  assert.equal(at92.object.id, "ground");
+  assert.equal(at92.gap, 195);
+  // Left side counts too.
+  const left = findBelowPlatformTop({ id: 11, type: "movingPlatform", x: 0, y: 165, w: 70, h: 24 }, [ground, pink]);
+  assert.equal(left.object.id, 10);
+  assert.equal(left.horizontalGap, 70);
+});
+
+test("offset platform still relative-snaps to top-to-top 60", () => {
+  const pink = { id: 10, type: "platform", x: 140, y: 240, w: 210, h: 14 };
+  const dragged = { id: 11, type: "movingPlatform", x: 390, y: 174, w: 70, h: 24 }; // gap 66, offset 40
+  const result = resolvePlatformTopSnap(dragged, [ground, pink, dragged], {
+    stageHeight: 544, jumpHeight: 60, baselineY: 360,
+  });
+  assert.equal(result.y, 180);
+  assert.equal(result.gap, 60);
+  assert.equal(result.belowId, 10);
+});
+
+test("gap label sits clear above the A-B path label", () => {
+  // A-B label is centred on the path midpoint at the platform centre height;
+  // the gap label must be offset well above the dragged top, not y-6.
+  assert.match(html, /label\.style\.top=Math\.max\(18,y-34\)\+'px'/);
+  assert.doesNotMatch(html, /label\.style\.top=Math\.max\(18,y-6\)/);
 });
