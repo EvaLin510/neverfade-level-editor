@@ -457,7 +457,7 @@ test("resource inspector exposes random and disabled collection modes",()=>{
 });
 test("right inspector uses collapsible sections and batch export explains the repository destination",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
- assert.match(html,/<details class="section" open><summary><h3>選取物件/);
+ assert.match(html,/data-pane="object"[^>]*><h3>選取物件/);
  assert.match(html,/<details class="section"><summary><h3>採集點種類/);
  assert.match(html,/將裡面的 <code>published\/<\/code> 資料夾整個上傳到/);
  assert.match(html,/neverfade-level-editor\//);
@@ -549,7 +549,9 @@ test("stage selector is always visible in header, single entry outside collapsib
 test("left panel: map objects first, palette 3 columns compact", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const left = html.slice(html.indexOf('<aside class="panel">'), html.indexOf('<section class="workspace">'));
-  const order = ["地圖物件", "原料定義", "採集點種類", "怪物種類", "畫布操作"];
+  // 2026-12-31 reorganisation: this stage's palette first, then the data shared
+  // by every stage under its own clearly marked tab.
+  const order = ["只影響這一關", "地圖物件", "影響全部關卡", "菜色定義", "怪物種類", "採集點種類", "原料定義"];
   let pos = -1;
   for (const marker of order) {
     const next = left.indexOf(marker, pos + 1);

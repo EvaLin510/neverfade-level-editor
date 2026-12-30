@@ -19,6 +19,13 @@ The initial dataset is sourced from the private game repository's current `data/
 
 Use the **載入既有配置** selector to switch between the camp and any stage. Each preset keeps its own working copy while you switch, so edits to one stage do not overwrite another stage's editor draft.
 
+## Layout
+
+- Blue = affects only the selected stage; orange = shared by every stage.
+- Left panel: **放置物件** (this stage) and **全部關卡共用** (dishes, monsters, gathering points, ingredients).
+- Right panel: **選取物件**, **本關設定** and **菜單與星級** (this stage).
+- Header: **關卡操作** (copy/paste a stage, new draft, clear), **檔案** (load the published map, import/export backups, ZIP) and **發布到遊戲** (checks the map, then publishes).
+
 ## Map object layers
 
 Use the layer controls above the canvas to independently show or hide five object groups:
@@ -46,7 +53,7 @@ All layers are visible by default. **全顯示** and **全隱藏** quickly toggl
 
 ## Production export limitations
 
-The **匯出正式設定片段** action supports both camp and stage production patches:
+Publishing builds a production patch for the camp or the selected stage:
 
 - Camp exports `config.campLayout`: world width/height/grid, fixed platforms, ladders, bonfire, tent, mirror, and player spawn. It is isolated from all stage layouts.
 - A stage exports its own `config.stageLayouts[stageId]`: fixed platforms, resource candidate positions, enemy patrol ranges, boss range, ladders, long table / trash props, delivery box, and player spawn.
@@ -80,9 +87,9 @@ The public `published/` directory contains only production map configuration con
 
 The private game's CI checks out this public repository read-only, validates the manifest, camp schema, and every allow-listed stage JSON, then imports them into `data/balance.json` and embedded `DEFAULT_DATA` before tests/build. Stage JSON can now be published individually for any existing stage and updates only `config.stageLayouts[stageId]` and that stage's `processingStations`. Unlisted stages continue using the legacy shared layout. The CI artifact includes `published-map-version.json`, which records the exact public repository commit and imported stage map paths.
 
-The **批次匯出全部 21 張地圖（ZIP）** action builds one archive containing `published/camp.json`, all 20 official stage JSON files, a complete `published/manifest.json`, and an upload note. It reads each stage's saved working preset, keeps the currently selected editor preset restored after export, and excludes draft stages. This is a download-only package; it does not write to GitHub or deploy the game. Review the archive before uploading its `published/` directory to the public editor repository. Single-map publishing remains available.
+The **下載全部 21 張地圖（ZIP）** action builds one archive containing `published/camp.json`, all 20 official stage JSON files, a complete `published/manifest.json`, and an upload note. It reads each stage's saved working preset, keeps the currently selected editor preset restored after export, and excludes draft stages. This is a download-only package; it does not write to GitHub or deploy the game. Review the archive before uploading its `published/` directory to the public editor repository. Single-map publishing remains available.
 
-The editor publishes maps directly through a dedicated Cloudflare Worker. In **資料管理**, enter the publisher password and select **直接發布到 GitHub**. The Worker validates the map type and ID, writes the map JSON to the correct path, then updates `published/manifest.json`. No local download or manual upload is involved. The publisher password is held only in the current page session and is never saved to browser storage.
+The editor publishes maps directly through a dedicated Cloudflare Worker. Open **發布到遊戲**, enter the publisher password and select **發布這一關**. The Worker validates the map type and ID, writes the map JSON to the correct path, then updates `published/manifest.json`. No local download or manual upload is involved. The publisher password is held only in the current page session and is never saved to browser storage.
 
 The GitHub fine-grained token and publisher password are stored as Cloudflare Worker Secrets; neither is embedded in the public editor. The GitHub token should be restricted to this repository with **Contents: Read and write**. The Worker accepts requests only from the published GitHub Pages origin and only writes the supported map paths. Configure these Worker Secrets before publishing:
 - `GITHUB_TOKEN`: fine-grained token with Contents read/write access to this repository.
