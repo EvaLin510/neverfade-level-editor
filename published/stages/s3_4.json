@@ -13,35 +13,35 @@
         "h": 50
       },
       {
-        "id": "editor_platform_635",
+        "id": "editor_platform_608",
         "x": 530,
         "y": 324,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_636",
+        "id": "editor_platform_609",
         "x": 1030,
         "y": 324,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_637",
+        "id": "editor_platform_610",
         "x": 240,
         "y": 288,
         "w": 170,
         "h": 14
       },
       {
-        "id": "editor_platform_638",
+        "id": "editor_platform_611",
         "x": 740,
         "y": 288,
         "w": 180,
         "h": 14
       },
       {
-        "id": "editor_platform_639",
+        "id": "editor_platform_612",
         "x": 470,
         "y": 216,
         "w": 190,
@@ -117,7 +117,7 @@
     ],
     "props": [
       {
-        "id": "long_table_664",
+        "id": "long_table_637",
         "type": "table",
         "x": 844,
         "y": 360,
@@ -127,7 +127,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_665",
+        "id": "trash_can_638",
         "type": "trash",
         "x": 906,
         "y": 360,
@@ -180,35 +180,35 @@
     ],
     "ladders": [
       {
-        "id": "640",
+        "id": "613",
         "x": 315,
         "y": 288,
         "w": 28,
         "h": 72
       },
       {
-        "id": "641",
+        "id": "614",
         "x": 550,
         "y": 216,
         "w": 28,
         "h": 108
       },
       {
-        "id": "642",
+        "id": "615",
         "x": 810,
         "y": 288,
         "w": 28,
         "h": 72
       },
       {
-        "id": "643",
+        "id": "616",
         "x": 585,
         "y": 324,
         "w": 28,
         "h": 36
       },
       {
-        "id": "644",
+        "id": "617",
         "x": 1085,
         "y": 324,
         "w": 28,
