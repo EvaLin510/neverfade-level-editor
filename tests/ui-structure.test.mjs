@@ -29,3 +29,10 @@ test("each settings area says whether it affects one stage or all of them", () =
 test("catalog rows render their remove buttons instead of NaN", () => {
   assert.doesNotMatch(script, /'\+\s*\+\s*'/);
 });
+
+test("the left and right arrows fold the side panels and sit on their own side", () => {
+  const bar = markup.slice(markup.indexOf('<section class="workspace">'), markup.indexOf('id="layerToolbar"'));
+  assert.match(bar, /<div class="bar"><button class="btn fold" id="fsLeftBtn"[^>]*>◀<\/button>/);
+  assert.match(bar, /id="fsRightBtn"[^>]*>▶<\/button><\/div>/);
+  assert.doesNotMatch(html, /prevStageBtn|nextStageBtn/);
+});
