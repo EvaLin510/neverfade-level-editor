@@ -315,7 +315,7 @@ function productionPatch(){
  const existingGoals=stageMeta?.goals||{};
  const publishedGoals=mergeMenuTargetsIntoGoals(existingGoals,dishes);
  const deliveryStarThresholds=(stageMeta?.starThresholdMode==='manual'&&Array.isArray(stageMeta.deliveryStarThresholds)?stageMeta.deliveryStarThresholds:calculateStarThresholds()).map(v=>Math.max(1,Math.floor(Number(v)||1)));
- const warnings=[];if((defaultWorld.gameContent.collection?.nodeTypes||[]).some(n=>!['berry','herb','ore'].includes(n.id)))warnings.push('新增採集點定義已隨地圖匯出；遊戲端目前只原生生成 berry、herb、ore，其他自訂採集點仍需遊戲端生成器支援。');if((defaultWorld.gameContent.monsters||[]).some(m=>!/^mob_[1-4](a|b|elite|boss)$/.test(m.id)))warnings.push('新增怪物定義已隨地圖匯出；遊戲端目前只原生載入既有怪物 ID，自訂怪物仍需遊戲端生成與戰鬥資料支援。');
+ const warnings=[];
  if(+$('mapW').value!==1200)warnings.push('地圖寬度目前為 '+$('mapW').value+'px；正式關卡世界寬度按 1200px 計算，請確認座標與邊界。');
  if(platforms.length>0&&ground.y!==360)warnings.push('最低固定平台頂部 Y='+ground.y+'；現有遊戲預設地面頂部為 Y=360，請確認跳躍與地圖基準。');
  if(ignored.length)warnings.push('以下物件不會轉成正式設定，已列在 ignoredObjects：'+ignored.map(o=>o.type+'#'+o.id).join('、'));
