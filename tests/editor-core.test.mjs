@@ -186,11 +186,11 @@ test("duplicating a stage copies its complete editable state without shared refe
   assert.throws(()=>duplicateStagePreset({stage:{},objects:null},"copy_2"),/資料不完整/);
 });
 
-test("the editor exposes full-stage duplication and loads the game catalog",()=>{
+test("the editor exposes stage copy/paste (no duplicate-stage button) and loads the game catalog",()=>{
   const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
-  assert.match(html,/id="duplicateBtn"/);
-  assert.match(html,/function duplicateCurrentStage\(\)/);
-  assert.match(html,/duplicateStagePreset\(source,id,/);
+  assert.doesNotMatch(html,/id="duplicateBtn"/);
+  assert.match(html,/id="copyStageBtn"/);
+  assert.match(html,/id="pasteStageBtn"/);
   assert.match(html,/new URL\('\.\/data\/game-content\.json',import\.meta\.url\)/);
   assert.match(html,/migratePresetCatalog\(preset,key\)/);
   assert.match(html,/配額合計/);

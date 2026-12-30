@@ -213,6 +213,32 @@ export function snapYToJumpGuide(y, stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_
   return {y:nearest.y,delta:nearest.y-current,snapped:true,multiplier:nearest.multiplier};
 }
 
+/** A/B path summary for a moving platform (A = x/y, B = endX/endY). */
+export function movingPlatformPathInfo(object={}) {
+  const dx=Math.round((Number(object.endX??object.x)||0)-(Number(object.x)||0));
+  const dy=Math.round((Number(object.endY??object.y)||0)-(Number(object.y)||0));
+  return {dx,dy,distance:Math.round(Math.hypot(dx,dy)),heightDiff:dy};
+}
+
+/**
+ * Resolve a dragged B endpoint: clamp inside the stage and snap Y to the
+ * jump guide (same lines/tolerance as dragging the platform body).
+ */
+export function snapMovingPlatformEnd(object={}, rawEndX=0, rawEndY=0, options={}) {
+  const stageWidth=Math.max(0,Number(options.stageWidth)||0);
+  const stageHeight=Math.max(0,Number(options.stageHeight)||0);
+  const w=Math.max(0,Number(object.w)||0), h=Math.max(0,Number(object.h)||0);
+  const endX=Math.round(Math.max(0,Math.min(Math.max(0,stageWidth-w),Number(rawEndX)||0)));
+  let endY=Math.round(Math.max(0,Math.min(Math.max(0,stageHeight-h),Number(rawEndY)||0)));
+  let snapped=false;
+  if(options.guidesEnabled!==false){
+    const guide=snapYToJumpGuide(endY,stageHeight,options.jumpHeight??DEFAULT_PLAYER_JUMP_HEIGHT,10,options.baselineY);
+    endY=Math.round(Math.max(0,Math.min(Math.max(0,stageHeight-h),guide.y)));
+    snapped=guide.snapped;
+  }
+  return {endX,endY,snapped,...movingPlatformPathInfo({...object,endX,endY})};
+}
+
 
 const ZIP_ENCODER = new TextEncoder();
 function zipU16(view, offset, value) { view.setUint16(offset, value, true); }
