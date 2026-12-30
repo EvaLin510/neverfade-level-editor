@@ -143,6 +143,41 @@ export function duplicateStagePreset(preset, newId, newName) {
 }
 
 
+// Whole-stage settings clipboard: copy one stage's entire preset, paste onto
+// another stage overwriting all of its settings. Decision (2026-12-30): the
+// target keeps its own stage id AND name (identity stays with the target
+// slot); everything else — objects, map size, grid, stage config, menu and
+// ingredient selection — comes from the source.
+export function createStageClipboard(preset) {
+  if (!preset || !preset.stage || !Array.isArray(preset.objects)) {
+    throw new Error("關卡資料不完整，無法複製整關設定。");
+  }
+  const clone = value => JSON.parse(JSON.stringify(value));
+  return {
+    version: 1,
+    sourceStageId: String(preset.stage.id || ""),
+    sourceStageName: String(preset.stage.name || preset.stage.id || ""),
+    preset: clone(preset),
+  };
+}
+
+export function applyStageClipboard(clipboard, targetPreset) {
+  if (!clipboard || !clipboard.preset || !clipboard.preset.stage || !Array.isArray(clipboard.preset.objects)) {
+    throw new Error("剪貼簿裡沒有整關設定，請先複製。");
+  }
+  if (!targetPreset || !targetPreset.stage) {
+    throw new Error("目標關卡資料不完整，無法貼上。");
+  }
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const pasted = clone(clipboard.preset);
+  pasted.stage.id = String(targetPreset.stage.id);
+  pasted.stage.name = String(targetPreset.stage.name || targetPreset.stage.id);
+  pasted.ingredients = clone(Array.isArray(pasted.ingredients) ? pasted.ingredients : DEFAULT_INGREDIENTS);
+  pasted.dishes = clone(Array.isArray(pasted.dishes) ? pasted.dishes : DEFAULT_DISHES);
+  return pasted;
+}
+
+
 export const DEFAULT_PLAYER_JUMP_HEIGHT = 60;
 export const JUMP_GUIDE_STEP_MULTIPLIER = 0.5;
 export function getJumpGuideBaseY(objects=[], stageHeight=544) {
