@@ -21,22 +21,22 @@
       },
       {
         "id": "editor_platform_85",
-        "x": 499,
-        "y": 263,
+        "x": 496,
+        "y": 270,
         "w": 140,
         "h": 14
       },
       {
         "id": "editor_platform_86",
-        "x": 91,
-        "y": 263,
+        "x": 89,
+        "y": 270,
         "w": 160,
         "h": 14
       },
       {
         "id": "editor_platform_87",
-        "x": 824,
-        "y": 263,
+        "x": 825,
+        "y": 268,
         "w": 155,
         "h": 14
       },
@@ -49,8 +49,8 @@
       },
       {
         "id": "editor_platform_89",
-        "x": 449,
-        "y": 132,
+        "x": 453,
+        "y": 150,
         "w": 191,
         "h": 14
       }
@@ -58,12 +58,12 @@
     "movingPlatforms": [
       {
         "id": "editor_moving_platform_121",
-        "x": 283,
-        "y": 198,
+        "x": 285,
+        "y": 210,
         "w": 46,
         "h": 24,
-        "endX": 382,
-        "endY": 198,
+        "endX": 384,
+        "endY": 210,
         "speed": 80,
         "dwell": 1,
         "moveMode": "pingpong",
@@ -71,12 +71,12 @@
       },
       {
         "id": "editor_moving_platform_122",
-        "x": 665,
-        "y": 198,
+        "x": 670,
+        "y": 210,
         "w": 46,
         "h": 24,
-        "endX": 747,
-        "endY": 198,
+        "endX": 751,
+        "endY": 210,
         "speed": 80,
         "dwell": 1,
         "moveMode": "pingpong",
@@ -85,8 +85,8 @@
     ],
     "nodeSpots": [
       {
-        "x": 211,
-        "y": 239,
+        "x": 210,
+        "y": 246,
         "resourceTypeId": "__disabled__"
       },
       {
@@ -95,8 +95,8 @@
         "resourceTypeId": "__random__"
       },
       {
-        "x": 612,
-        "y": 108,
+        "x": 616,
+        "y": 126,
         "resourceTypeId": "berry"
       },
       {
@@ -105,8 +105,8 @@
         "resourceTypeId": "berry"
       },
       {
-        "x": 856,
-        "y": 239,
+        "x": 857,
+        "y": 244,
         "resourceTypeId": "berry"
       },
       {
@@ -115,23 +115,23 @@
         "resourceTypeId": "__disabled__"
       },
       {
-        "x": 482,
-        "y": 108,
+        "x": 487,
+        "y": 126,
         "resourceTypeId": "herb"
       },
       {
-        "x": 600,
-        "y": 239,
+        "x": 597,
+        "y": 246,
         "resourceTypeId": "__disabled__"
       },
       {
-        "x": 162,
-        "y": 239,
+        "x": 160,
+        "y": 246,
         "resourceTypeId": "__disabled__"
       },
       {
-        "x": 550,
-        "y": 108,
+        "x": 555,
+        "y": 126,
         "resourceTypeId": "herb"
       },
       {
@@ -144,7 +144,7 @@
       {
         "id": "long_table_116",
         "type": "table",
-        "x": 754,
+        "x": 744,
         "y": 360,
         "width": 108,
         "slots": 4,
@@ -189,16 +189,16 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 498,
-        "maxX": 638,
-        "y": 263,
+        "minX": 494,
+        "maxX": 634,
+        "y": 270,
         "platformId": "editor_platform_85",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 822,
-        "maxX": 977,
-        "y": 263,
+        "minX": 823,
+        "maxX": 978,
+        "y": 268,
         "platformId": "editor_platform_87",
         "monsterTypeId": "__random__"
       },
@@ -217,16 +217,16 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 95,
-        "maxX": 255,
-        "y": 263,
+        "minX": 91,
+        "maxX": 251,
+        "y": 270,
         "platformId": "editor_platform_86",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 448,
-        "maxX": 640,
-        "y": 132,
+        "minX": 452,
+        "maxX": 644,
+        "y": 150,
         "platformId": "editor_platform_89",
         "monsterTypeId": "__random__"
       },
@@ -242,23 +242,23 @@
       {
         "id": "90",
         "x": 98,
-        "y": 263,
+        "y": 270,
         "w": 28,
-        "h": 97
+        "h": 90
       },
       {
         "id": "91",
         "x": 907,
-        "y": 263,
+        "y": 268,
         "w": 28,
-        "h": 97
+        "h": 92
       },
       {
         "id": "92",
         "x": 611,
-        "y": 263,
+        "y": 270,
         "w": 28,
-        "h": 97
+        "h": 90
       },
       {
         "id": "93",
