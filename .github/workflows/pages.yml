@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 22
       - name: Test editor core and publishing contracts
-        run: node --test tests/editor-core.test.mjs
+        run: node --test tests/*.test.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
