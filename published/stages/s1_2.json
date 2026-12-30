@@ -8,254 +8,314 @@
       {
         "id": "ground",
         "x": 0,
-        "y": 360,
+        "y": 359,
         "w": 1200,
         "h": 50
       },
       {
-        "id": "editor_platform_215",
-        "x": 530,
-        "y": 324,
+        "id": "editor_platform_85",
+        "x": 1032,
+        "y": 328,
+        "w": 101,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_86",
+        "x": 499,
+        "y": 263,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_216",
-        "x": 1030,
-        "y": 324,
-        "w": 140,
+        "id": "editor_platform_87",
+        "x": 86,
+        "y": 263,
+        "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_217",
-        "x": 240,
-        "y": 288,
-        "w": 170,
+        "id": "editor_platform_88",
+        "x": 824,
+        "y": 263,
+        "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_218",
-        "x": 740,
-        "y": 288,
-        "w": 180,
+        "id": "editor_platform_89",
+        "x": 1045,
+        "y": 198,
+        "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_219",
-        "x": 470,
-        "y": 216,
-        "w": 190,
+        "id": "editor_platform_90",
+        "x": 449,
+        "y": 132,
+        "w": 191,
         "h": 14
+      }
+    ],
+    "movingPlatforms": [
+      {
+        "id": "editor_moving_platform_123",
+        "x": 285,
+        "y": 197,
+        "w": 46,
+        "h": 24,
+        "endX": 381,
+        "endY": 197,
+        "speed": 80,
+        "dwell": 1,
+        "moveMode": "pingpong",
+        "label": "移動地面"
+      },
+      {
+        "id": "editor_moving_platform_124",
+        "x": 662,
+        "y": 197,
+        "w": 46,
+        "h": 24,
+        "endX": 747,
+        "endY": 199,
+        "speed": 80,
+        "dwell": 1,
+        "moveMode": "pingpong",
+        "label": "移動地面"
       }
     ],
     "nodeSpots": [
       {
-        "x": 260,
-        "y": 264,
+        "x": 206,
+        "y": 239,
+        "resourceTypeId": "__disabled__"
+      },
+      {
+        "x": 319,
+        "y": 335,
         "resourceTypeId": "__random__"
       },
       {
-        "x": 370,
-        "y": 264,
-        "resourceTypeId": "__random__"
+        "x": 612,
+        "y": 108,
+        "resourceTypeId": "berry"
       },
       {
-        "x": 510,
-        "y": 192,
-        "resourceTypeId": "__random__"
+        "x": 1095,
+        "y": 174,
+        "resourceTypeId": "berry"
       },
       {
-        "x": 610,
-        "y": 192,
-        "resourceTypeId": "__random__"
+        "x": 856,
+        "y": 239,
+        "resourceTypeId": "berry"
       },
       {
-        "x": 770,
-        "y": 264,
-        "resourceTypeId": "__random__"
+        "x": 174,
+        "y": 335,
+        "resourceTypeId": "__disabled__"
       },
       {
-        "x": 870,
-        "y": 264,
-        "resourceTypeId": "__random__"
+        "x": 482,
+        "y": 108,
+        "resourceTypeId": "herb"
       },
       {
-        "x": 180,
-        "y": 336,
-        "resourceTypeId": "__random__"
+        "x": 600,
+        "y": 239,
+        "resourceTypeId": "__disabled__"
       },
       {
-        "x": 430,
-        "y": 336,
-        "resourceTypeId": "__random__"
+        "x": 157,
+        "y": 239,
+        "resourceTypeId": "__disabled__"
       },
       {
-        "x": 650,
-        "y": 300,
-        "resourceTypeId": "__random__"
+        "x": 550,
+        "y": 108,
+        "resourceTypeId": "herb"
       },
       {
-        "x": 980,
-        "y": 336,
-        "resourceTypeId": "__random__"
-      },
-      {
-        "x": 1100,
-        "y": 300,
-        "resourceTypeId": "__random__"
-      },
-      {
-        "x": 320,
-        "y": 264,
-        "resourceTypeId": "__random__"
-      },
-      {
-        "x": 1040,
-        "y": 300,
-        "resourceTypeId": "__random__"
+        "x": 1165,
+        "y": 335,
+        "resourceTypeId": "__disabled__"
       }
     ],
     "props": [
       {
-        "id": "long_table_244",
+        "id": "long_table_118",
         "type": "table",
-        "x": 844,
-        "y": 360,
+        "x": 754,
+        "y": 359,
         "width": 108,
         "slots": 4,
         "maxLoad": 4,
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_245",
+        "id": "trash_can_119",
         "type": "trash",
-        "x": 906,
-        "y": 360,
+        "x": 963,
+        "y": 359,
         "interactionRadius": 36
       }
     ],
     "enemyRanges": [
       {
+        "minX": 76,
+        "maxX": 236,
+        "y": 359,
+        "platformId": "ground",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 631,
+        "maxX": 851,
+        "y": 359,
+        "platformId": "ground",
+        "monsterTypeId": "__random__"
+      },
+      {
         "minX": 360,
-        "maxX": 520,
-        "y": 360,
+        "maxX": 500,
+        "y": 359,
         "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 600,
-        "maxX": 820,
-        "y": 360,
+        "minX": 849,
+        "maxX": 1189,
+        "y": 359,
         "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 900,
-        "maxX": 1120,
-        "y": 360,
+        "minX": 498,
+        "maxX": 638,
+        "y": 263,
+        "platformId": "editor_platform_86",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 822,
+        "maxX": 977,
+        "y": 263,
+        "platformId": "editor_platform_88",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 1044,
+        "maxX": 1148,
+        "y": 198,
+        "platformId": "editor_platform_89",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 237,
+        "maxX": 376,
+        "y": 359,
         "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 200,
-        "maxX": 340,
-        "y": 360,
-        "platformId": "ground",
+        "minX": 90,
+        "maxX": 250,
+        "y": 263,
+        "platformId": "editor_platform_87",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 430,
+        "minX": 448,
         "maxX": 640,
-        "y": 360,
-        "platformId": "ground",
+        "y": 132,
+        "platformId": "editor_platform_90",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 800,
-        "maxX": 1140,
-        "y": 360,
+        "minX": 500,
+        "maxX": 636,
+        "y": 359,
         "platformId": "ground",
         "monsterTypeId": "__random__"
       }
     ],
     "ladders": [
       {
-        "id": "220",
-        "x": 315,
-        "y": 288,
+        "id": "91",
+        "x": 98,
+        "y": 263,
         "w": 28,
-        "h": 72
+        "h": 96
       },
       {
-        "id": "221",
-        "x": 550,
-        "y": 216,
+        "id": "92",
+        "x": 104,
+        "y": 263,
         "w": 28,
-        "h": 108
+        "h": 96
       },
       {
-        "id": "222",
-        "x": 810,
-        "y": 288,
+        "id": "93",
+        "x": 907,
+        "y": 263,
         "w": 28,
-        "h": 72
+        "h": 96
       },
       {
-        "id": "223",
-        "x": 585,
-        "y": 324,
+        "id": "94",
+        "x": 611,
+        "y": 263,
         "w": 28,
-        "h": 36
+        "h": 96
       },
       {
-        "id": "224",
-        "x": 1085,
-        "y": 324,
+        "id": "95",
+        "x": 1035,
+        "y": 328,
         "w": 28,
-        "h": 36
+        "h": 31
       }
     ],
     "deliveryBox": {
-      "x": 1100,
-      "y": 324,
+      "x": 1080,
+      "y": 328,
       "interactionRadius": 58
     },
     "playerSpawn": {
-      "x": 600,
-      "y": 360
+      "x": 235,
+      "y": 359
     }
   },
   "processingStations": [
     {
       "id": "station_1",
-      "x": 600,
-      "y": 324,
+      "x": 467,
+      "y": 359,
       "interactionRadius": 58
     }
   ],
   "stageConfig": {
-    "timeSec": 480,
-    "enemyWaveIntervalSec": 90,
+    "timeSec": 420,
+    "enemyWaveIntervalSec": 80,
     "nodeRespawnSec": 55,
     "goals": {
       "stewed_chicken": 2,
       "roast_pork": 2,
-      "roast_beef": 2
+      "roast_beef": 1
     },
     "reserveGoals": {
-      "stewed_chicken": 0,
-      "roast_pork": 0,
-      "roast_beef": 0
+      "stewed_chicken": 1,
+      "roast_pork": 1,
+      "roast_beef": 1
     },
     "nodes": {
-      "berry": 8,
-      "herb": 8,
-      "ore": 1
+      "berry": 3,
+      "herb": 2,
+      "ore": 0
     },
     "enemies": [
       {
         "id": "mob_1a",
-        "count": 4
+        "count": 2
       },
       {
         "id": "mob_1b",
@@ -265,15 +325,15 @@
     "processingStations": [
       {
         "id": "station_1",
-        "x": 600,
-        "y": 324,
+        "x": 467,
+        "y": 359,
         "interactionRadius": 58
       }
     ],
     "deliveryStarThresholds": [
-      180,
-      255,
-      330
+      135,
+      192,
+      248
     ],
     "deliveryValues": {
       "stewed_chicken": 25,
