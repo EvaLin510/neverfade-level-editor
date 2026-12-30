@@ -226,11 +226,72 @@ export function getJumpDistanceLines(stageWidth, jumpHeight=DEFAULT_PLAYER_JUMP_
   const count=Math.floor(Math.max(0,Number(stageWidth)||0)/distance);
   return Array.from({length:count},(_,index)=>({multiplier:index+1,distance,x:distance*(index+1)}));
 }
-export function snapYToJumpGuide(y, stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_HEIGHT, tolerance=10, baselineY=Math.max(0,Number(stageHeight)-7)) {
+// Guide lines are jumpHeight*0.5 apart (30px at jump 60). Tolerance is half
+// the line spacing so there is no dead zone between two lines where a
+// dragged platform top silently stays off-guide (2026-12-30: top at 197,
+// 12px from the 209 line, did not snap under the old tolerance 10).
+export const JUMP_GUIDE_SNAP_TOLERANCE = 15;
+// Relative top-to-top snap engages when the gap to the platform below is
+// within this many px of the jump height.
+export const PLATFORM_TOP_RELATIVE_TOLERANCE = 10;
+
+export function snapYToJumpGuide(y, stageHeight, jumpHeight=DEFAULT_PLAYER_JUMP_HEIGHT, tolerance=JUMP_GUIDE_SNAP_TOLERANCE, baselineY=Math.max(0,Number(stageHeight)-7)) {
   const current=Number(y)||0;
   const nearest=getJumpGuideLines(stageHeight,jumpHeight,baselineY).sort((a,b)=>Math.abs(a.y-current)-Math.abs(b.y-current))[0];
   if(!nearest || Math.abs(nearest.y-current)>Math.max(0,Number(tolerance)||0)) return {y:current,delta:0,snapped:false};
   return {y:nearest.y,delta:nearest.y-current,snapped:true,multiplier:nearest.multiplier};
+}
+
+/**
+ * Nearest land top strictly below the dragged platform's top, among land
+ * objects (platform / movingPlatform, main ground included) that overlap
+ * the dragged platform horizontally. The dragged object itself is excluded
+ * (by reference or id). Returns {object, top, gap} or null.
+ */
+export function findBelowPlatformTop(dragged={}, objects=[]) {
+  const x=Number(dragged.x)||0, w=Math.max(1,Number(dragged.w)||1), top=Number(dragged.y)||0;
+  let best=null;
+  for(const object of objects||[]){
+    if(!object || object===dragged || !isLandObject(object)) continue;
+    if(dragged.id!==undefined && object.id===dragged.id) continue;
+    const ox=Number(object.x)||0, ow=Math.max(1,Number(object.w)||1), otop=Number(object.y)||0;
+    if(otop<=top) continue;
+    if(Math.min(x+w,ox+ow)-Math.max(x,ox)<=0) continue;
+    if(!best || otop<best.top) best={object,top:otop,gap:otop-top};
+  }
+  return best;
+}
+
+/**
+ * Resolve a dragged platform top Y. Relative snap wins: when the gap to the
+ * nearest land top below is within PLATFORM_TOP_RELATIVE_TOLERANCE of the
+ * jump height, snap so the top-to-top gap is exactly the jump height (the
+ * guide lines alone can leave a 66px gap that looks like 60 but cannot be
+ * jumped). Otherwise fall back to the absolute jump-guide lines.
+ * Always reports belowTop/gap (gap measured at the resolved Y) for the
+ * drag label, even when guides are disabled or nothing snaps.
+ */
+export function resolvePlatformTopSnap(dragged={}, objects=[], options={}) {
+  const rawY=Number(dragged.y)||0;
+  const jumpHeight=Math.max(1,Number(options.jumpHeight)||DEFAULT_PLAYER_JUMP_HEIGHT);
+  const below=findBelowPlatformTop(dragged,objects);
+  let y=rawY, snapped=false, snapKind=null;
+  if(options.guidesEnabled!==false){
+    const relativeTolerance=Math.max(0,Number(options.relativeTolerance??PLATFORM_TOP_RELATIVE_TOLERANCE)||0);
+    if(below && Math.abs(below.gap-jumpHeight)<=relativeTolerance){
+      y=below.top-jumpHeight; snapped=true; snapKind="relative";
+    }else if(options.stageHeight!==undefined){
+      const guide=snapYToJumpGuide(rawY,options.stageHeight,jumpHeight,
+        options.guideTolerance??JUMP_GUIDE_SNAP_TOLERANCE,options.baselineY);
+      y=guide.y; snapped=guide.snapped; snapKind=guide.snapped?"guide":null;
+    }
+  }
+  return {
+    y, delta:y-rawY, snapped, snapKind,
+    belowTop:below?below.top:null,
+    belowId:below?(below.object.id??null):null,
+    gap:below?below.top-y:null,
+  };
 }
 
 /** A/B path summary for a moving platform (A = x/y, B = endX/endY). */
@@ -241,22 +302,28 @@ export function movingPlatformPathInfo(object={}) {
 }
 
 /**
- * Resolve a dragged B endpoint: clamp inside the stage and snap Y to the
- * jump guide (same lines/tolerance as dragging the platform body).
+ * Resolve a dragged B endpoint: clamp inside the stage and snap the ghost
+ * top the same way as dragging the platform body (relative top-to-top snap
+ * against options.objects first, then the absolute jump-guide lines).
+ * Reports belowTop/gap/snapKind for the drag label.
  */
 export function snapMovingPlatformEnd(object={}, rawEndX=0, rawEndY=0, options={}) {
   const stageWidth=Math.max(0,Number(options.stageWidth)||0);
   const stageHeight=Math.max(0,Number(options.stageHeight)||0);
   const w=Math.max(0,Number(object.w)||0), h=Math.max(0,Number(object.h)||0);
+  const clampY=value=>Math.round(Math.max(0,Math.min(Math.max(0,stageHeight-h),Number(value)||0)));
   const endX=Math.round(Math.max(0,Math.min(Math.max(0,stageWidth-w),Number(rawEndX)||0)));
-  let endY=Math.round(Math.max(0,Math.min(Math.max(0,stageHeight-h),Number(rawEndY)||0)));
-  let snapped=false;
-  if(options.guidesEnabled!==false){
-    const guide=snapYToJumpGuide(endY,stageHeight,options.jumpHeight??DEFAULT_PLAYER_JUMP_HEIGHT,10,options.baselineY);
-    endY=Math.round(Math.max(0,Math.min(Math.max(0,stageHeight-h),guide.y)));
-    snapped=guide.snapped;
-  }
-  return {endX,endY,snapped,...movingPlatformPathInfo({...object,endX,endY})};
+  const resolved=resolvePlatformTopSnap(
+    {...object,x:endX,y:clampY(rawEndY)},
+    options.objects||[],
+    {stageHeight,jumpHeight:options.jumpHeight??DEFAULT_PLAYER_JUMP_HEIGHT,
+     baselineY:options.baselineY,guidesEnabled:options.guidesEnabled,
+     guideTolerance:options.guideTolerance,relativeTolerance:options.relativeTolerance});
+  const endY=clampY(resolved.y);
+  return {endX,endY,snapped:resolved.snapped,snapKind:resolved.snapKind,
+    belowTop:resolved.belowTop,belowId:resolved.belowId,
+    gap:resolved.belowTop===null?null:resolved.belowTop-endY,
+    ...movingPlatformPathInfo({...object,endX,endY})};
 }
 
 
