@@ -133,6 +133,37 @@ export function snapObjectToLand(object, objects=[]) {
   return {...object,y:Math.max(0,Math.round(object.type==='ladder' ? Number(surface.y) : Number(surface.y)-Number(object.h||0)))};
 }
 
+// Ladder anchoring (user report 2026-12-30, corrected same day): the top
+// edge anchors to the upper platform, but the height NEVER auto-increases —
+// a ladder may intentionally hang without reaching the surface below.
+// The ladder only auto-SHORTENS when its bottom would penetrate the next
+// surface below (dragging the upper platform down, or a lower surface
+// moving up into it); it must never whole-move as a rider or push a
+// platform/ground out of place.
+// heightCaps (optional Map id->height): during one drag, pass the heights
+// captured at drag start so guide-snap shortening mid-drag can restore up
+// to — never beyond — the drag-start height. Without caps, the current
+// height is the cap (load/publish: shorten-only, hanging preserved).
+export function anchorLadders(objects=[],heightCaps=null) {
+  const land=(objects||[]).filter(isLandObject);
+  return (objects||[]).map(object=>{
+    if(object.type!=="ladder") return object;
+    const topSurface=findSupportingLand(object,land);
+    if(!topSurface) return object;
+    const top=Math.max(0,Math.round(Number(topSurface.y)||0));
+    const cap=heightCaps?.get?.(object.id);
+    const height=Math.max(1,Math.round(Number(cap??object.h)||1));
+    const centerX=Number(object.x||0)+Math.max(1,Number(object.w)||1)/2;
+    const below=land
+      .filter(surface=>centerX>=Number(surface.x||0)&&centerX<=Number(surface.x||0)+Math.max(1,Number(surface.w)||1)
+        &&Number(surface.y)>top+1)
+      .map(surface=>Number(surface.y));
+    if(!below.length) return {...object,y:top,h:height};
+    const maxHeight=Math.round(Math.min(...below)-top);
+    return {...object,y:top,h:Math.max(1,Math.min(height,maxHeight))};
+  });
+}
+
 export function normalizeObjectsToLand(objects=[]) {
   objects=lockGroundObjects(objects);
   const land=objects.filter(isLandObject);
@@ -143,7 +174,7 @@ export function normalizeObjectsToLand(objects=[]) {
     if(!snapped){invalid.push(object.id??object.type);return {...object};}
     return snapped;
   });
-  return {objects:normalized,invalid};
+  return {objects:anchorLadders(normalized),invalid};
 }
 
 
