@@ -87,6 +87,24 @@ export function isLandObject(object) {
   return LAND_OBJECT_TYPES.has(object?.type);
 }
 
+// Main ground lock (user decision 2026-12-30): the main ground (stages and
+// camp) is fixed at y=360. Dragging/inspector cannot move it vertically;
+// loading a draft/published map or pasting a stage auto-corrects y to 360
+// so the next publish exports 360. Height stays as authored.
+export const GROUND_LOCKED_Y = 360;
+
+export function isGroundObject(object) {
+  return object?.type === "platform" && (
+    object.id === "ground" || object.publishedId === "ground" ||
+    /^(營地)?主地面$/.test(String(object.label || ""))
+  );
+}
+
+export function lockGroundObjects(objects = []) {
+  return (objects || []).map(object =>
+    isGroundObject(object) ? { ...object, y: GROUND_LOCKED_Y } : object);
+}
+
 export function findSupportingLand(object, objects=[]) {
   if(!object || isLandObject(object)) return null;
   const centerX=Number(object.x||0)+Math.max(1,Number(object.w)||1)/2;
@@ -116,6 +134,7 @@ export function snapObjectToLand(object, objects=[]) {
 }
 
 export function normalizeObjectsToLand(objects=[]) {
+  objects=lockGroundObjects(objects);
   const land=objects.filter(isLandObject);
   const invalid=[];
   const normalized=objects.map(object=>{
@@ -170,6 +189,7 @@ export function applyStageClipboard(clipboard, targetPreset) {
   }
   const clone = value => JSON.parse(JSON.stringify(value));
   const pasted = clone(clipboard.preset);
+  pasted.objects = lockGroundObjects(pasted.objects);
   pasted.stage.id = String(targetPreset.stage.id);
   pasted.stage.name = String(targetPreset.stage.name || targetPreset.stage.id);
   pasted.ingredients = clone(Array.isArray(pasted.ingredients) ? pasted.ingredients : DEFAULT_INGREDIENTS);
@@ -620,7 +640,7 @@ export function publishedMapObjects(doc) {
   const objs = [];
   let nid = 1;
   const add = o => objs.push({ id: nid++, ...o });
-  (L.platforms || []).forEach(pl => add({ type: 'platform', x: pl.x, y: pl.y, w: pl.w, h: pl.h, label: pl.id === 'ground' ? '主地面' : '固定地面' }));
+  (L.platforms || []).forEach(pl => add({ type: 'platform', x: pl.x, y: pl.id === 'ground' ? GROUND_LOCKED_Y : pl.y, w: pl.w, h: pl.h, label: pl.id === 'ground' ? '主地面' : '固定地面' }));
   (L.movingPlatforms || []).forEach(mp => add({ type: 'movingPlatform', x: mp.x, y: mp.y, w: mp.w, h: mp.h,
     endX: mp.endX ?? mp.x, endY: mp.endY ?? mp.y, speed: mp.speed ?? 80, dwell: mp.dwell ?? 1,
     moveMode: mp.moveMode || 'pingpong', label: mp.label || '移動地面',
