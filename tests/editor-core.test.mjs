@@ -67,14 +67,18 @@ test("manual thresholds survive when menu revenue is zero",()=>{
 });
 
 test("duplicate runtime items cannot publish conflicting prices",()=>{
+  // Same dish id at two prices conflicts, whatever the display names are.
   assert.throws(()=>buildDeliveryMenuConfig([
-    {name:"烤雞",target:1,price:120,recipe:[{ingredient:"烤雞",qty:1}]},
-    {name:"Roast chicken",target:1,price:150,recipe:[{ingredient:"烤雞",qty:1}]}
-  ]),/同一遊戲品項不可設定不同售價/);
+    {id:"stewed_chicken",name:"烤雞",target:1,price:120,recipe:[]},
+    {id:"stewed_chicken",name:"燉雞",target:1,price:150,recipe:[]}
+  ]),/同一遊戲品項（stewed_chicken）售價不一致[\s\S]*烤雞：120[\s\S]*燉雞：150/);
 });
 
 test("unsupported active menu items are rejected before publication",()=>{
-  assert.throws(()=>buildDeliveryMenuConfig([{name:"神秘料理",target:1,price:99,recipe:[]}]),/尚未對應遊戲內建品項/);
+  // No id and not an exact built-in name: no runtime item, even if the
+  // name or recipe mentions chicken.
+  assert.throws(()=>buildDeliveryMenuConfig([{name:"神秘料理",target:1,price:99,recipe:[]}]),/沒有對應的遊戲品項 id/);
+  assert.throws(()=>buildDeliveryMenuConfig([{name:"宮保雞丁",target:1,price:20,recipe:[{ingredient:"獸肉",qty:2}]}]),/沒有對應的遊戲品項 id/);
 });
 
 test("camp and all 20 stage presets expose explicit editor-controlled player spawn points",()=>{

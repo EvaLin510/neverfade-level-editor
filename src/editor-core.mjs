@@ -10,44 +10,54 @@ export function analyzeIngredientAvailability(dishes=[],stageMeta={},catalog={})
 
 export const DEFAULT_INGREDIENTS = ["果實","草藥","礦石","獸肉","獸皮","魔晶","殘卷"];
 export const DEFAULT_DISHES = [
-  {name:"烤雞",price:25,target:4,reserve:0,recipe:[{ingredient:"草藥",qty:1},{ingredient:"果實",qty:1},{ingredient:"獸肉",qty:2}]},
-  {name:"烤豬",price:50,target:2,reserve:0,recipe:[{ingredient:"草藥",qty:1},{ingredient:"果實",qty:2},{ingredient:"獸肉",qty:4}]},
-  {name:"烤牛",price:75,target:2,reserve:0,recipe:[{ingredient:"草藥",qty:2},{ingredient:"果實",qty:1},{ingredient:"獸肉",qty:6}]}
+  {id:"stewed_chicken",name:"烤雞",price:25,target:4,reserve:0,recipe:[{ingredient:"草藥",qty:1},{ingredient:"果實",qty:1},{ingredient:"獸肉",qty:2}]},
+  {id:"roast_pork",name:"烤豬",price:50,target:2,reserve:0,recipe:[{ingredient:"草藥",qty:1},{ingredient:"果實",qty:2},{ingredient:"獸肉",qty:4}]},
+  {id:"roast_beef",name:"烤牛",price:75,target:2,reserve:0,recipe:[{ingredient:"草藥",qty:2},{ingredient:"果實",qty:1},{ingredient:"獸肉",qty:6}]}
 ];
 export const RUNTIME_DISH_IDS = ["stewed_chicken","roast_pork","roast_beef"];
 
-function classifyRuntimeItem(value) {
-  const text=String(value||"").toLowerCase();
-  if(/雞|chicken|stewed_chicken/.test(text)) return "stewed_chicken";
-  if(/豬|pork|roast_pork/.test(text)) return "roast_pork";
-  if(/牛|beef|roast_beef/.test(text)) return "roast_beef";
-  return null;
-}
+// Custom dish contract (user decision 2026-12-30, same as game side):
+// the runtime item id IS the dish id. Built-ins keep
+// stewed_chicken/roast_pork/roast_beef; a custom dish such as 宮保雞丁
+// (id dish_xxx, price 20) is its own item coexisting with 烤雞 (25).
+// Only an id-less legacy dish maps by exact built-in name -- never by
+// substring (宮保雞丁 is not stewed_chicken) and never by recipe.
+const BUILTIN_DISH_ID_BY_NAME = {"烤雞":"stewed_chicken","烤豬":"roast_pork","烤牛":"roast_beef"};
 
 export function getDishRuntimeItemId(dish) {
-  const byName=classifyRuntimeItem(dish?.name);
-  if(byName) return byName;
-  const recipeIds=[...new Set((dish?.recipe||[]).map(row=>classifyRuntimeItem(row?.ingredient)).filter(Boolean))];
-  return recipeIds.length===1?recipeIds[0]:null;
+  const id=String(dish?.id||"").trim();
+  if(id) return id;
+  return BUILTIN_DISH_ID_BY_NAME[String(dish?.name||"").trim()]||null;
 }
 
 export function createStageMenuFromGoals(goals={}, templates=DEFAULT_DISHES, reserveGoals={}) {
-  const byId=new Map(templates.map(dish=>[getDishRuntimeItemId(dish),dish]).filter(([id])=>id));
-  return RUNTIME_DISH_IDS
-    .filter(id=>Number(goals?.[id])>0||Number(reserveGoals?.[id])>0)
-    .map(id=>{
-      const template=byId.get(id)||DEFAULT_DISHES.find(dish=>getDishRuntimeItemId(dish)===id);
-      if(!template) return null;
-      return {...template,target:Math.max(0,Math.floor(Number(goals[id])||0)),reserve:Math.max(0,Math.floor(Number(reserveGoals?.[id])||0)),recipe:(template.recipe||[]).map(row=>({...row}))};
-    })
-    .filter(Boolean);
+  // Every template dish (built-in and custom alike), in template order,
+  // whose target or reserve count is set -- read by dish id.
+  const seen=new Set();
+  const menu=[];
+  for(const template of templates||[]) {
+    const id=getDishRuntimeItemId(template);
+    if(!id||seen.has(id)) continue;
+    seen.add(id);
+    const target=Math.max(0,Math.floor(Number(goals?.[id])||0));
+    const reserve=Math.max(0,Math.floor(Number(reserveGoals?.[id])||0));
+    if(target<=0&&reserve<=0) continue;
+    menu.push({...template,id,target,reserve,recipe:(template.recipe||[]).map(row=>({...row}))});
+  }
+  return menu;
 }
 
 export function mergeMenuTargetsIntoGoals(existingGoals={}, dishes=[]) {
-  const next=Object.fromEntries(Object.entries(existingGoals||{}).filter(([id])=>!RUNTIME_DISH_IDS.includes(id)));
-  for(const dish of dishes) {
+  // Drop every old dish goal (built-in ids, custom dish_* ids, and the ids
+  // of dishes currently on the menu) so stale counts never accumulate or
+  // linger; non-dish goals (killElite, herb, ...) are preserved.
+  const menuIds=new Set((dishes||[]).map(getDishRuntimeItemId).filter(Boolean));
+  const next=Object.fromEntries(Object.entries(existingGoals||{}).filter(([id])=>
+    !RUNTIME_DISH_IDS.includes(id)&&!menuIds.has(id)&&!/^dish_/.test(id)));
+  for(const dish of dishes||[]) {
     const id=getDishRuntimeItemId(dish);
-    if(id) next[id]=(next[id]||0)+Math.max(0,Math.floor(Number(dish.target)||0));
+    const target=Math.max(0,Math.floor(Number(dish.target)||0));
+    if(id&&target>0) next[id]=(next[id]||0)+target;
   }
   return next;
 }
@@ -60,19 +70,81 @@ export function calculateDeliveryStarThresholds(dishes=[], existing=[50,100,150]
     : [50,100,150];
 }
 
-export function buildDeliveryMenuConfig(dishes=[]) {
+// Price conflicts: the game stores one deliveryValue per dish id, so
+// copies of the SAME dish id cannot publish with different prices.
+// Different ids never conflict -- 宮保雞丁 (dish_xxx, 20) and 烤雞
+// (stewed_chicken, 25) coexist. List every conflicting stage/dish/price
+// so the author can find each copy, and offer one-click unify to the
+// global catalog price of that dish id.
+export function findDishPriceConflicts(stageMenus=[]) {
+  const byRuntime=new Map();
+  for(const menu of stageMenus||[]) {
+    for(const dish of menu?.dishes||[]) {
+      if((Number(dish.target)||0)+(Number(dish.reserve)||0)<=0) continue;
+      const runtimeId=getDishRuntimeItemId(dish);
+      if(!runtimeId) continue;
+      const entry={stageId:menu.stageId||"",id:runtimeId,name:dish.name,price:Math.max(0,Math.floor(Number(dish.price)||0)),target:Number(dish.target)||0,reserve:Number(dish.reserve)||0};
+      if(!byRuntime.has(runtimeId)) byRuntime.set(runtimeId,[]);
+      byRuntime.get(runtimeId).push(entry);
+    }
+  }
+  return [...byRuntime.entries()]
+    .filter(([,entries])=>new Set(entries.map(e=>e.price)).size>1)
+    .map(([runtimeId,entries])=>({runtimeId,entries}));
+}
+
+export function formatDishPriceConflicts(conflicts=[]) {
+  return (conflicts||[]).map(conflict=>
+    "同一遊戲品項（"+conflict.runtimeId+"）售價不一致：\n"+
+    conflict.entries.map(e=>"・"+(e.stageId?e.stageId+" ":"")+e.name+"："+e.price+"（出現 "+e.target+"／備用 "+e.reserve+"）").join("\n")
+  ).join("\n");
+}
+
+// Unify every copy of one dish id (global catalog definitions and all
+// stage menu copies) to that dish's global catalog price. The canonical
+// dish is identified by id (a display name is still accepted for legacy
+// callers); other dish ids are never touched. Returns the changes made.
+export function unifyDishPrices(globalDishes=[], stageMenus=[], canonicalIdOrName="") {
+  const canonical=(globalDishes||[]).find(d=>getDishRuntimeItemId(d)===canonicalIdOrName)
+    || (globalDishes||[]).find(d=>d.name===canonicalIdOrName)
+    || (stageMenus||[]).flatMap(m=>m.dishes||[]).find(d=>getDishRuntimeItemId(d)===canonicalIdOrName)
+    || (stageMenus||[]).flatMap(m=>m.dishes||[]).find(d=>d.name===canonicalIdOrName);
+  if(!canonical) return [];
+  const runtimeId=getDishRuntimeItemId(canonical);
+  if(!runtimeId) return [];
+  const price=Math.max(0,Math.floor(Number(canonical.deliveryValue??canonical.price)||0));
+  const changed=[];
+  for(const dish of globalDishes||[]) {
+    if(getDishRuntimeItemId(dish)!==runtimeId) continue;
+    if(Number(dish.deliveryValue??dish.price)!==price) {
+      changed.push({where:"全域菜色",name:dish.name,from:Number(dish.deliveryValue??dish.price)||0,to:price});
+      dish.deliveryValue=price;
+    }
+  }
+  for(const menu of stageMenus||[]) {
+    for(const dish of menu?.dishes||[]) {
+      if(getDishRuntimeItemId(dish)!==runtimeId) continue;
+      if(Number(dish.price)!==price) {
+        changed.push({where:menu.stageId||"",name:dish.name,from:Number(dish.price)||0,to:price});
+        dish.price=price;
+      }
+    }
+  }
+  return changed;
+}
+
+export function buildDeliveryMenuConfig(dishes=[], stageLabel="") {
   const active=dishes.filter(dish=>(Number(dish.target)||0)+(Number(dish.reserve)||0)>0);
   const unsupported=active.filter(dish=>!getDishRuntimeItemId(dish));
-  if(unsupported.length) throw new Error("以下菜色尚未對應遊戲內建品項："+unsupported.map(dish=>dish.name).join("、")+"。請先使用烤雞、烤豬或烤牛配方／名稱。");
+  if(unsupported.length) throw new Error("以下菜色沒有對應的遊戲品項 id："+unsupported.map(dish=>dish.name).join("、")+"。請在全域菜色定義中建立菜色（自訂菜色會取得 dish_ 開頭的 id），或使用烤雞、烤豬、烤牛。");
+  const conflicts=findDishPriceConflicts([{stageId:stageLabel,dishes}]);
+  if(conflicts.length) throw new Error(formatDishPriceConflicts(conflicts)+"\n請統一售價後再發布（發布時可一鍵統一）。");
   const deliveryValues={};
   const menuGoals={};
   const reserveGoals={};
   for(const dish of active) {
     const id=getDishRuntimeItemId(dish);
     const price=Math.max(0,Math.floor(Number(dish.price)||0));
-    if(Object.prototype.hasOwnProperty.call(deliveryValues,id)&&deliveryValues[id]!==price) {
-      throw new Error("同一遊戲品項不可設定不同售價："+dish.name+"。請統一售價後再發布。");
-    }
     deliveryValues[id]=price;
     menuGoals[id]=(menuGoals[id]||0)+Math.max(0,Math.floor(Number(dish.target)||0));
     reserveGoals[id]=(reserveGoals[id]||0)+Math.max(0,Math.floor(Number(dish.reserve)||0));
