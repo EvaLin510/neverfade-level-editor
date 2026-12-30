@@ -557,6 +557,33 @@ export function exportLadders(objects=[], fallbackBottomY=360) {
   });
 }
 
+// Moving platforms publish as layout.movingPlatforms[] (game-side contract):
+// id, x/y/w/h (A point, top-left), endX/endY (B point, top-left), speed
+// (px/s), dwell (seconds), moveMode (pingpong|loop|oneway), label.
+// Coordinates use the same top-left convention as platforms, so reloading a
+// published map restores A/B exactly. publishedId (set on reload) keeps the
+// exported id stable across publish/reload cycles; the caller only writes
+// the movingPlatforms key when this list is non-empty.
+export const MOVING_PLATFORM_MODES = new Set(["pingpong", "loop", "oneway"]);
+
+export function exportMovingPlatforms(objects = []) {
+  return (objects || []).filter(o => o.type === "movingPlatform").map(o => {
+    const x = Math.round(Number(o.x) || 0), y = Math.round(Number(o.y) || 0);
+    const speed = Number(o.speed), dwell = Number(o.dwell);
+    return {
+      id: o.publishedId ? String(o.publishedId) : "editor_moving_platform_" + o.id,
+      x, y,
+      w: Math.round(Number(o.w) || 0), h: Math.round(Number(o.h) || 0),
+      endX: Number.isFinite(Number(o.endX)) && o.endX != null ? Math.round(Number(o.endX)) : x + 240,
+      endY: Number.isFinite(Number(o.endY)) && o.endY != null ? Math.round(Number(o.endY)) : y,
+      speed: Number.isFinite(speed) && speed > 0 ? speed : 80,
+      dwell: Number.isFinite(dwell) && dwell >= 0 ? dwell : 1,
+      moveMode: MOVING_PLATFORM_MODES.has(o.moveMode) ? o.moveMode : "pingpong",
+      label: String(o.label || "移動地面"),
+    };
+  });
+}
+
 // Monster activity ranges must carry their surface: exporting only
 // minX/maxX lost the platform, so reloading a published map put every
 // range back on the ground (y=328) and the game spawned them randomly
@@ -594,6 +621,10 @@ export function publishedMapObjects(doc) {
   let nid = 1;
   const add = o => objs.push({ id: nid++, ...o });
   (L.platforms || []).forEach(pl => add({ type: 'platform', x: pl.x, y: pl.y, w: pl.w, h: pl.h, label: pl.id === 'ground' ? '主地面' : '固定地面' }));
+  (L.movingPlatforms || []).forEach(mp => add({ type: 'movingPlatform', x: mp.x, y: mp.y, w: mp.w, h: mp.h,
+    endX: mp.endX ?? mp.x, endY: mp.endY ?? mp.y, speed: mp.speed ?? 80, dwell: mp.dwell ?? 1,
+    moveMode: mp.moveMode || 'pingpong', label: mp.label || '移動地面',
+    ...(mp.id ? { publishedId: String(mp.id) } : {}) }));
   (L.ladders || []).forEach(la => add({ type: 'ladder', x: la.x, y: la.y, w: la.w, h: la.h, label: '梯子' }));
   (L.nodeSpots || []).forEach(n => add({ type: 'resource', x: n.x - 24, y: n.y - 24, w: 48, h: 48, label: '資源點', nodeTypeId: n.resourceTypeId || '__random__' }));
   (L.enemyRanges || []).forEach(r => add(publishedRangeObject(r)));
