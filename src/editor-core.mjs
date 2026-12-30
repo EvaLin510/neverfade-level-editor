@@ -629,6 +629,36 @@ export function selectChangedMaps(candidates = [], publishedByPath = {}) {
   });
 }
 
+const PUBLISHED_SECTION_NAMES = {
+  platforms: "固定地面", movingPlatforms: "移動平台", nodeSpots: "採集點", props: "設施", enemyRanges: "怪物範圍",
+  ladders: "梯子", deliveryBox: "交付台", playerSpawn: "玩家出生點", processingStations: "加工台", objects: "營地物件"
+};
+
+// Rules every published map must meet: exactly one ground at the locked height
+// or above, and nothing below its bottom edge. Checked before publishing and again in CI, so both agree.
+// Returns readable problems; an empty list means the map can be published.
+export function publishedMapProblems(document) {
+  const grounds = [], items = [];
+  (function walk(value, section) {
+    if (Array.isArray(value)) return value.forEach(entry => walk(entry, section));
+    if (!value || typeof value !== "object") return;
+    if (typeof value.y === "number") {
+      if (value.id === "ground") grounds.push(value);
+      items.push({ section, id: value.id, x: value.x, bottom: value.y + (typeof value.h === "number" ? value.h : 0) });
+    }
+    for (const [key, child] of Object.entries(value)) walk(child, PUBLISHED_SECTION_NAMES[key] || section);
+  })(document, "物件");
+  if (grounds.length !== 1) return ["主地面必須剛好一塊，目前有 " + grounds.length + " 塊"];
+  const [ground] = grounds;
+  if (!(ground.y > 0 && ground.h > 0)) return ["主地面的位置或高度不正確（Y=" + ground.y + "，高=" + ground.h + "）"];
+  // Stage export names the lowest platform "ground", so a platform dropped
+  // below the locked main ground would silently replace it.
+  if (ground.y > GROUND_LOCKED_Y) return ["有固定地面（X=" + Math.round(ground.x) + "，Y=" + ground.y + "）放在主地面下方，匯出時會被誤當成主地面"];
+  const bottom = ground.y + ground.h;
+  return items.filter(item => item.bottom > bottom).map(item =>
+    item.section + (item.id ? " " + item.id : "") + "（X=" + Math.round(item.x) + "）低於地面底部 " + Math.ceil(item.bottom - bottom) + "px");
+}
+
 export function summarizePublishResults(results = []) {
   const ok = results.filter(r => r.ok);
   const failed = results.filter(r => !r.ok);

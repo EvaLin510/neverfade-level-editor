@@ -25,3 +25,5 @@ jobs:
           node-version: 22
       - name: Test editor core and publishing contracts
         run: node --test tests/*.test.mjs
+      - name: Check published map data
+        run: node --test tests/published/*.test.mjs
