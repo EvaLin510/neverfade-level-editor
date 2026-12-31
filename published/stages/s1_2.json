@@ -4,6 +4,7 @@
   "mapId": "s1_2",
   "kind": "stage",
   "layout": {
+    "background": "volcano",
     "platforms": [
       {
         "id": "ground",
@@ -13,44 +14,44 @@
         "h": 50
       },
       {
-        "id": "editor_platform_2",
+        "id": "editor_platform_59",
         "x": 1032,
         "y": 328,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_3",
+        "id": "editor_platform_60",
         "x": 496,
         "y": 270,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_4",
+        "id": "editor_platform_61",
         "x": 89,
         "y": 270,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_5",
+        "id": "editor_platform_62",
         "x": 825,
         "y": 268,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_6",
+        "id": "editor_platform_63",
         "x": 1047,
         "y": 208,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_7",
+        "id": "editor_platform_64",
         "x": 453,
-        "y": 150,
+        "y": 180,
         "w": 191,
         "h": 14
       }
@@ -96,7 +97,7 @@
       },
       {
         "x": 616,
-        "y": 126,
+        "y": 156,
         "resourceTypeId": "berry"
       },
       {
@@ -116,7 +117,7 @@
       },
       {
         "x": 487,
-        "y": 126,
+        "y": 156,
         "resourceTypeId": "herb"
       },
       {
@@ -131,7 +132,7 @@
       },
       {
         "x": 555,
-        "y": 126,
+        "y": 156,
         "resourceTypeId": "herb"
       },
       {
@@ -142,9 +143,9 @@
     ],
     "props": [
       {
-        "id": "long_table_36",
+        "id": "long_table_93",
         "type": "table",
-        "x": 744,
+        "x": 715,
         "y": 360,
         "width": 108,
         "slots": 4,
@@ -152,7 +153,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_37",
+        "id": "trash_can_94",
         "type": "trash",
         "x": 963,
         "y": 360,
@@ -192,21 +193,21 @@
         "minX": 494,
         "maxX": 634,
         "y": 270,
-        "platformId": "editor_platform_3",
+        "platformId": "editor_platform_60",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 823,
         "maxX": 978,
         "y": 268,
-        "platformId": "editor_platform_5",
+        "platformId": "editor_platform_62",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 1046,
         "maxX": 1150,
         "y": 208,
-        "platformId": "editor_platform_6",
+        "platformId": "editor_platform_63",
         "monsterTypeId": "__random__"
       },
       {
@@ -220,14 +221,14 @@
         "minX": 91,
         "maxX": 251,
         "y": 270,
-        "platformId": "editor_platform_4",
+        "platformId": "editor_platform_61",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 452,
         "maxX": 644,
-        "y": 150,
-        "platformId": "editor_platform_7",
+        "y": 180,
+        "platformId": "editor_platform_64",
         "monsterTypeId": "__random__"
       },
       {
@@ -240,28 +241,28 @@
     ],
     "ladders": [
       {
-        "id": "10",
+        "id": "67",
         "x": 98,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "11",
+        "id": "68",
         "x": 907,
         "y": 268,
         "w": 28,
         "h": 92
       },
       {
-        "id": "12",
-        "x": 611,
-        "y": 270,
+        "id": "69",
+        "x": 792,
+        "y": 360,
         "w": 28,
-        "h": 90
+        "h": 8
       },
       {
-        "id": "13",
+        "id": "70",
         "x": 1035,
         "y": 328,
         "w": 28,
@@ -269,8 +270,8 @@
       }
     ],
     "deliveryBox": {
-      "x": 1080,
-      "y": 328,
+      "x": 434,
+      "y": 360,
       "interactionRadius": 58
     },
     "playerSpawn": {
@@ -281,7 +282,7 @@
   "processingStations": [
     {
       "id": "station_1",
-      "x": 467,
+      "x": 392,
       "y": 360,
       "interactionRadius": 58
     }
@@ -318,7 +319,7 @@
     "processingStations": [
       {
         "id": "station_1",
-        "x": 467,
+        "x": 392,
         "y": 360,
         "interactionRadius": 58
       }
