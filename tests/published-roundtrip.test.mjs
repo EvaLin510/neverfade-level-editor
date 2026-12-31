@@ -50,3 +50,8 @@ test("repeated publish/reload round trips do not move the long table", () => {
   }
   assert.equal(center, 812);
 });
+
+test("a four-player-only station keeps its mark when a published map is loaded", () => {
+  const stations = publishedMapObjects({ processingStations: [{ id: "station_1", x: 467, y: 360 }, { id: "station_2", x: 597, y: 360, minPartySize: 4 }] });
+  assert.deepEqual(stations.map(o => o.fourPlayerOnly), [undefined, true]);
+});

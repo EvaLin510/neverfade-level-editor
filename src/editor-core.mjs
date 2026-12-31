@@ -560,6 +560,8 @@ export function publishedMapProblems(document) {
   // Stage export names the lowest platform "ground", so a platform dropped
   // below the locked main ground would silently replace it.
   if (ground.y > GROUND_LOCKED_Y) return ["有固定地面（X=" + Math.round(ground.x) + "，Y=" + ground.y + "）放在主地面下方，匯出時會被誤當成主地面"];
+  const stations = document.processingStations || [];
+  if (stations.length && stations.every(station => Number(station.minPartySize) > 1)) return ["加工台全部勾選了「只在四人時出現」，1～3 人會沒有加工台；請至少留一座不勾選"];
   const bottom = ground.y + ground.h;
   return items.filter(item => item.bottom > bottom).map(item =>
     item.section + (item.id ? " " + item.id : "") + "（X=" + Math.round(item.x) + "）低於地面底部 " + Math.ceil(item.bottom - bottom) + "px");
@@ -778,7 +780,7 @@ export function publishedMapObjects(doc) {
     if (pr.type === 'table') { const w = pr.width || 128; add({ type: 'longtable', x: pr.x - w / 2, y: pr.y - 48, w, h: 48, label: '長桌' }); }
     if (pr.type === 'trash') add({ type: 'trash', x: pr.x, y: pr.y - 48, w: 48, h: 48, label: '垃圾桶' });
   });
-  (doc?.processingStations || L.processingStations || []).forEach(st => add({ type: 'processing', x: st.x - 32, y: st.y - 48, w: 64, h: 48, label: '加工台' }));
+  (doc?.processingStations || L.processingStations || []).forEach(st => add({ type: 'processing', x: st.x - 32, y: st.y - 48, w: 64, h: 48, label: '加工台', ...(Number(st.minPartySize) === 4 ? { fourPlayerOnly: true } : {}) }));
   if (L.deliveryBox) add({ type: 'delivery', x: L.deliveryBox.x - 32, y: L.deliveryBox.y - 48, w: 64, h: 48, label: '交付台' });
   if (L.playerSpawn) add({ type: 'spawn', x: L.playerSpawn.x - 16, y: L.playerSpawn.y - 32, w: 32, h: 32, label: '玩家出生點' });
   (L.objects || []).forEach(o => add({ ...o }));

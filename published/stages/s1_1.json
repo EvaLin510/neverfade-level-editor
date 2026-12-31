@@ -285,6 +285,13 @@
       "x": 467,
       "y": 360,
       "interactionRadius": 58
+    },
+    {
+      "id": "station_2",
+      "x": 597,
+      "y": 360,
+      "interactionRadius": 58,
+      "minPartySize": 4
     }
   ],
   "stageConfig": {
@@ -322,6 +329,13 @@
         "x": 467,
         "y": 360,
         "interactionRadius": 58
+      },
+      {
+        "id": "station_2",
+        "x": 597,
+        "y": 360,
+        "interactionRadius": 58,
+        "minPartySize": 4
       }
     ],
     "deliveryStarThresholds": [

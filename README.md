@@ -26,6 +26,10 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 - Right panel: **選取物件**, **本關設定** and **菜單與星級** (this stage).
 - Header: **關卡操作** (copy/paste a stage, new draft, clear), then **載入線上版本**, **線上自動發布此關卡** and **線上自動發布全部關卡** (each map is checked before it is sent). There is no local import or export.
 
+## Processing stations
+
+Select a station and tick **只在四人時出現** in **選取物件** to show it only in four-player games. It is saved as `minPartySize: 4`; every stage needs at least one station without it.
+
 ## Backgrounds
 
 **本關設定 → 背景** chooses the picture behind the camp or the selected stage. It is saved as `layout.background` in the published map; an empty choice means the game default (forest in camp, plain night sky in a stage). Terrain and objects are unaffected.

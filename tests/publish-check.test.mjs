@@ -34,3 +34,9 @@ test("both publish buttons check before anything is sent", () => {
   assert.ok(all.indexOf("publishedMapProblems(") > 0 && all.indexOf("publishedMapProblems(") < all.indexOf("postPublishDocument("));
   assert.match(summarizePublishResults([{ label: "s1_1", ok: true }, { label: "s1_3", ok: false, error: "未送出" }]), /失敗：s1_3（未送出）/);
 });
+
+test("a map whose stations are all four-player-only cannot be published", () => {
+  const four = { id: "station_1", x: 467, y: 360, minPartySize: 4 }, normal = { id: "station_2", x: 597, y: 360 };
+  assert.match(publishedMapProblems(map({}, { processingStations: [four] }))[0], /至少留一座/);
+  assert.deepEqual(publishedMapProblems(map({}, { processingStations: [four, normal] })), []);
+});
