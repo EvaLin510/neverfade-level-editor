@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { effectiveBackground, backgroundChoices, createStageClipboard, applyStageClipboard } from "../src/editor-core.mjs";
+import { effectiveBackground, backgroundChoices, publishedBackground, createStageClipboard, applyStageClipboard } from "../src/editor-core.mjs";
 
 const read = file => fs.readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const catalog = JSON.parse(read("published/backgrounds/index.json")).backgrounds;
@@ -30,6 +30,13 @@ test("camp shows the forest until another is chosen; a stage starts with the pla
   assert.ok(backgroundChoices(catalog, true).every(b => b.id));
 });
 
+test("a draft naming a picture that was removed cannot publish it and stop the game build", () => {
+  assert.deepEqual(publishedBackground("city", catalog), { background: "city" });
+  assert.deepEqual(publishedBackground("gone", catalog), {});
+  assert.deepEqual(publishedBackground("", catalog), {});
+  assert.deepEqual(publishedBackground("city", []), { background: "city" });
+});
+
 test("copying a whole stage carries its background", () => {
   const source = { stage: { id: "s1_1", name: "a", background: "desert" }, objects: [] };
   assert.equal(applyStageClipboard(createStageClipboard(source), { stage: { id: "s1_2", name: "b" } }).stage.background, "desert");
@@ -41,6 +48,6 @@ test("the choice is saved, restored and published everywhere the map size is", (
   const restored = html.split("mapBackground=").length - 1;
   // declaration, undo, paste, draft, preset switch, new draft, online load, picker
   assert.equal(restored, 8);
-  assert.equal(html.split("...(mapBackground?{background:mapBackground}:{})").length - 1, 2, "camp and stage export");
+  assert.equal(html.split("...publishedBackground(mapBackground,backgroundCatalog)").length - 1, 2, "camp and stage export");
   assert.equal(html.split("layout?.background||''").length - 1, 3, "camp, stages and the online load button");
 });

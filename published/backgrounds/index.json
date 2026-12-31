@@ -6,14 +6,6 @@
       "name": "森林"
     },
     {
-      "id": "village",
-      "name": "黃昏村莊"
-    },
-    {
-      "id": "cave",
-      "name": "地洞"
-    },
-    {
       "id": "city",
       "name": "城市"
     },
@@ -22,28 +14,24 @@
       "name": "鄉村"
     },
     {
-      "id": "island",
-      "name": "海島"
+      "id": "volcano",
+      "name": "熱帶火山"
     },
     {
       "id": "desert",
       "name": "沙漠"
     },
     {
-      "id": "wasteland",
-      "name": "末日"
-    },
-    {
       "id": "snow",
       "name": "雪山"
     },
     {
-      "id": "sakura",
-      "name": "櫻花"
+      "id": "ruins",
+      "name": "水晶遺跡"
     },
     {
-      "id": "undersea",
-      "name": "海底"
+      "id": "alien",
+      "name": "外星"
     }
   ]
 }

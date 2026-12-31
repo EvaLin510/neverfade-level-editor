@@ -796,6 +796,13 @@ export function effectiveBackground(id, isCamp, catalog) {
   if (id && known(id)) return id;
   return isCamp && known(DEFAULT_CAMP_BACKGROUND) ? DEFAULT_CAMP_BACKGROUND : "";
 }
+// A draft can still name a picture that was taken out of the list. The game build
+// stops on an unknown one, so it is left out of the published map. With no list
+// loaded nothing can be judged, and the saved choice goes through unchanged.
+export function publishedBackground(id, catalog) {
+  if (!id || (catalog?.length && !catalog.some(b => b.id === id))) return {};
+  return { background: id };
+}
 export function backgroundChoices(catalog, isCamp) {
   return isCamp ? [...(catalog || [])] : [{ id: "", name: "原本夜空" }, ...(catalog || [])];
 }
