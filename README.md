@@ -26,6 +26,12 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 - Right panel: **選取物件**, **本關設定** and **菜單與星級** (this stage).
 - Header: **關卡操作** (copy/paste a stage, new draft, clear), then **載入線上版本**, **線上自動發布此關卡** and **線上自動發布全部關卡** (each map is checked before it is sent). There is no local import or export.
 
+## Backgrounds
+
+**本關設定 → 背景** chooses the picture behind the camp or the selected stage. It is saved as `layout.background` in the published map; an empty choice means the game default (forest in camp, plain night sky in a stage). Terrain and objects are unaffected.
+
+Pictures live beside the maps in `published/backgrounds/`: one PNG per entry of `index.json` (`id` = file name, `name` = label in the editor). To add one, drop in a low-resolution pixel-art PNG (about 160×68 to 320×136, a few flat colours, under 12 KB) and list it in `index.json`. The game build imports the whole folder.
+
 ## Map object layers
 
 Use the layer controls above the canvas to independently show or hide five object groups:

@@ -14,3 +14,13 @@ test("all published maps have one authored ground and nothing below its bottom",
   const problems = files.flatMap(file => publishedMapProblems(read(file)).map(problem => file + "：" + problem));
   assert.deepEqual(problems, []);
 });
+
+test("every published background exists in the background list", () => {
+  const read = file => JSON.parse(fs.readFileSync(new URL("../../published/" + file, import.meta.url), "utf8"));
+  const ids = new Set(read("backgrounds/index.json").backgrounds.map(b => b.id));
+  const maps = ["camp.json", ...fs.readdirSync(new URL("../../published/stages/", import.meta.url)).map(f => "stages/" + f)];
+  for (const file of maps) {
+    const { background } = read(file).layout;
+    if (background != null) assert.ok(ids.has(background), file + ": " + background);
+  }
+});

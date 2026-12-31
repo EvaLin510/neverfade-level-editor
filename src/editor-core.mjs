@@ -784,3 +784,18 @@ export function publishedMapObjects(doc) {
   (L.objects || []).forEach(o => add({ ...o }));
   return objs;
 }
+
+// ---- Scene backgrounds (layout.background) ----
+// The game shows the top 410px of a map and draws the picture behind it.
+// Camp without a choice uses the forest; a stage without one keeps the plain
+// night sky. Same rule as src/render/scene-background.mjs in the game repo.
+export const GAME_VIEW_HEIGHT = 410;
+export const DEFAULT_CAMP_BACKGROUND = "forest";
+export function effectiveBackground(id, isCamp, catalog) {
+  const known = value => (catalog || []).some(b => b.id === value);
+  if (id && known(id)) return id;
+  return isCamp && known(DEFAULT_CAMP_BACKGROUND) ? DEFAULT_CAMP_BACKGROUND : "";
+}
+export function backgroundChoices(catalog, isCamp) {
+  return isCamp ? [...(catalog || [])] : [{ id: "", name: "原本夜空" }, ...(catalog || [])];
+}

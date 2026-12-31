@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "backgrounds": [
+    {
+      "id": "forest",
+      "name": "森林"
+    },
+    {
+      "id": "village",
+      "name": "黃昏村莊"
+    },
+    {
+      "id": "cave",
+      "name": "地洞"
+    },
+    {
+      "id": "city",
+      "name": "城市"
+    },
+    {
+      "id": "countryside",
+      "name": "鄉村"
+    },
+    {
+      "id": "island",
+      "name": "海島"
+    },
+    {
+      "id": "desert",
+      "name": "沙漠"
+    },
+    {
+      "id": "wasteland",
+      "name": "末日"
+    },
+    {
+      "id": "snow",
+      "name": "雪山"
+    },
+    {
+      "id": "sakura",
+      "name": "櫻花"
+    },
+    {
+      "id": "undersea",
+      "name": "海底"
+    }
+  ]
+}
