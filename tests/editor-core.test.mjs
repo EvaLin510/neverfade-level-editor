@@ -18,8 +18,7 @@ import {
   JUMP_GUIDE_STEP_MULTIPLIER,
   getJumpGuideBaseY,
   getJumpGuideLines,
-  snapYToJumpGuide,
-  createZipArchive
+  snapYToJumpGuide
 } from "../src/editor-core.mjs";
 
 test("a delivery stage menu starts from that stage's exact objective counts",()=>{
@@ -234,36 +233,15 @@ test("the editor exposes selected-part duplication and configurable jump guides"
 });
 
 
-test("ZIP archive builder writes UTF-8 paths, file data, and a valid end record",()=>{
-  const archive=createZipArchive([
-    {name:"published/camp.json",content:'{"mapId":"camp"}'},
-    {name:"published/stages/s1_1.json",content:'{"mapId":"s1_1"}'}
-  ]);
-  const view=new DataView(archive.buffer,archive.byteOffset,archive.byteLength);
-  assert.equal(view.getUint32(0,true),0x04034b50);
-  assert.equal(view.getUint32(archive.length-22,true),0x06054b50);
-  assert.equal(view.getUint16(archive.length-12,true),2);
-  const decoded=new TextDecoder().decode(archive);
-  assert.ok(decoded.includes("published/camp.json"));
-  assert.ok(decoded.includes("published/stages/s1_1.json"));
-  assert.ok(decoded.includes('{"mapId":"camp"}'));
-  assert.throws(()=>createZipArchive([{name:"../unsafe.json",content:"x"}]),/路徑不合法/);
-  assert.throws(()=>createZipArchive([{name:"same.json",content:"a"},{name:"same.json",content:"b"}]),/路徑重複/);
-});
-
-test("editor exposes a batch export that packages camp, all official stages, and a manifest",()=>{
+test("maps go online straight from the header; no local upload or download path",()=>{
   const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
-  const world=JSON.parse(fs.readFileSync(new URL("../data/default-world.json",import.meta.url),"utf8"));
-  assert.equal(world.stages.length,20);
-  assert.match(html,/id="batchExportBtn"/);
-  assert.match(html,/function collectAllPublishedMaps\(\)/);
-  assert.match(html,/activatePreset\("camp:camp"\)/);
-  assert.match(html,/for\(const stage of defaultWorld\.stages\)/);
-  assert.match(html,/manifest\.maps\.stages\[stage\.id\]=result\.path/);
-  assert.match(html,/createZipArchive\(files\)/);
+  const header=html.slice(html.indexOf("<header>"),html.indexOf("</header>"));
+  const online=header.slice(header.indexOf('<div class="online"'));
+  for(const label of ["載入線上版本","線上自動發布此關卡","線上自動發布全部關卡"])assert.ok(online.includes(">"+label+"</button>"),label);
+  assert.ok(!online.includes("<details"),"online buttons are not hidden in a menu");
+  assert.doesNotMatch(html,/type="file"|\.download=|createObjectURL|importBtn|exportBtn|batchExport/i);
   assert.match(html,/finally\{\s*activatePreset\(originalPreset\)/);
 });
-
 
 test("editor provides five independent object-layer visibility controls without changing map data",()=>{
   const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
@@ -455,12 +433,10 @@ test("resource inspector exposes random and disabled collection modes",()=>{
  assert.match(html,/關閉採集點（保留位置、不產出）/);
  assert.match(html,/o\.nodeTypeId=\$\('objNodeType'\)\.value/);
 });
-test("right inspector uses collapsible sections and batch export explains the repository destination",()=>{
+test("right inspector uses collapsible sections",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
  assert.match(html,/data-pane="object"[^>]*><h3>選取物件/);
  assert.match(html,/<details class="section"><summary><h3>採集點種類/);
- assert.match(html,/將裡面的 <code>published\/<\/code> 資料夾整個上傳到/);
- assert.match(html,/neverfade-level-editor\//);
 });
 
 test("published resource spawn spots retain the selected resource mode",()=>{
