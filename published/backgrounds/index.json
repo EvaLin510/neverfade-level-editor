@@ -44,6 +44,14 @@
     {
       "id": "wasteland",
       "name": "末日"
+    },
+    {
+      "id": "pyramid",
+      "name": "埃及金字塔"
+    },
+    {
+      "id": "cave",
+      "name": "地洞"
     }
   ]
 }
