@@ -556,28 +556,14 @@
           "meatYield": 1,
           "drops": [
             {
-              "item": "leather",
-              "itemName": "獸皮",
-              "rate": 0
-            },
-            {
               "item": "meat",
               "itemName": "獸肉",
-              "rate": 1
-            },
-            {
-              "item": "scroll",
-              "itemName": "殘卷",
-              "rate": 0.225
-            },
-            {
-              "item": "crystal",
-              "itemName": "魔晶",
-              "rate": 0.85
+              "rate": 1,
+              "quantity": 5
             }
           ],
           "color": "#7b6ab1",
-          "size": 32
+          "size": 64
         },
         {
           "id": "mob_2a",
