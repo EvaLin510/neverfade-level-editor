@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
   createStageMenuFromGoals,
-  analyzeIngredientAvailability,
   monsterDisplayName,
   mergeMenuTargetsIntoGoals,
   calculateDeliveryStarThresholds,
@@ -268,10 +267,8 @@ test("editor module parses at startup and keeps selected parts visibly highlight
   const end=html.indexOf('</script>',start);
   assert.ok(start>=0&&end>start,"module script exists");
   const moduleSource=html.slice(start+'<script type="module">'.length,end);
-  const importStart=moduleSource.indexOf('import {');
-  const importEnd=moduleSource.indexOf(';',importStart);
-  assert.ok(importStart>=0&&importEnd>importStart,"module import exists");
-  const script=(moduleSource.slice(0,importStart)+moduleSource.slice(importEnd+1)).replace(/import\.meta\.url/g,'"https://example.invalid/"');
+  assert.match(moduleSource,/^import \{/m,"module import exists");
+  const script=moduleSource.replace(/^import \{[^;]*;/gm,'').replace(/import\.meta\.url/g,'"https://example.invalid/"');
   assert.doesNotThrow(()=>new Function(script),"editor module must parse before initialization");
   assert.match(html,/if\(o\.id===selected\)el\.classList\.add\('selected'\)/);
   assert.match(html,/\.item\.selected\{outline:3px solid #ff3b30/);
@@ -303,44 +300,6 @@ test("ladders align their top edge with the platform surface and extend downward
   assert.equal(snapped.y+snapped.h,348,"ladder extends below the platform for a player to jump onto");
   const normalized=normalizeObjectsToLand([land,ladder]);
   assert.equal(normalized.objects[1].y,220,"normalization must preserve top-aligned ladder placement");
-});
-
-test("ingredient availability reports missing and estimated shortage sources",()=>{
- const catalog={ingredients:[{id:"cabbage",name:"高麗菜"},{id:"meat",name:"肉片"}],collection:{nodeTypes:[{id:"farm",name:"菜田",outputs:[{ingredient:"cabbage",qty:2}],harvestsPerNode:2}]},monsters:[{id:"boar",name:"野豬",meatYield:1,drops:[{item:"meat",rate:.1}]}]};
- const dishes=[{name:"火鍋",target:2,reserve:1,recipe:[{ingredient:"cabbage",qty:3},{ingredient:"meat",qty:2}]}];
- const result=analyzeIngredientAvailability(dishes,{nodes:{farm:1},enemies:[{id:"boar",count:2}]},catalog);
- assert.equal(result.rows.find(x=>x.id==="cabbage").expected,4);
- assert.equal(result.rows.find(x=>x.id==="meat").status,"possible-shortage");assert.equal(result.rows.find(x=>x.id==="meat").expected,2);
- assert.deepEqual(result.missing.map(x=>x.id),[]);
-});
-
-test("monster meat is counted from guaranteed meatYield, not its random drop rate",()=>{
- const catalog={ingredients:[{id:"meat",name:"獸肉"}],collection:{nodeTypes:[]},monsters:[{id:"boar",meatYield:1,drops:[{item:"meat",rate:.042}]}]};
- const result=analyzeIngredientAvailability([{name:"肉湯",target:1,recipe:[{ingredient:"meat",qty:1}]}],{enemies:[{id:"boar",count:3}]},catalog);
- assert.equal(result.rows[0].expected,3);assert.equal(result.rows[0].status,"sufficient");
-});
-test("respawning node sources are not falsely marked as shortage without a harvest estimate",()=>{
- const catalog={ingredients:[{id:"greens",name:"青菜"}],collection:{nodeTypes:[{id:"greens",name:"菜田",outputs:[{ingredient:"greens",qty:1}],harvestsPerNode:0}]},monsters:[]};
- const result=analyzeIngredientAvailability([{name:"火鍋",target:10,recipe:[{ingredient:"greens",qty:3}]}],{nodes:{greens:2}},catalog);
- assert.equal(result.rows[0].status,"source-only");
-});
-
-test("monster supply estimate includes scheduled respawn waves across stage duration",()=>{
- const catalog={ingredients:[{id:"meat",name:"獸肉"}],collection:{nodeTypes:[]},monsters:[{id:"boar",meatYield:1,drops:[{item:"meat",rate:.042}]}]};
- const result=analyzeIngredientAvailability([{name:"肉湯",target:20,recipe:[{ingredient:"meat",qty:1}]}],{timeSec:480,enemyWaveIntervalSec:90,enemies:[{id:"boar",count:4}]},catalog);
- assert.equal(result.rows[0].expected,24);
- assert.equal(result.rows[0].status,"sufficient");
-});
-
-test("stage one menu has an enabled source for every required ingredient",()=>{
- const catalog=JSON.parse(fs.readFileSync(new URL("../data/game-content.json",import.meta.url),"utf8"));
- const world=JSON.parse(fs.readFileSync(new URL("../data/default-world.json",import.meta.url),"utf8"));
- const stage=world.stages.find(x=>x.id==="s1_1");
- const dishes=catalog.dishes.filter(d=>Number(stage.goals[d.id])>0).map(d=>({...d,target:stage.goals[d.id],reserve:0,recipe:d.recipe.map(r=>({ingredient:r.ingredient,qty:r.qty}))}));
- const result=analyzeIngredientAvailability(dishes,stage,catalog);
- assert.deepEqual(result.missing.map(x=>x.id),[]);
- assert.equal(result.rows.find(x=>x.id==="meat").expected,24);
- assert.equal(result.rows.find(x=>x.id==="berry").expected,36);
 });
 
 test("editable catalogs contain all official monsters and valid item references",()=>{

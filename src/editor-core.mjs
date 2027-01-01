@@ -1,13 +1,3 @@
-
-export function analyzeIngredientAvailability(dishes=[],stageMeta={},catalog={}) {
- const ingredients=catalog.ingredients||[],nodes=catalog.collection?.nodeTypes||[],monsters=catalog.monsters||[],activeMonsters=(stageMeta.enemies||[]).filter(x=>Number(x.count)>0),waveInterval=Math.max(0,Number(stageMeta.enemyWaveIntervalSec)||0),waveCount=waveInterval>0?1+Math.floor(Math.max(0,(Number(stageMeta.timeSec)||480)-1)/waveInterval):1,needs=new Map();
- for(const dish of dishes||[]){const servings=Math.max(0,Number(dish.target)||0)+Math.max(0,Number(dish.reserve)||0);if(!servings)continue;for(const row of dish.recipe||[]){const found=ingredients.find(x=>x.id===row.ingredient||x.name===row.ingredient),id=found?.id||String(row.ingredient||"");if(!id)continue;const v=needs.get(id)||{id,name:found?.name||row.ingredient,required:0,sources:[],expected:0};v.required+=Math.max(0,Number(row.qty)||0)*servings;needs.set(id,v)}}
- const rows=[...needs.values()].map(v=>{for(const node of nodes){const configured=Number(stageMeta.nodes?.[node.id]??stageMeta.nodes?.[node.outputs?.[0]?.ingredient])||0;if(configured<=0)continue;for(const output of node.outputs||[]){if(output.ingredient!==v.id)continue;const configuredHarvests=Math.max(0,Number(node.harvestsPerNode)||0),respawn=Math.max(0,Number(stageMeta.nodeRespawnSec)||0),duration=Math.max(0,Number(stageMeta.timeSec)||480),harvests=configuredHarvests>0?configuredHarvests:respawn>0?1+Math.floor(Math.max(0,duration-1)/respawn):0,expected=harvests>0?configured*Math.max(0,Number(output.qty)||0)*harvests:null;if(expected!==null)v.expected+=expected;v.sources.push({type:"採集點",name:node.name,count:configured,expected,repeatable:harvests===0})}}
- for(const entry of activeMonsters){const monster=monsters.find(x=>x.id===entry.id);if(!monster)continue;for(const drop of monster.drops||[]){if(drop.item!==v.id)continue;const guaranteed=drop.item==="meat",expected=Number(entry.count||0)*waveCount*(guaranteed?Math.max(0,Number(monster.meatYield)||0):Math.max(0,Number(drop.rate)||0));v.expected+=expected;v.sources.push({type:"怪物",name:monsterDisplayName(monster,monsters),count:Number(entry.count)||0,rate:guaranteed?null:Number(drop.rate)||0,expected,guaranteed,waveCount})}}
- v.available=v.sources.length>0;const quantified=v.sources.some(s=>s.expected!==null);v.sufficient=quantified&&v.expected>=v.required;v.status=!v.available?"missing":!quantified?"source-only":v.sufficient?"sufficient":"possible-shortage";return v});
- return {rows,missing:rows.filter(x=>x.status==="missing"),shortages:rows.filter(x=>x.status==="possible-shortage"),sufficient:rows.filter(x=>x.status==="sufficient")};
-}
-
 export const DEFAULT_INGREDIENTS = ["果實","草藥","礦石","獸肉","獸皮","魔晶","殘卷"];
 export const DEFAULT_DISHES = [
   {id:"stewed_chicken",name:"烤雞",price:25,target:4,reserve:0,recipe:[{ingredient:"草藥",qty:1},{ingredient:"果實",qty:1},{ingredient:"獸肉",qty:2}]},
@@ -685,10 +675,34 @@ export function selectPublishAll(candidates = []) {
     const document = c.touched
       ? c.document
       : withGlobalCatalog(c.publishedDocument, c.document?.stageConfig?.customContent);
-    if (c.publishedDocument && documentHash(document) === documentHash(c.publishedDocument)) continue;
+    if (c.publishedDocument && contentHash(document) === contentHash(c.publishedDocument)) continue;
     changed.push({ ...c, document });
   }
   return changed;
+}
+
+// The editor renumbers objects on every load (ladder 9 -> 52, editor_platform_21
+// -> editor_platform_64). Number them by first use so only real edits differ.
+function contentHash(document) {
+  const seen = new Map();
+  const rename = value => {
+    if (Array.isArray(value)) return value.map(rename);
+    if (!value || typeof value !== "object") return value;
+    return Object.fromEntries(Object.entries(value).map(([key, child]) => {
+      const serial = (key === "id" || key === "platformId") && /^(.*?)(\d+)$/.exec(String(child));
+      if (!serial || !/^(editor_(moving_)?platform_|long_table_|trash_can_)?$/.test(serial[1])) return [key, rename(child)];
+      if (!seen.has(child)) seen.set(child, serial[1] + "#" + seen.size);
+      return [key, seen.get(child)];
+    }));
+  };
+  return documentHash(rename(JSON.parse(stableStringify(document))));
+}
+
+// False when a stage only picks up shared definitions (dishes, monsters,
+// gathering points); its own map and settings are as already published.
+export function mapContentChanged(document, published) {
+  const own = ({ stageConfig: { customContent, deliveryValues, ...config } = {}, ...rest } = {}) => contentHash({ ...rest, config });
+  return own(document) !== own(published);
 }
 
 // Ladder export: a ladder hangs from its top platform, so the height clamp

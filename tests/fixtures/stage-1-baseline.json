@@ -1,0 +1,1039 @@
+{
+  "schemaVersion": 1,
+  "format": "neverfade-published-map",
+  "mapId": "s1_1",
+  "kind": "stage",
+  "layout": {
+    "background": "volcano",
+    "platforms": [
+      {
+        "id": "ground",
+        "x": 0,
+        "y": 360,
+        "w": 1200,
+        "h": 50
+      },
+      {
+        "id": "editor_platform_17",
+        "x": 1032,
+        "y": 330,
+        "w": 101,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_18",
+        "x": 533,
+        "y": 270,
+        "w": 140,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_19",
+        "x": 86,
+        "y": 270,
+        "w": 160,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_20",
+        "x": 824,
+        "y": 270,
+        "w": 155,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_21",
+        "x": 300,
+        "y": 210,
+        "w": 190,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_22",
+        "x": 1044,
+        "y": 210,
+        "w": 101,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_23",
+        "x": 727,
+        "y": 210,
+        "w": 33,
+        "h": 14
+      },
+      {
+        "id": "editor_platform_24",
+        "x": 567,
+        "y": 150,
+        "w": 101,
+        "h": 14
+      }
+    ],
+    "nodeSpots": [
+      {
+        "x": 206,
+        "y": 246,
+        "resourceTypeId": "__disabled__"
+      },
+      {
+        "x": 319,
+        "y": 336,
+        "resourceTypeId": "__random__"
+      },
+      {
+        "x": 452,
+        "y": 186,
+        "resourceTypeId": "berry"
+      },
+      {
+        "x": 571,
+        "y": 246,
+        "resourceTypeId": "__disabled__"
+      },
+      {
+        "x": 856,
+        "y": 246,
+        "resourceTypeId": "berry"
+      },
+      {
+        "x": 174,
+        "y": 336,
+        "resourceTypeId": "__disabled__"
+      },
+      {
+        "x": 617,
+        "y": 126,
+        "resourceTypeId": "herb"
+      },
+      {
+        "x": 634,
+        "y": 246,
+        "resourceTypeId": "__disabled__"
+      },
+      {
+        "x": 347,
+        "y": 186,
+        "resourceTypeId": "__disabled__"
+      },
+      {
+        "x": 1096,
+        "y": 186,
+        "resourceTypeId": "herb"
+      },
+      {
+        "x": 1165,
+        "y": 336,
+        "resourceTypeId": "__random__"
+      }
+    ],
+    "props": [
+      {
+        "id": "long_table_53",
+        "type": "table",
+        "x": 753,
+        "y": 360,
+        "width": 108,
+        "slots": 4,
+        "maxLoad": 4,
+        "interactionRadius": 28
+      },
+      {
+        "id": "trash_can_54",
+        "type": "trash",
+        "x": 963,
+        "y": 360,
+        "interactionRadius": 36
+      }
+    ],
+    "enemyRanges": [
+      {
+        "minX": 76,
+        "maxX": 236,
+        "y": 360,
+        "platformId": "ground",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 631,
+        "maxX": 851,
+        "y": 360,
+        "platformId": "ground",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 300,
+        "maxX": 492,
+        "y": 210,
+        "platformId": "editor_platform_21",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 360,
+        "maxX": 500,
+        "y": 360,
+        "platformId": "ground",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 849,
+        "maxX": 1189,
+        "y": 360,
+        "platformId": "ground",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 533,
+        "maxX": 673,
+        "y": 270,
+        "platformId": "editor_platform_18",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 822,
+        "maxX": 977,
+        "y": 270,
+        "platformId": "editor_platform_20",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 1043,
+        "maxX": 1147,
+        "y": 210,
+        "platformId": "editor_platform_22",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 237,
+        "maxX": 376,
+        "y": 360,
+        "platformId": "ground",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 90,
+        "maxX": 250,
+        "y": 270,
+        "platformId": "editor_platform_19",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 566,
+        "maxX": 670,
+        "y": 150,
+        "platformId": "editor_platform_24",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 500,
+        "maxX": 636,
+        "y": 360,
+        "platformId": "ground",
+        "monsterTypeId": "__random__"
+      }
+    ],
+    "ladders": [
+      {
+        "id": "25",
+        "x": 98,
+        "y": 270,
+        "w": 28,
+        "h": 90
+      },
+      {
+        "id": "26",
+        "x": 346,
+        "y": 210,
+        "w": 28,
+        "h": 98
+      },
+      {
+        "id": "27",
+        "x": 907,
+        "y": 270,
+        "w": 28,
+        "h": 90
+      },
+      {
+        "id": "28",
+        "x": 632,
+        "y": 270,
+        "w": 28,
+        "h": 90
+      },
+      {
+        "id": "29",
+        "x": 1035,
+        "y": 330,
+        "w": 28,
+        "h": 30
+      }
+    ],
+    "deliveryBox": {
+      "x": 1080,
+      "y": 330,
+      "interactionRadius": 58
+    },
+    "playerSpawn": {
+      "x": 235,
+      "y": 360
+    }
+  },
+  "processingStations": [
+    {
+      "id": "station_1",
+      "x": 467,
+      "y": 360,
+      "interactionRadius": 58
+    },
+    {
+      "id": "station_2",
+      "x": 597,
+      "y": 360,
+      "interactionRadius": 58,
+      "minPartySize": 4
+    }
+  ],
+  "stageConfig": {
+    "timeSec": 420,
+    "enemyWaveIntervalSec": 80,
+    "nodeRespawnSec": 55,
+    "goals": {
+      "stewed_chicken": 2,
+      "roast_pork": 2,
+      "roast_beef": 1
+    },
+    "reserveGoals": {
+      "stewed_chicken": 1,
+      "roast_pork": 1,
+      "roast_beef": 1
+    },
+    "nodes": {
+      "berry": 3,
+      "herb": 3,
+      "ore": 0
+    },
+    "enemies": [
+      {
+        "id": "mob_1a",
+        "count": 2
+      },
+      {
+        "id": "mob_1b",
+        "count": 2
+      }
+    ],
+    "processingStations": [
+      {
+        "id": "station_1",
+        "x": 467,
+        "y": 360,
+        "interactionRadius": 58
+      },
+      {
+        "id": "station_2",
+        "x": 597,
+        "y": 360,
+        "interactionRadius": 58,
+        "minPartySize": 4
+      }
+    ],
+    "deliveryStarThresholds": [
+      135,
+      192,
+      248
+    ],
+    "deliveryValues": {
+      "stewed_chicken": 25,
+      "roast_pork": 50,
+      "roast_beef": 75
+    },
+    "customContent": {
+      "ingredients": [
+        {
+          "id": "berry",
+          "name": "果實",
+          "type": "mat",
+          "tier": 1,
+          "stack": 100,
+          "deliveryValue": 25,
+          "source": "採集點",
+          "color": "#c65b65",
+          "glyph": "果"
+        },
+        {
+          "id": "herb",
+          "name": "草藥",
+          "type": "mat",
+          "tier": 2,
+          "stack": 100,
+          "deliveryValue": 40,
+          "source": "採集點",
+          "color": "#55a36c",
+          "glyph": "草"
+        },
+        {
+          "id": "ore",
+          "name": "礦石",
+          "type": "mat",
+          "tier": 2,
+          "stack": 100,
+          "deliveryValue": 45,
+          "source": "採集點",
+          "color": "#8b929b",
+          "glyph": "礦"
+        },
+        {
+          "id": "meat",
+          "name": "獸肉",
+          "type": "mat",
+          "tier": 2,
+          "stack": 100,
+          "deliveryValue": 25,
+          "source": "怪物掉落",
+          "color": "#bd7650",
+          "glyph": "肉"
+        },
+        {
+          "id": "leather",
+          "name": "獸皮",
+          "type": "mat",
+          "tier": 2,
+          "stack": 100,
+          "deliveryValue": 55,
+          "source": "怪物掉落",
+          "color": "#a87845",
+          "glyph": "皮"
+        },
+        {
+          "id": "crystal",
+          "name": "魔晶",
+          "type": "mat",
+          "tier": 3,
+          "stack": 100,
+          "deliveryValue": 100,
+          "source": "精英／首領掉落",
+          "color": "#7b68c8",
+          "glyph": "晶"
+        },
+        {
+          "id": "scroll",
+          "name": "殘卷",
+          "type": "mat",
+          "tier": 3,
+          "stack": 100,
+          "deliveryValue": 120,
+          "source": "首領掉落",
+          "color": "#c39a43",
+          "glyph": "卷"
+        }
+      ],
+      "nodeTypes": [
+        {
+          "id": "berry",
+          "name": "果實採集點",
+          "outputs": [
+            {
+              "ingredient": "berry",
+              "qty": 1
+            }
+          ],
+          "harvestsPerNode": 0
+        },
+        {
+          "id": "herb",
+          "name": "草藥採集點",
+          "outputs": [
+            {
+              "ingredient": "herb",
+              "qty": 1
+            }
+          ],
+          "harvestsPerNode": 0
+        },
+        {
+          "id": "ore",
+          "name": "礦石採集點",
+          "outputs": [
+            {
+              "ingredient": "ore",
+              "qty": 1
+            }
+          ],
+          "harvestsPerNode": 0
+        }
+      ],
+      "monsters": [
+        {
+          "id": "mob_1a",
+          "name": "mob_1a",
+          "tier": 1,
+          "rank": "normal",
+          "rankName": "一般",
+          "hp": 40,
+          "atk": 6,
+          "def": 1,
+          "speed": 58,
+          "exp": 2,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            }
+          ],
+          "color": "#bd665e",
+          "size": 32
+        },
+        {
+          "id": "mob_1b",
+          "name": "mob_1b",
+          "tier": 1,
+          "rank": "normal",
+          "rankName": "一般",
+          "hp": 48,
+          "atk": 7,
+          "def": 1,
+          "speed": 70,
+          "exp": 2,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            }
+          ],
+          "color": "#a36c50",
+          "size": 32
+        },
+        {
+          "id": "mob_1elite",
+          "name": "mob_1elite",
+          "tier": 1,
+          "rank": "elite",
+          "rankName": "菁英",
+          "hp": 140,
+          "atk": 10,
+          "def": 3,
+          "speed": 66,
+          "exp": 10,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            },
+            {
+              "item": "crystal",
+              "itemName": "魔晶",
+              "rate": 0.55
+            }
+          ],
+          "color": "#8c7b55",
+          "size": 32
+        },
+        {
+          "id": "mob_1boss",
+          "name": "mob_1boss",
+          "tier": 1,
+          "rank": "boss",
+          "rankName": "首領",
+          "hp": 720,
+          "atk": 16,
+          "def": 6,
+          "speed": 43,
+          "exp": 29,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            },
+            {
+              "item": "scroll",
+              "itemName": "殘卷",
+              "rate": 0.225
+            },
+            {
+              "item": "crystal",
+              "itemName": "魔晶",
+              "rate": 0.85
+            }
+          ],
+          "color": "#7b6ab1",
+          "size": 32
+        },
+        {
+          "id": "mob_2a",
+          "name": "mob_2a",
+          "tier": 2,
+          "rank": "normal",
+          "rankName": "一般",
+          "hp": 85,
+          "atk": 10,
+          "def": 3,
+          "speed": 62,
+          "exp": 4,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            }
+          ],
+          "color": "#bd665e",
+          "size": 32
+        },
+        {
+          "id": "mob_2b",
+          "name": "mob_2b",
+          "tier": 2,
+          "rank": "normal",
+          "rankName": "一般",
+          "hp": 102,
+          "atk": 11,
+          "def": 3,
+          "speed": 74,
+          "exp": 6,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            }
+          ],
+          "color": "#a36c50",
+          "size": 32
+        },
+        {
+          "id": "mob_2elite",
+          "name": "mob_2elite",
+          "tier": 2,
+          "rank": "elite",
+          "rankName": "菁英",
+          "hp": 298,
+          "atk": 14,
+          "def": 5,
+          "speed": 70,
+          "exp": 25,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            },
+            {
+              "item": "crystal",
+              "itemName": "魔晶",
+              "rate": 0.55
+            }
+          ],
+          "color": "#8c7b55",
+          "size": 32
+        },
+        {
+          "id": "mob_2boss",
+          "name": "mob_2boss",
+          "tier": 2,
+          "rank": "boss",
+          "rankName": "首領",
+          "hp": 1530,
+          "atk": 20,
+          "def": 8,
+          "speed": 47,
+          "exp": 68,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            },
+            {
+              "item": "scroll",
+              "itemName": "殘卷",
+              "rate": 0.225
+            },
+            {
+              "item": "crystal",
+              "itemName": "魔晶",
+              "rate": 0.85
+            }
+          ],
+          "color": "#7b6ab1",
+          "size": 32
+        },
+        {
+          "id": "mob_3a",
+          "name": "mob_3a",
+          "tier": 3,
+          "rank": "normal",
+          "rankName": "一般",
+          "hp": 155,
+          "atk": 16,
+          "def": 5,
+          "speed": 68,
+          "exp": 10,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            }
+          ],
+          "color": "#bd665e",
+          "size": 32
+        },
+        {
+          "id": "mob_3b",
+          "name": "mob_3b",
+          "tier": 3,
+          "rank": "normal",
+          "rankName": "一般",
+          "hp": 186,
+          "atk": 17,
+          "def": 5,
+          "speed": 80,
+          "exp": 12,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            }
+          ],
+          "color": "#a36c50",
+          "size": 32
+        },
+        {
+          "id": "mob_3elite",
+          "name": "mob_3elite",
+          "tier": 3,
+          "rank": "elite",
+          "rankName": "菁英",
+          "hp": 543,
+          "atk": 20,
+          "def": 7,
+          "speed": 76,
+          "exp": 50,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            },
+            {
+              "item": "crystal",
+              "itemName": "魔晶",
+              "rate": 0.55
+            }
+          ],
+          "color": "#8c7b55",
+          "size": 32
+        },
+        {
+          "id": "mob_3boss",
+          "name": "mob_3boss",
+          "tier": 3,
+          "rank": "boss",
+          "rankName": "首領",
+          "hp": 2790,
+          "atk": 26,
+          "def": 10,
+          "speed": 53,
+          "exp": 135,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            },
+            {
+              "item": "scroll",
+              "itemName": "殘卷",
+              "rate": 0.225
+            },
+            {
+              "item": "crystal",
+              "itemName": "魔晶",
+              "rate": 0.85
+            }
+          ],
+          "color": "#7b6ab1",
+          "size": 32
+        },
+        {
+          "id": "mob_4a",
+          "name": "mob_4a",
+          "tier": 4,
+          "rank": "normal",
+          "rankName": "一般",
+          "hp": 260,
+          "atk": 24,
+          "def": 8,
+          "speed": 74,
+          "exp": 19,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            }
+          ],
+          "color": "#bd665e",
+          "size": 32
+        },
+        {
+          "id": "mob_4b",
+          "name": "mob_4b",
+          "tier": 4,
+          "rank": "normal",
+          "rankName": "一般",
+          "hp": 312,
+          "atk": 25,
+          "def": 8,
+          "speed": 86,
+          "exp": 23,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            }
+          ],
+          "color": "#a36c50",
+          "size": 32
+        },
+        {
+          "id": "mob_4elite",
+          "name": "mob_4elite",
+          "tier": 4,
+          "rank": "elite",
+          "rankName": "菁英",
+          "hp": 910,
+          "atk": 28,
+          "def": 10,
+          "speed": 82,
+          "exp": 91,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            },
+            {
+              "item": "crystal",
+              "itemName": "魔晶",
+              "rate": 0.55
+            }
+          ],
+          "color": "#8c7b55",
+          "size": 32
+        },
+        {
+          "id": "mob_4boss",
+          "name": "mob_4boss",
+          "tier": 4,
+          "rank": "boss",
+          "rankName": "首領",
+          "hp": 4680,
+          "atk": 34,
+          "def": 13,
+          "speed": 59,
+          "exp": 233,
+          "meatYield": 1,
+          "drops": [
+            {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            },
+            {
+              "item": "scroll",
+              "itemName": "殘卷",
+              "rate": 0.225
+            },
+            {
+              "item": "crystal",
+              "itemName": "魔晶",
+              "rate": 0.85
+            }
+          ],
+          "color": "#7b6ab1",
+          "size": 32
+        }
+      ],
+      "dishes": [
+        {
+          "id": "stewed_chicken",
+          "name": "烤雞",
+          "deliveryValue": 25,
+          "processingTimeSec": 5,
+          "weight": 1,
+          "recipe": [
+            {
+              "ingredient": "herb",
+              "name": "草藥",
+              "qty": 1
+            },
+            {
+              "ingredient": "berry",
+              "name": "果實",
+              "qty": 1
+            },
+            {
+              "ingredient": "meat",
+              "name": "獸肉",
+              "qty": 2
+            }
+          ],
+          "smoke": true
+        },
+        {
+          "id": "roast_pork",
+          "name": "烤豬",
+          "deliveryValue": 50,
+          "processingTimeSec": 5,
+          "weight": 2,
+          "recipe": [
+            {
+              "ingredient": "herb",
+              "name": "草藥",
+              "qty": 1
+            },
+            {
+              "ingredient": "berry",
+              "name": "果實",
+              "qty": 2
+            },
+            {
+              "ingredient": "meat",
+              "name": "獸肉",
+              "qty": 4
+            }
+          ],
+          "smoke": true
+        },
+        {
+          "id": "roast_beef",
+          "name": "烤牛",
+          "deliveryValue": 75,
+          "processingTimeSec": 5,
+          "weight": 3,
+          "recipe": [
+            {
+              "ingredient": "herb",
+              "name": "草藥",
+              "qty": 2
+            },
+            {
+              "ingredient": "berry",
+              "name": "果實",
+              "qty": 1
+            },
+            {
+              "ingredient": "meat",
+              "name": "獸肉",
+              "qty": 6
+            }
+          ],
+          "smoke": true
+        }
+      ]
+    }
+  }
+}

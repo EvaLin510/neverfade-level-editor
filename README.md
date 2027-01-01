@@ -35,6 +35,16 @@ Select a station and tick **只在四人時出現** in **選取物件** to show 
 - **本關設定 → 怪物** shows and accepts the real number per wave for **two players**. The published file keeps the game's solo baseline; `enemyCountForParty` and `storedEnemyCountFromDuo` in `src/editor-core.mjs` convert between them. Do not put two-player numbers into published files directly.
 - **Bosses scale by strength, never by number** (user decision, 2027-01-01). Every party size meets the authored number of bosses; the game raises their HP and attack. Normal and elite monsters still scale by number. The game repository's `docs/spec.md`, section 10, holds the multipliers.
 
+## Publish check
+
+`src/stage-check.mjs` makes one report, shown in **菜單與星級 → 發布檢查** and in the publish dialog. A stage that fails any line cannot be published; publishing everything sends nothing while one changed map fails (user decision, 2027-01-01). Maps that only receive shared definitions are not held back.
+
+- **Resources**: what each ingredient needs for two to four players against what the map supplies. The limit (65% of the theoretical supply) comes from stage 1 with two and three players, the play-tested baseline kept in `tests/fixtures/stage-1-baseline.json`.
+- **Four-player station**: at least one with **只在四人時出現**.
+- **Platforms**: every one must be reachable from the player spawn by the game's 60px jump, its ladders or a moving platform.
+
+Respawn multipliers and jump physics are copies of the game's; change them together with `config.partyScaling` in the game repository.
+
 ## Backgrounds
 
 **本關設定 → 背景** chooses the picture behind the camp or the selected stage. It is saved as `layout.background` in the published map; an empty choice means the game default (forest in camp, plain night sky in a stage). Terrain and objects are unaffected.
