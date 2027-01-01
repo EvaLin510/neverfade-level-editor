@@ -32,6 +32,18 @@
     {
       "id": "alien",
       "name": "外星"
+    },
+    {
+      "id": "oldstreet",
+      "name": "台灣老街"
+    },
+    {
+      "id": "market",
+      "name": "台灣菜市場"
+    },
+    {
+      "id": "wasteland",
+      "name": "末日"
     }
   ]
 }
