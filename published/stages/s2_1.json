@@ -162,8 +162,8 @@
         "resourceTypeId": "herb"
       },
       {
-        "x": 597,
-        "y": 246,
+        "x": 898,
+        "y": 126,
         "resourceTypeId": "__random__"
       },
       {
@@ -185,6 +185,11 @@
         "x": 235,
         "y": 66,
         "resourceTypeId": "herb"
+      },
+      {
+        "x": 631,
+        "y": 246,
+        "resourceTypeId": "__random__"
       }
     ],
     "props": [
@@ -290,6 +295,13 @@
         "y": 270,
         "platformId": "editor_platform_392",
         "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 107,
+        "maxX": 267,
+        "y": 90,
+        "platformId": "editor_platform_386",
+        "monsterTypeId": "mob_1elite"
       }
     ],
     "ladders": [
@@ -370,10 +382,11 @@
   "stageConfig": {
     "timeSec": 420,
     "enemyWaveIntervalSec": 80,
-    "nodeRespawnSec": 55,
+    "nodeRespawnSec": 50,
     "goals": {
-      "stewed_chicken": 3,
-      "roast_pork": 3
+      "stewed_chicken": 5,
+      "roast_pork": 1,
+      "roast_beef": 2
     },
     "reserveGoals": {
       "stewed_chicken": 1,
@@ -388,11 +401,11 @@
     "enemies": [
       {
         "id": "mob_1a",
-        "count": 2
+        "count": 6
       },
       {
         "id": "mob_1b",
-        "count": 2
+        "count": 7
       }
     ],
     "processingStations": [
@@ -410,9 +423,9 @@
       }
     ],
     "deliveryStarThresholds": [
-      135,
-      192,
-      248
+      195,
+      277,
+      358
     ],
     "deliveryValues": {
       "stewed_chicken": 25,
