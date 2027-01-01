@@ -4,6 +4,7 @@
   "mapId": "s2_1",
   "kind": "stage",
   "layout": {
+    "background": "pyramid",
     "platforms": [
       {
         "id": "ground",
@@ -13,84 +14,84 @@
         "h": 50
       },
       {
-        "id": "editor_platform_346",
+        "id": "editor_platform_100",
         "x": 1032,
         "y": 328,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_347",
+        "id": "editor_platform_101",
         "x": 496,
         "y": 270,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_348",
+        "id": "editor_platform_102",
         "x": 89,
         "y": 270,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_392",
+        "id": "editor_platform_146",
         "x": 1040,
         "y": 270,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_349",
+        "id": "editor_platform_103",
         "x": 825,
         "y": 268,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_393",
+        "id": "editor_platform_147",
         "x": 1015,
         "y": 210,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_350",
+        "id": "editor_platform_104",
         "x": 1047,
         "y": 208,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_351",
+        "id": "editor_platform_105",
         "x": 327,
         "y": 150,
         "w": 191,
         "h": 14
       },
       {
-        "id": "editor_platform_391",
+        "id": "editor_platform_145",
         "x": 870,
         "y": 150,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_386",
+        "id": "editor_platform_140",
         "x": 106,
         "y": 90,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_395",
+        "id": "editor_platform_149",
         "x": 585,
         "y": 90,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_390",
+        "id": "editor_platform_144",
         "x": 1040,
         "y": 60,
         "w": 160,
@@ -194,7 +195,7 @@
     ],
     "props": [
       {
-        "id": "long_table_380",
+        "id": "long_table_134",
         "type": "table",
         "x": 700,
         "y": 360,
@@ -204,7 +205,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_381",
+        "id": "trash_can_135",
         "type": "trash",
         "x": 963,
         "y": 360,
@@ -244,21 +245,21 @@
         "minX": 494,
         "maxX": 634,
         "y": 270,
-        "platformId": "editor_platform_347",
+        "platformId": "editor_platform_101",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 823,
         "maxX": 978,
         "y": 268,
-        "platformId": "editor_platform_349",
+        "platformId": "editor_platform_103",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 925,
         "maxX": 1029,
         "y": 150,
-        "platformId": "editor_platform_391",
+        "platformId": "editor_platform_145",
         "monsterTypeId": "__random__"
       },
       {
@@ -272,14 +273,14 @@
         "minX": 91,
         "maxX": 251,
         "y": 270,
-        "platformId": "editor_platform_348",
+        "platformId": "editor_platform_102",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 326,
         "maxX": 518,
         "y": 150,
-        "platformId": "editor_platform_351",
+        "platformId": "editor_platform_105",
         "monsterTypeId": "__random__"
       },
       {
@@ -293,62 +294,62 @@
         "minX": 1091,
         "maxX": 1251,
         "y": 270,
-        "platformId": "editor_platform_392",
+        "platformId": "editor_platform_146",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 107,
         "maxX": 267,
         "y": 90,
-        "platformId": "editor_platform_386",
+        "platformId": "editor_platform_140",
         "monsterTypeId": "mob_1elite"
       }
     ],
     "ladders": [
       {
-        "id": "354",
+        "id": "108",
         "x": 98,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "355",
+        "id": "109",
         "x": 822,
         "y": 268,
         "w": 28,
         "h": 92
       },
       {
-        "id": "356",
+        "id": "110",
         "x": 611,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "357",
+        "id": "111",
         "x": 1035,
         "y": 328,
         "w": 28,
         "h": 32
       },
       {
-        "id": "387",
+        "id": "141",
         "x": 148,
         "y": 90,
         "w": 32,
         "h": 128
       },
       {
-        "id": "388",
+        "id": "142",
         "x": 378,
         "y": 360,
         "w": 32,
         "h": 8
       },
       {
-        "id": "394",
+        "id": "148",
         "x": 434,
         "y": 150,
         "w": 32,
@@ -377,6 +378,13 @@
       "x": 949,
       "y": 268,
       "interactionRadius": 58
+    },
+    {
+      "id": "station_3",
+      "x": 1109,
+      "y": 210,
+      "interactionRadius": 58,
+      "minPartySize": 4
     }
   ],
   "stageConfig": {
@@ -420,6 +428,13 @@
         "x": 949,
         "y": 268,
         "interactionRadius": 58
+      },
+      {
+        "id": "station_3",
+        "x": 1109,
+        "y": 210,
+        "interactionRadius": 58,
+        "minPartySize": 4
       }
     ],
     "deliveryStarThresholds": [
@@ -616,9 +631,19 @@
           "meatYield": 1,
           "drops": [
             {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            },
+            {
               "item": "crystal",
               "itemName": "魔晶",
-              "rate": 1
+              "rate": 0.55
             }
           ],
           "color": "#8c7b55",
@@ -638,14 +663,28 @@
           "meatYield": 1,
           "drops": [
             {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
               "item": "meat",
               "itemName": "獸肉",
-              "rate": 1,
-              "quantity": 5
+              "rate": 1
+            },
+            {
+              "item": "scroll",
+              "itemName": "殘卷",
+              "rate": 0.225
+            },
+            {
+              "item": "crystal",
+              "itemName": "魔晶",
+              "rate": 0.85
             }
           ],
           "color": "#7b6ab1",
-          "size": 64
+          "size": 32
         },
         {
           "id": "mob_2a",
@@ -1092,27 +1131,6 @@
             }
           ],
           "smoke": true
-        },
-        {
-          "id": "dish_myd6ri4y",
-          "name": "魔法果醬",
-          "deliveryValue": 70,
-          "weight": 1,
-          "smoke": true,
-          "recipe": [
-            {
-              "ingredient": "果實",
-              "qty": 3
-            },
-            {
-              "ingredient": "草藥",
-              "qty": 2
-            },
-            {
-              "ingredient": "魔晶",
-              "qty": 1
-            }
-          ]
         }
       ]
     }
