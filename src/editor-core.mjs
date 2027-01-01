@@ -808,3 +808,15 @@ export function publishedBackground(id, catalog) {
 export function backgroundChoices(catalog, isCamp) {
   return isCamp ? [...(catalog || [])] : [{ id: "", name: "原本夜空" }, ...(catalog || [])];
 }
+
+// Published enemy counts keep the game's own unit (solo baseline; the game
+// spawns ceil(count * (1 + 0.5 * (party - 1)))). The editor shows and accepts
+// what a two-player party really meets, so these two convert at the input only.
+export function enemyCountForParty(stored,partySize){
+ return Math.ceil(Math.max(0,Number(stored)||0)*(1+0.5*(partySize-1)));
+}
+// Halves (not thirds) keep the round trip exact: 1,2,3,4 -> 0.5,1,2,2.5.
+export function storedEnemyCountFromDuo(duo){
+ const count=Math.max(0,Math.floor(Number(duo)||0));
+ return Math.floor(count/3)*2+(count%3)/2;
+}
