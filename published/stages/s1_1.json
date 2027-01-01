@@ -532,9 +532,19 @@
           "meatYield": 1,
           "drops": [
             {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            },
+            {
               "item": "crystal",
               "itemName": "魔晶",
-              "rate": 1
+              "rate": 0.55
             }
           ],
           "color": "#8c7b55",
@@ -554,14 +564,28 @@
           "meatYield": 1,
           "drops": [
             {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
               "item": "meat",
               "itemName": "獸肉",
-              "rate": 1,
-              "quantity": 5
+              "rate": 1
+            },
+            {
+              "item": "scroll",
+              "itemName": "殘卷",
+              "rate": 0.225
+            },
+            {
+              "item": "crystal",
+              "itemName": "魔晶",
+              "rate": 0.85
             }
           ],
           "color": "#7b6ab1",
-          "size": 64
+          "size": 32
         },
         {
           "id": "mob_2a",
@@ -1008,27 +1032,6 @@
             }
           ],
           "smoke": true
-        },
-        {
-          "id": "dish_myd6ri4y",
-          "name": "魔法果醬",
-          "deliveryValue": 70,
-          "weight": 1,
-          "smoke": true,
-          "recipe": [
-            {
-              "ingredient": "果實",
-              "qty": 3
-            },
-            {
-              "ingredient": "草藥",
-              "qty": 2
-            },
-            {
-              "ingredient": "魔晶",
-              "qty": 1
-            }
-          ]
         }
       ]
     }
