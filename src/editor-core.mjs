@@ -459,6 +459,29 @@ export function monsterDisplayName(monster, allMonsters = []) {
   return suffix ? `${base}${suffix.toUpperCase()}` : base;
 }
 
+// New monster kinds: the game takes their fight values from the published definition,
+// so they start from the built-in monster of the same tier and rank.
+export const MONSTER_RANKS = { normal: "一般", elite: "菁英", boss: "首領" };
+export const isBuiltInMonster = id => /^mob_\d+(a|b|elite|boss)$/.test(String(id || ""));
+export function applyMonsterRank(monster, rank, monsters = []) {
+  const tier = Math.max(1, Math.min(4, Number(monster.tier) || 1));
+  const model = monsters.find(m => m.id === "mob_" + tier + (rank === "normal" ? "a" : rank));
+  Object.assign(monster, { rank, rankName: MONSTER_RANKS[rank] });
+  for (const key of ["hp", "atk", "def", "speed", "exp"]) if (model) monster[key] = model[key];
+  return monster;
+}
+export function createMonsterType(monsters = []) {
+  let n = 1;
+  while (monsters.some(m => m.id === "monster_" + n)) n++;
+  return applyMonsterRank({ id: "monster_" + n, name: "新怪物" + n, tier: 1, meatYield: 1, color: "#c45d5d", size: 32,
+    drops: [{ item: "meat", itemName: "獸肉", rate: 1, quantity: 1 }] }, "normal", monsters);
+}
+export function createNodeType(nodes = [], ingredient = "berry") {
+  let n = 1;
+  while (nodes.some(node => node.id === "node_" + n)) n++;
+  return { id: "node_" + n, name: "新採集點" + n, outputs: [{ ingredient, qty: 1 }], harvestsPerNode: 0 };
+}
+
 // Map a stage id (from the 關卡 ID dropdown) to its preset key.
 // Legal ids are camp + official stages; anything else is an auto-numbered
 // draft (custom_N / copy_N) created by 新增關卡/複製, never free-typed.
@@ -729,11 +752,19 @@ export function exportLadders(objects=[], fallbackBottomY=360) {
 export const MOVING_PLATFORM_MODES = new Set(["pingpong", "loop", "oneway"]);
 
 export function exportMovingPlatforms(objects = []) {
+  // A copied platform carries the original's publishedId; the game refuses a map with two equal ids.
+  const used = new Set();
+  const uniqueId = o => {
+    let id = o.publishedId ? String(o.publishedId) : "editor_moving_platform_" + o.id;
+    for (let n = 2, base = id; used.has(id); n++) id = base + "_" + n;
+    used.add(id);
+    return id;
+  };
   return (objects || []).filter(o => o.type === "movingPlatform").map(o => {
     const x = Math.round(Number(o.x) || 0), y = Math.round(Number(o.y) || 0);
     const speed = Number(o.speed), dwell = Number(o.dwell);
     return {
-      id: o.publishedId ? String(o.publishedId) : "editor_moving_platform_" + o.id,
+      id: uniqueId(o),
       x, y,
       w: Math.round(Number(o.w) || 0), h: Math.round(Number(o.h) || 0),
       endX: Number.isFinite(Number(o.endX)) && o.endX != null ? Math.round(Number(o.endX)) : x + 240,

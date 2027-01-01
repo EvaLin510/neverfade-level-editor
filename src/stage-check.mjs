@@ -67,8 +67,8 @@ function checkSupply(document) {
         row = { id, name, unit: "個採集點", party, have: made[type.id] || 0, need: Math.max(1, Math.ceil(total / (SUPPLY_LOAD * each) - 1e-9)) };
       } else {
         const per = (config.enemies || []).reduce((sum, entry) => {
-          const monster = monsters.find(item => item.id === entry.id), rate = count((monster?.drops || []).find(drop => drop.item === id)?.rate);
-          return sum + enemyCountForParty(entry.count, party, monster?.rank) * (id === "meat" ? count(monster?.meatYield) : rate);
+          const monster = monsters.find(item => item.id === entry.id), each = (monster?.drops || []).filter(drop => drop.item === id).reduce((total, drop) => total + count(drop.rate) * (count(drop.quantity) || 1), 0);
+          return sum + enemyCountForParty(entry.count, party, monster?.rank) * each;
         }, 0);
         if (!per && !normal[id]) continue; // reserve dishes are a bonus
         row = { id, name, unit: "份掉落", party, have: Math.floor(per * waves), need: Math.ceil((normal[id] || 0) / SUPPLY_LOAD - 1e-9) };
