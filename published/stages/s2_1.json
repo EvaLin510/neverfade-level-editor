@@ -377,6 +377,13 @@
       "x": 949,
       "y": 268,
       "interactionRadius": 58
+    },
+    {
+      "id": "station_3",
+      "x": 978,
+      "y": 150,
+      "interactionRadius": 58,
+      "minPartySize": 4
     }
   ],
   "stageConfig": {
@@ -420,6 +427,13 @@
         "x": 949,
         "y": 268,
         "interactionRadius": 58
+      },
+      {
+        "id": "station_3",
+        "x": 978,
+        "y": 150,
+        "interactionRadius": 58,
+        "minPartySize": 4
       }
     ],
     "deliveryStarThresholds": [
@@ -638,24 +652,10 @@
           "meatYield": 1,
           "drops": [
             {
-              "item": "leather",
-              "itemName": "獸皮",
-              "rate": 0
-            },
-            {
               "item": "meat",
               "itemName": "獸肉",
-              "rate": 1
-            },
-            {
-              "item": "scroll",
-              "itemName": "殘卷",
-              "rate": 0.225
-            },
-            {
-              "item": "crystal",
-              "itemName": "魔晶",
-              "rate": 0.85
+              "rate": 1,
+              "quantity": 8
             }
           ],
           "color": "#7b6ab1",

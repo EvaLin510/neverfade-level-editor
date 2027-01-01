@@ -231,6 +231,13 @@
       "x": 600,
       "y": 324,
       "interactionRadius": 58
+    },
+    {
+      "id": "station_2",
+      "x": 744,
+      "y": 360,
+      "interactionRadius": 58,
+      "minPartySize": 4
     }
   ],
   "stageConfig": {
@@ -266,6 +273,13 @@
         "x": 600,
         "y": 324,
         "interactionRadius": 58
+      },
+      {
+        "id": "station_2",
+        "x": 744,
+        "y": 360,
+        "interactionRadius": 58,
+        "minPartySize": 4
       }
     ],
     "deliveryStarThresholds": [
@@ -458,19 +472,9 @@
           "meatYield": 1,
           "drops": [
             {
-              "item": "leather",
-              "itemName": "獸皮",
-              "rate": 0
-            },
-            {
-              "item": "meat",
-              "itemName": "獸肉",
-              "rate": 1
-            },
-            {
               "item": "crystal",
               "itemName": "魔晶",
-              "rate": 0.55
+              "rate": 1
             }
           ],
           "color": "#8c7b55",
@@ -490,24 +494,10 @@
           "meatYield": 1,
           "drops": [
             {
-              "item": "leather",
-              "itemName": "獸皮",
-              "rate": 0
-            },
-            {
               "item": "meat",
               "itemName": "獸肉",
-              "rate": 1
-            },
-            {
-              "item": "scroll",
-              "itemName": "殘卷",
-              "rate": 0.225
-            },
-            {
-              "item": "crystal",
-              "itemName": "魔晶",
-              "rate": 0.85
+              "rate": 1,
+              "quantity": 8
             }
           ],
           "color": "#7b6ab1",
@@ -958,6 +948,27 @@
             }
           ],
           "smoke": true
+        },
+        {
+          "id": "dish_myd6ri4y",
+          "name": "魔法果醬",
+          "deliveryValue": 70,
+          "weight": 1,
+          "smoke": true,
+          "recipe": [
+            {
+              "ingredient": "果實",
+              "qty": 3
+            },
+            {
+              "ingredient": "草藥",
+              "qty": 2
+            },
+            {
+              "ingredient": "魔晶",
+              "qty": 1
+            }
+          ]
         }
       ]
     }

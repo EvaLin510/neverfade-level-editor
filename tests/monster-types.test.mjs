@@ -28,3 +28,8 @@ test("moving platforms never publish the same id twice", () => {
 test("publishing one stage also sends changed shared settings to the others", () => {
   assert.match(html, /async function publishCurrentMap\(\)[\s\S]{0,400}stagesNeedingSharedSettings\(result\)[\s\S]{0,900}for\(const \[i,c\] of shared\.entries\(\)\)/);
 });
+
+test("using the published version everywhere backs the draft up before removing it", () => {
+  const handler = html.split("$('fetchAllPublishedBtn').onclick=")[1].split("\n")[0];
+  assert.ok(handler.indexOf("-backup-before-online") < handler.indexOf("removeItem") && handler.indexOf("editorReady=false") < handler.indexOf("removeItem"));
+});
