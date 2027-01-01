@@ -4,7 +4,6 @@
   "mapId": "s2_1",
   "kind": "stage",
   "layout": {
-    "background": "pyramid",
     "platforms": [
       {
         "id": "ground",
@@ -14,84 +13,84 @@
         "h": 50
       },
       {
-        "id": "editor_platform_100",
+        "id": "editor_platform_346",
         "x": 1032,
         "y": 328,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_101",
+        "id": "editor_platform_347",
         "x": 496,
         "y": 270,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_102",
+        "id": "editor_platform_348",
         "x": 89,
         "y": 270,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_146",
+        "id": "editor_platform_392",
         "x": 1040,
         "y": 270,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_103",
+        "id": "editor_platform_349",
         "x": 825,
         "y": 268,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_147",
+        "id": "editor_platform_393",
         "x": 1015,
         "y": 210,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_104",
+        "id": "editor_platform_350",
         "x": 1047,
         "y": 208,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_105",
+        "id": "editor_platform_351",
         "x": 327,
         "y": 150,
         "w": 191,
         "h": 14
       },
       {
-        "id": "editor_platform_145",
+        "id": "editor_platform_391",
         "x": 870,
         "y": 150,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_140",
+        "id": "editor_platform_386",
         "x": 106,
         "y": 90,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_149",
+        "id": "editor_platform_395",
         "x": 585,
         "y": 90,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_144",
+        "id": "editor_platform_390",
         "x": 1040,
         "y": 60,
         "w": 160,
@@ -195,7 +194,7 @@
     ],
     "props": [
       {
-        "id": "long_table_134",
+        "id": "long_table_380",
         "type": "table",
         "x": 700,
         "y": 360,
@@ -205,7 +204,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_135",
+        "id": "trash_can_381",
         "type": "trash",
         "x": 963,
         "y": 360,
@@ -245,21 +244,21 @@
         "minX": 494,
         "maxX": 634,
         "y": 270,
-        "platformId": "editor_platform_101",
+        "platformId": "editor_platform_347",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 823,
         "maxX": 978,
         "y": 268,
-        "platformId": "editor_platform_103",
+        "platformId": "editor_platform_349",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 925,
         "maxX": 1029,
         "y": 150,
-        "platformId": "editor_platform_145",
+        "platformId": "editor_platform_391",
         "monsterTypeId": "__random__"
       },
       {
@@ -273,14 +272,14 @@
         "minX": 91,
         "maxX": 251,
         "y": 270,
-        "platformId": "editor_platform_102",
+        "platformId": "editor_platform_348",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 326,
         "maxX": 518,
         "y": 150,
-        "platformId": "editor_platform_105",
+        "platformId": "editor_platform_351",
         "monsterTypeId": "__random__"
       },
       {
@@ -294,62 +293,62 @@
         "minX": 1091,
         "maxX": 1251,
         "y": 270,
-        "platformId": "editor_platform_146",
+        "platformId": "editor_platform_392",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 107,
         "maxX": 267,
         "y": 90,
-        "platformId": "editor_platform_140",
+        "platformId": "editor_platform_386",
         "monsterTypeId": "mob_1elite"
       }
     ],
     "ladders": [
       {
-        "id": "108",
+        "id": "354",
         "x": 98,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "109",
+        "id": "355",
         "x": 822,
         "y": 268,
         "w": 28,
         "h": 92
       },
       {
-        "id": "110",
+        "id": "356",
         "x": 611,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "111",
+        "id": "357",
         "x": 1035,
         "y": 328,
         "w": 28,
         "h": 32
       },
       {
-        "id": "141",
+        "id": "387",
         "x": 148,
         "y": 90,
         "w": 32,
         "h": 128
       },
       {
-        "id": "142",
+        "id": "388",
         "x": 378,
         "y": 360,
         "w": 32,
         "h": 8
       },
       {
-        "id": "148",
+        "id": "394",
         "x": 434,
         "y": 150,
         "w": 32,
@@ -378,13 +377,6 @@
       "x": 949,
       "y": 268,
       "interactionRadius": 58
-    },
-    {
-      "id": "station_3",
-      "x": 1109,
-      "y": 210,
-      "interactionRadius": 58,
-      "minPartySize": 4
     }
   ],
   "stageConfig": {
@@ -428,13 +420,6 @@
         "x": 949,
         "y": 268,
         "interactionRadius": 58
-      },
-      {
-        "id": "station_3",
-        "x": 1109,
-        "y": 210,
-        "interactionRadius": 58,
-        "minPartySize": 4
       }
     ],
     "deliveryStarThresholds": [
@@ -525,6 +510,86 @@
           "source": "首領掉落",
           "color": "#c39a43",
           "glyph": "卷"
+        },
+        {
+          "id": "material_myd5z2kb_vdn",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5z3rp_94b",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5z4fh_mqm",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5zfu2_q0f",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5zgh2_qan",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5zvn4_e7x",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd602dz_dni",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd7hwtt_7w7",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd7hx89_ovr",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd7hxmj_1b2",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
         }
       ],
       "nodeTypes": [
@@ -663,28 +728,48 @@
           "meatYield": 1,
           "drops": [
             {
-              "item": "leather",
-              "itemName": "獸皮",
-              "rate": 0
-            },
-            {
               "item": "meat",
               "itemName": "獸肉",
               "rate": 1
             },
             {
-              "item": "scroll",
-              "itemName": "殘卷",
-              "rate": 0.225
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
             },
             {
-              "item": "crystal",
-              "itemName": "魔晶",
-              "rate": 0.85
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
             }
           ],
           "color": "#7b6ab1",
-          "size": 32
+          "size": 64
         },
         {
           "id": "mob_2a",
