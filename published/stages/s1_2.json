@@ -270,8 +270,8 @@
       }
     ],
     "deliveryBox": {
-      "x": 434,
-      "y": 360,
+      "x": 1080,
+      "y": 328,
       "interactionRadius": 58
     },
     "playerSpawn": {
