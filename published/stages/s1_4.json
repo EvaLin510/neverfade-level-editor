@@ -14,63 +14,63 @@
         "h": 50
       },
       {
-        "id": "editor_platform_87",
+        "id": "editor_platform_1108",
         "x": 1007,
         "y": 330,
         "w": 120,
         "h": 14
       },
       {
-        "id": "editor_platform_86",
+        "id": "editor_platform_1109",
         "x": 311,
         "y": 300,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_85",
+        "id": "editor_platform_1110",
         "x": 496,
         "y": 270,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_92",
+        "id": "editor_platform_1111",
         "x": 768,
         "y": 270,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_89",
+        "id": "editor_platform_1112",
         "x": 346,
         "y": 240,
         "w": 100,
         "h": 14
       },
       {
-        "id": "editor_platform_90",
+        "id": "editor_platform_1113",
         "x": 92,
         "y": 180,
         "w": 80,
         "h": 14
       },
       {
-        "id": "editor_platform_88",
+        "id": "editor_platform_1114",
         "x": 914,
         "y": 150,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_124",
+        "id": "editor_platform_1115",
         "x": 226,
         "y": 150,
         "w": 150,
         "h": 14
       },
       {
-        "id": "editor_platform_91",
+        "id": "editor_platform_1116",
         "x": 440,
         "y": 148,
         "w": 160,
@@ -92,14 +92,14 @@
         "label": "移動地面"
       },
       {
-        "id": "editor_moving_platform_122",
-        "x": 635,
+        "id": "editor_moving_platform_1148",
+        "x": 632,
         "y": 150,
-        "w": 100,
+        "w": 80,
         "h": 24,
-        "endX": 804,
+        "endX": 788,
         "endY": 150,
-        "speed": 80,
+        "speed": 75,
         "dwell": 1,
         "moveMode": "pingpong",
         "label": "移動地面"
@@ -159,7 +159,7 @@
     ],
     "props": [
       {
-        "id": "long_table_116",
+        "id": "long_table_1142",
         "type": "table",
         "x": 126,
         "y": 360,
@@ -169,7 +169,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_117",
+        "id": "trash_can_1143",
         "type": "trash",
         "x": 784,
         "y": 270,
@@ -209,21 +209,21 @@
         "minX": 494,
         "maxX": 634,
         "y": 270,
-        "platformId": "editor_platform_85",
+        "platformId": "editor_platform_1110",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 912,
         "maxX": 1067,
         "y": 150,
-        "platformId": "editor_platform_88",
+        "platformId": "editor_platform_1114",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 91,
         "maxX": 171,
         "y": 180,
-        "platformId": "editor_platform_90",
+        "platformId": "editor_platform_1113",
         "monsterTypeId": "__random__"
       },
       {
@@ -237,14 +237,14 @@
         "minX": 313,
         "maxX": 473,
         "y": 300,
-        "platformId": "editor_platform_86",
+        "platformId": "editor_platform_1109",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 344,
         "maxX": 444,
         "y": 240,
-        "platformId": "editor_platform_89",
+        "platformId": "editor_platform_1112",
         "monsterTypeId": "__random__"
       },
       {
@@ -257,14 +257,14 @@
     ],
     "ladders": [
       {
-        "id": "94",
+        "id": "1119",
         "x": 611,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "95",
+        "id": "1120",
         "x": 524,
         "y": 148,
         "w": 20,
@@ -534,19 +534,9 @@
           "meatYield": 1,
           "drops": [
             {
-              "item": "leather",
-              "itemName": "獸皮",
-              "rate": 0
-            },
-            {
-              "item": "meat",
-              "itemName": "獸肉",
-              "rate": 1
-            },
-            {
               "item": "crystal",
               "itemName": "魔晶",
-              "rate": 0.55
+              "rate": 1
             }
           ],
           "color": "#8c7b55",
@@ -1034,6 +1024,27 @@
             }
           ],
           "smoke": true
+        },
+        {
+          "id": "dish_myd6ri4y",
+          "name": "魔法果醬",
+          "deliveryValue": 70,
+          "weight": 1,
+          "smoke": true,
+          "recipe": [
+            {
+              "ingredient": "果實",
+              "qty": 3
+            },
+            {
+              "ingredient": "草藥",
+              "qty": 2
+            },
+            {
+              "ingredient": "魔晶",
+              "qty": 1
+            }
+          ]
         }
       ]
     }
