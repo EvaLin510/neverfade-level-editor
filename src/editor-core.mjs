@@ -812,11 +812,15 @@ export function backgroundChoices(catalog, isCamp) {
 // Published enemy counts keep the game's own unit (solo baseline; the game
 // spawns ceil(count * (1 + 0.5 * (party - 1)))). The editor shows and accepts
 // what a two-player party really meets, so these two convert at the input only.
-export function enemyCountForParty(stored,partySize){
+// Bosses never multiply (user rule 2027-01-01): the game raises their HP and
+// attack instead, so their stored count is the real count for every party.
+export function enemyCountForParty(stored,partySize,rank){
+ if(rank==="boss")return Math.ceil(Math.max(0,Number(stored)||0));
  return Math.ceil(Math.max(0,Number(stored)||0)*(1+0.5*(partySize-1)));
 }
 // Halves (not thirds) keep the round trip exact: 1,2,3,4 -> 0.5,1,2,2.5.
-export function storedEnemyCountFromDuo(duo){
+export function storedEnemyCountFromDuo(duo,rank){
  const count=Math.max(0,Math.floor(Number(duo)||0));
+ if(rank==="boss")return count;
  return Math.floor(count/3)*2+(count%3)/2;
 }

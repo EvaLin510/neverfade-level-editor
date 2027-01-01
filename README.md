@@ -30,6 +30,11 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 
 Select a station and tick **只在四人時出現** in **選取物件** to show it only in four-player games. It is saved as `minPartySize: 4`; every stage needs at least one station without it.
 
+## Monster counts
+
+- **本關設定 → 怪物** shows and accepts the real number per wave for **two players**. The published file keeps the game's solo baseline; `enemyCountForParty` and `storedEnemyCountFromDuo` in `src/editor-core.mjs` convert between them. Do not put two-player numbers into published files directly.
+- **Bosses scale by strength, never by number** (user decision, 2027-01-01). Every party size meets the authored number of bosses; the game raises their HP and attack. Normal and elite monsters still scale by number. The game repository's `docs/spec.md`, section 10, holds the multipliers.
+
 ## Backgrounds
 
 **本關設定 → 背景** chooses the picture behind the camp or the selected stage. It is saved as `layout.background` in the published map; an empty choice means the game default (forest in camp, plain night sky in a stage). Terrain and objects are unaffected.
