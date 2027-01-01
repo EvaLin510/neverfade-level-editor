@@ -13,70 +13,70 @@
         "h": 50
       },
       {
-        "id": "editor_platform_2",
+        "id": "editor_platform_129",
         "x": 1032,
         "y": 328,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_3",
+        "id": "editor_platform_130",
         "x": 496,
         "y": 270,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_4",
+        "id": "editor_platform_131",
         "x": 89,
         "y": 270,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_5",
-        "x": 1040,
-        "y": 270,
-        "w": 160,
-        "h": 24
+        "id": "editor_platform_132",
+        "x": 1080,
+        "y": 268,
+        "w": 120,
+        "h": 14
       },
       {
-        "id": "editor_platform_6",
+        "id": "editor_platform_133",
         "x": 825,
         "y": 268,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_7",
-        "x": 1047,
+        "id": "editor_platform_134",
+        "x": 1025,
         "y": 208,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_8",
+        "id": "editor_platform_135",
         "x": 453,
         "y": 150,
         "w": 191,
         "h": 14
       },
       {
-        "id": "editor_platform_9",
+        "id": "editor_platform_136",
         "x": 892,
         "y": 150,
         "w": 160,
-        "h": 24
+        "h": 14
       },
       {
-        "id": "editor_platform_10",
+        "id": "editor_platform_137",
         "x": 106,
         "y": 90,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_11",
+        "id": "editor_platform_138",
         "x": 1040,
         "y": 90,
         "w": 160,
@@ -99,12 +99,12 @@
       },
       {
         "id": "editor_moving_platform_122",
-        "x": 670,
-        "y": 210,
-        "w": 46,
+        "x": 643,
+        "y": 208,
+        "w": 120,
         "h": 24,
-        "endX": 751,
-        "endY": 210,
+        "endX": 708,
+        "endY": 208,
         "speed": 80,
         "dwell": 1,
         "moveMode": "pingpong",
@@ -128,12 +128,12 @@
         "resourceTypeId": "berry"
       },
       {
-        "x": 1133,
+        "x": 1086,
         "y": 184,
         "resourceTypeId": "berry"
       },
       {
-        "x": 857,
+        "x": 893,
         "y": 244,
         "resourceTypeId": "berry"
       },
@@ -175,7 +175,7 @@
     ],
     "props": [
       {
-        "id": "long_table_43",
+        "id": "long_table_170",
         "type": "table",
         "x": 700,
         "y": 360,
@@ -185,7 +185,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_44",
+        "id": "trash_can_171",
         "type": "trash",
         "x": 963,
         "y": 360,
@@ -201,15 +201,15 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 631,
-        "maxX": 851,
+        "minX": 594,
+        "maxX": 814,
         "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 360,
-        "maxX": 500,
+        "minX": 348,
+        "maxX": 488,
         "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
@@ -225,21 +225,21 @@
         "minX": 494,
         "maxX": 634,
         "y": 270,
-        "platformId": "editor_platform_3",
+        "platformId": "editor_platform_130",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 823,
         "maxX": 978,
         "y": 268,
-        "platformId": "editor_platform_6",
+        "platformId": "editor_platform_133",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 947,
-        "maxX": 1051,
+        "minX": 893,
+        "maxX": 1053,
         "y": 150,
-        "platformId": "editor_platform_9",
+        "platformId": "editor_platform_136",
         "monsterTypeId": "__random__"
       },
       {
@@ -253,14 +253,14 @@
         "minX": 91,
         "maxX": 251,
         "y": 270,
-        "platformId": "editor_platform_4",
+        "platformId": "editor_platform_131",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 452,
         "maxX": 644,
         "y": 150,
-        "platformId": "editor_platform_8",
+        "platformId": "editor_platform_135",
         "monsterTypeId": "__random__"
       },
       {
@@ -273,46 +273,39 @@
     ],
     "ladders": [
       {
-        "id": "14",
+        "id": "141",
         "x": 98,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "15",
+        "id": "142",
         "x": 907,
         "y": 268,
         "w": 28,
         "h": 92
       },
       {
-        "id": "16",
+        "id": "143",
         "x": 611,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "17",
+        "id": "144",
         "x": 1035,
         "y": 328,
         "w": 28,
         "h": 32
       },
       {
-        "id": "18",
+        "id": "145",
         "x": 148,
         "y": 90,
         "w": 32,
         "h": 128
-      },
-      {
-        "id": "19",
-        "x": 378,
-        "y": 360,
-        "w": 32,
-        "h": 8
       }
     ],
     "deliveryBox": {
@@ -334,9 +327,10 @@
     },
     {
       "id": "station_2",
-      "x": 696,
-      "y": 210,
-      "interactionRadius": 58
+      "x": 704,
+      "y": 208,
+      "interactionRadius": 58,
+      "minPartySize": 4
     }
   ],
   "stageConfig": {
@@ -377,9 +371,10 @@
       },
       {
         "id": "station_2",
-        "x": 696,
-        "y": 210,
-        "interactionRadius": 58
+        "x": 704,
+        "y": 208,
+        "interactionRadius": 58,
+        "minPartySize": 4
       }
     ],
     "deliveryStarThresholds": [
