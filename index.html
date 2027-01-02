@@ -394,7 +394,7 @@ const presetKeyOf=label=>label==='camp'?'camp:camp':'stage:'+label;
 const mapName=label=>label==='camp'?'營地':label+' '+(defaultWorld.stages.find(stage=>stage.id===label)?.name||'');
 const mapPath=label=>label==='camp'?'published/camp.json':'published/stages/'+label+'.json';
 async function githubApi(path){
- const r=await fetch('https://api.github.com/repos/'+ONLINE_REPO+path,{cache:'no-store'}).catch(()=>null);
+ const r=await fetch('https://api.github.com/repos/'+ONLINE_REPO+path+(path.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'}).catch(()=>null);
  if(r?.ok)return r.json();
  if(r&&[403,429].includes(r.status)){const reset=Number(r.headers?.get?.('x-ratelimit-reset'));throw Error('讀取線上版本的次數用完了，'+(reset?new Date(reset*1000).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false})+' 後':'一小時內')+'再試。')}
  throw Error('讀不到線上版本，請檢查網路後再試。');
