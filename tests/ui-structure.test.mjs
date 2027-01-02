@@ -30,9 +30,16 @@ test("catalog rows render their remove buttons instead of NaN", () => {
   assert.doesNotMatch(script, /'\+\s*\+\s*'/);
 });
 
-test("the left and right arrows fold the side panels and sit on their own side", () => {
+test("the side panels fold with named buttons that keep their name and swap + for −", () => {
   const bar = markup.slice(markup.indexOf('<section class="workspace">'), markup.indexOf('id="layerToolbar"'));
-  assert.match(bar, /<div class="bar"><button class="btn fold" id="fsLeftBtn"[^>]*>◀<\/button>/);
-  assert.match(bar, /id="fsRightBtn"[^>]*>▶<\/button><\/div>/);
+  assert.match(bar, /<div class="bar"><button class="btn fold" id="fsLeftBtn"[^>]*aria-expanded="true">全域資訊欄<span class="sign" aria-hidden="true">−<\/span><\/button>/);
+  assert.match(bar, /id="fsRightBtn"[^>]*aria-expanded="true">關卡資訊欄<span class="sign" aria-hidden="true">−<\/span><\/button><\/div>/);
+  assert.match(script, /\.sign'\)\.textContent=shown\?'−':'＋'/);
   assert.doesNotMatch(html, /prevStageBtn|nextStageBtn/);
+});
+
+test("every menu starts folded; only a failed publish check opens by itself", () => {
+  for (const tag of markup.match(/<details[^>]*>/g)) assert.doesNotMatch(tag, /\sopen/, tag);
+  const opened = script.match(/<details[^\n]{0,80}? open'/g) || [];
+  assert.deepEqual(opened, ["<details'+(x.ok?'':' open'"]);
 });

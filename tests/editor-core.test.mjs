@@ -418,9 +418,9 @@ test("right panel UI density and catalog fields contract", () => {
   assert.match(html, /\.right\{font-size:12px\}/);
   assert.match(html, /\.right input,\.right select\{padding:5px 6px[^}]*font-size:12px/);
   assert.match(html, /\.right label\{font-size:11px/);
-  // catalog cards collapsible, first open only
+  // catalog cards collapsible, all folded on entry (2027-01-02 decision)
   assert.match(html, /class="catalog-card"/);
-  assert.match(html, /catalog-card"\'\+\(i===0\?' open':''\)/);
+  assert.doesNotMatch(html, /catalog-card"[^>]*open/);
   // all node catalog fields preserved
   for (const attr of ["data-delete-node","data-node-name","data-node-output-ingredient","data-node-output-qty","data-node-output-add","data-node-output-delete","data-node-harvests","data-ingredient-name","data-ingredient-color","data-ingredient-glyph","data-delete-monster","data-monster-id","data-monster-name","data-monster-color","data-monster-size","data-monster-tier","data-monster-drop-item","data-monster-drop-rate","data-monster-drop-add","data-monster-drop-delete"]) {
     assert.ok(html.includes(attr), `missing field ${attr}`);

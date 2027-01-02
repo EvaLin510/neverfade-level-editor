@@ -24,6 +24,8 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 - Blue = affects only the selected stage; orange = shared by every stage.
 - Left panel: **放置物件** (this stage) and **全部關卡共用** (dishes, monsters, gathering points, ingredients).
 - Right panel: **選取物件**, **本關設定** and **菜單與星級** (this stage).
+- **全域資訊欄** and **關卡資訊欄** above the canvas fold the left and right panels: **−** means open, **＋** means folded.
+- Every collapsible section starts folded each time the editor opens; what you open stays open until you reload. A failed map in the publish check still opens by itself.
 - Header: **關卡操作** (copy/paste a stage, new draft, clear), then **載入線上版本**, **線上自動發布此關卡** and **線上自動發布全部關卡** (each map is checked before it is sent). There is no local import or export.
 
 ## Processing stations
