@@ -1,6 +1,6 @@
 // Sends an upload piece by piece and waits until the repository has put it together.
 // io: head, file, log, post, wait (see online-sync.mjs) and list(sha, kind) = the published index.
-import { CARRIER, uploadDocuments, removeDocument } from "./media.mjs?v=20270102n";
+import { CARRIER, uploadDocuments, removeDocument } from "./media.mjs?v=20270103a";
 
 const isCarrier = message => new RegExp("^Publish map: " + CARRIER + "\\b").test(message || "");
 

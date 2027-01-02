@@ -195,8 +195,8 @@ export function facilityForbiddenZones(type, stageWidth = 1200, objects = [], se
   if (type === "processing") {
     zones.push(
       { x: 0, y: 0, w: width, h: 72, label: "太高：加工材料會超出畫面" },
-      { x: 0, y: 0, w: PROCESSING_CLEARANCE, h: 410, label: "加工臺左側需預留一人寬" },
-      { x: width - PROCESSING_CLEARANCE, y: 0, w: PROCESSING_CLEARANCE, h: 410, label: "加工臺右側需預留一人寬" },
+      { x: 0, y: 0, w: PROCESSING_CLEARANCE, h: 410, label: "爐台左側需預留一人寬" },
+      { x: width - PROCESSING_CLEARANCE, y: 0, w: PROCESSING_CLEARANCE, h: 410, label: "爐台右側需預留一人寬" },
     );
   }
   if (CLEARANCE_FACILITY_TYPES.has(type)) {
@@ -209,7 +209,7 @@ export function facilityForbiddenZones(type, stageWidth = 1200, objects = [], se
         y: Number(other.y) || 0,
         w: Math.max(1, Number(other.w) || 1) + PROCESSING_CLEARANCE * 2,
         h: Math.max(1, Number(other.h) || 1),
-        label: "加工臺左右需預留一人寬",
+        label: "爐台左右需預留一人寬",
       });
     }
   }
@@ -632,7 +632,7 @@ export function stableStringify(value) {
 
 const PUBLISHED_SECTION_NAMES = {
   platforms: "固定地面", movingPlatforms: "移動平台", nodeSpots: "採集點", props: "設施", enemyRanges: "怪物範圍",
-  ladders: "梯子", deliveryBox: "交付台", playerSpawn: "玩家出生點", processingStations: "加工台", objects: "營地物件"
+  ladders: "梯子", deliveryBox: "送餐區", playerSpawn: "玩家出生點", processingStations: "爐台", objects: "營地物件"
 };
 
 // Rules every published map must meet: exactly one ground at the locked height
@@ -656,7 +656,7 @@ export function publishedMapProblems(document) {
   // below the locked main ground would silently replace it.
   if (ground.y > GROUND_LOCKED_Y) return ["有固定地面（X=" + Math.round(ground.x) + "，Y=" + ground.y + "）放在主地面下方，匯出時會被誤當成主地面"];
   const stations = document.processingStations || [];
-  if (stations.length && stations.every(station => Number(station.minPartySize) > 1)) return ["加工台全部勾選了「只在四人時出現」，1～3 人會沒有加工台；請至少留一座不勾選"];
+  if (stations.length && stations.every(station => Number(station.minPartySize) > 1)) return ["爐台全部勾選了「只在四人時出現」，1～3 人會沒有爐台；請至少留一座不勾選"];
   const bottom = ground.y + ground.h;
   return items.filter(item => item.bottom > bottom).map(item =>
     item.section + (item.id ? " " + item.id : "") + "（X=" + Math.round(item.x) + "）低於地面底部 " + Math.ceil(item.bottom - bottom) + "px");
@@ -928,8 +928,8 @@ export function publishedMapObjects(doc) {
     if (pr.type === 'table') { const w = pr.width || 128; add({ type: 'longtable', x: pr.x - w / 2, y: pr.y - 48, w, h: 48, label: '長桌' }); }
     if (pr.type === 'trash') add({ type: 'trash', x: pr.x, y: pr.y - 48, w: 48, h: 48, label: '垃圾桶' });
   });
-  (doc?.processingStations || L.processingStations || []).forEach(st => add({ type: 'processing', x: st.x - 32, y: st.y - 48, w: 64, h: 48, label: '加工台', ...(Number(st.minPartySize) === 4 ? { fourPlayerOnly: true } : {}) }));
-  if (L.deliveryBox) add({ type: 'delivery', x: L.deliveryBox.x - 32, y: L.deliveryBox.y - 48, w: 64, h: 48, label: '交付台' });
+  (doc?.processingStations || L.processingStations || []).forEach(st => add({ type: 'processing', x: st.x - 32, y: st.y - 48, w: 64, h: 48, label: '爐台', ...(Number(st.minPartySize) === 4 ? { fourPlayerOnly: true } : {}) }));
+  if (L.deliveryBox) add({ type: 'delivery', x: L.deliveryBox.x - 32, y: L.deliveryBox.y - 48, w: 64, h: 48, label: '送餐區' });
   if (L.playerSpawn) add({ type: 'spawn', x: L.playerSpawn.x - 16, y: L.playerSpawn.y - 32, w: 32, h: 32, label: '玩家出生點' });
   (L.objects || []).forEach(o => add(o.type === 'ladder' ? { ...o, w: LADDER_WIDTH } : { ...o }));
   return doc?.stageConfig ? settleMonsterRanges(objs, doc.stageConfig.enemies) : objs;

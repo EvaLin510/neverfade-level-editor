@@ -1,6 +1,6 @@
 // Pre-publish stage check. One report feeds both the side panel and the publish
 // dialog, and a stage that fails any line cannot be published.
-import { enemyCountForParty } from "./editor-core.mjs?v=20270102n";
+import { enemyCountForParty } from "./editor-core.mjs?v=20270103a";
 
 // Must match the game (docs/spec.md section 10, balance config.partyScaling).
 const PARTY_RESPAWN = { 2: 1, 3: 0.6667, 4: 0.5 };
@@ -138,7 +138,7 @@ export function checkStage(document = {}) {
   // (2027-01-02: one new dish blocked all Lab builds), so it blocks publish.
   const emptyDishes = (config.customContent?.dishes || []).filter(dish => !Array.isArray(dish.recipe) || !dish.recipe.length);
   const lines = [
-    { ok: four > 0, label: "四人加工台", text: four ? "已放 " + four + " 座" : "沒有放：再放一座加工台，勾選「只在四人時出現」" },
+    { ok: four > 0, label: "四人爐台", text: four ? "已放 " + four + " 座" : "沒有放：再放一座爐台，勾選「只在四人時出現」" },
     { ok: !blocked.length, label: "平台", text: blocked.length ? blocked.join("\n") : "全部到得了" },
     ...(ordered ? [] : [{ ok: false, label: "菜單", text: "沒有任何目標" }]),
     ...(emptyDishes.length ? [{ ok: false, label: "菜色配方", text: emptyDishes.map(dish => "「" + (dish.name || dish.id) + "」").join("、") + " 配方是空的：補上配方或刪掉這道菜，不然遊戲讀不進地圖" }] : [])

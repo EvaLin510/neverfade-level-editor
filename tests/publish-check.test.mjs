@@ -11,7 +11,7 @@ test("a valid map has no problems; the ground's own bottom edge is allowed", () 
 
 test("an object below the ground is named with its position and distance", () => {
   assert.deepEqual(publishedMapProblems(map({ ladders: [{ id: "149", x: 98, y: 300, h: 122 }] })), ["梯子 149（X=98）低於地面底部 12px"]);
-  assert.deepEqual(publishedMapProblems(map({}, { processingStations: [{ id: "station_1", x: 467, y: 415 }] })), ["加工台 station_1（X=467）低於地面底部 5px"]);
+  assert.deepEqual(publishedMapProblems(map({}, { processingStations: [{ id: "station_1", x: 467, y: 415 }] })), ["爐台 station_1（X=467）低於地面底部 5px"]);
   assert.deepEqual(publishedMapProblems(map({ playerSpawn: { x: 40, y: 411 } })), ["玩家出生點（X=40）低於地面底部 1px"]);
 });
 

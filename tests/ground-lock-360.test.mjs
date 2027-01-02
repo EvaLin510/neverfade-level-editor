@@ -32,7 +32,7 @@ test("loading corrects ground 359 -> 360, other objects untouched, height kept",
 });
 
 test("normalize (draft load / export grounding) locks ground and re-seats riders", () => {
-  const rider = { id: 3, type: "processing", x: 200, y: 359 - 48, w: 64, h: 48, label: "加工台" };
+  const rider = { id: 3, type: "processing", x: 200, y: 359 - 48, w: 64, h: 48, label: "爐台" };
   const { objects, invalid } = normalizeObjectsToLand([ground359, rider]);
   assert.deepEqual(invalid, []);
   assert.equal(objects[0].y, 360);

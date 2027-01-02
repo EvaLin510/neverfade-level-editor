@@ -85,7 +85,7 @@ test("one line per ingredient: normal menu, with the reserve dishes added, and w
 test("a stage without a four-player station is refused", () => {
   const report = checkStage(stage({ stations: [{ id: "a" }] }));
   assert.equal(report.ok, false);
-  assert.match(report.lines.find(x => x.label === "四人加工台").text, /沒有放/);
+  assert.match(report.lines.find(x => x.label === "四人爐台").text, /沒有放/);
 });
 
 test("node counts follow the game: typed spots always spawn, random ones fill the quota", () => {
