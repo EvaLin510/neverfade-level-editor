@@ -309,7 +309,7 @@
       "x": 589,
       "y": 360
     },
-    "sharedRevision": 5
+    "sharedRevision": 6
   },
   "processingStations": [
     {
@@ -1105,14 +1105,6 @@
               "qty": 3
             }
           ]
-        },
-        {
-          "id": "dish_mye6efiz",
-          "name": "新成品",
-          "deliveryValue": 0,
-          "weight": 1,
-          "smoke": true,
-          "recipe": []
         }
       ]
     }
