@@ -15,70 +15,70 @@
         "h": 50
       },
       {
-        "id": "editor_platform_82",
+        "id": "editor_platform_417",
         "x": 1032,
         "y": 328,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_84",
+        "id": "editor_platform_418",
         "x": 30,
         "y": 300,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_83",
+        "id": "editor_platform_419",
         "x": 496,
         "y": 270,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_85",
+        "id": "editor_platform_420",
         "x": 1070,
         "y": 268,
         "w": 120,
         "h": 14
       },
       {
-        "id": "editor_platform_86",
+        "id": "editor_platform_421",
         "x": 825,
         "y": 268,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_87",
+        "id": "editor_platform_422",
         "x": 1013,
         "y": 208,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_88",
+        "id": "editor_platform_423",
         "x": 75,
         "y": 180,
         "w": 191,
         "h": 14
       },
       {
-        "id": "editor_platform_89",
+        "id": "editor_platform_424",
         "x": 917,
         "y": 148,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_90",
+        "id": "editor_platform_425",
         "x": 1,
         "y": 120,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_91",
+        "id": "editor_platform_426",
         "x": 1040,
         "y": 90,
         "w": 160,
@@ -167,7 +167,7 @@
     ],
     "props": [
       {
-        "id": "long_table_110",
+        "id": "long_table_448",
         "type": "table",
         "x": 697,
         "y": 360,
@@ -177,14 +177,14 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_111",
+        "id": "trash_can_449",
         "type": "trash",
         "x": 963,
         "y": 360,
         "interactionRadius": 36
       },
       {
-        "id": "long_table_116",
+        "id": "long_table_450",
         "type": "table",
         "x": 570,
         "y": 270,
@@ -194,7 +194,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "long_table_117",
+        "id": "long_table_451",
         "type": "table",
         "x": 504,
         "y": 360,
@@ -216,55 +216,55 @@
         "minX": 834,
         "maxX": 974,
         "y": 268,
-        "platformId": "editor_platform_86",
+        "platformId": "editor_platform_421",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 497,
         "maxX": 637,
         "y": 270,
-        "platformId": "editor_platform_83",
+        "platformId": "editor_platform_419",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 925,
         "maxX": 1075,
         "y": 148,
-        "platformId": "editor_platform_89",
+        "platformId": "editor_platform_424",
         "monsterTypeId": "__random__"
       }
     ],
     "ladders": [
       {
-        "id": "94",
+        "id": "429",
         "x": 98,
         "y": 300,
         "w": 28,
         "h": 60
       },
       {
-        "id": "95",
+        "id": "430",
         "x": 907,
         "y": 268,
         "w": 28,
         "h": 92
       },
       {
-        "id": "96",
+        "id": "431",
         "x": 595,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "97",
+        "id": "432",
         "x": 1035,
         "y": 328,
         "w": 28,
         "h": 32
       },
       {
-        "id": "98",
+        "id": "433",
         "x": 953,
         "y": 148,
         "w": 32,
@@ -279,7 +279,8 @@
     "playerSpawn": {
       "x": 235,
       "y": 360
-    }
+    },
+    "sharedRevision": 2
   },
   "processingStations": [
     {
@@ -298,7 +299,7 @@
   ],
   "stageConfig": {
     "timeSec": 420,
-    "enemyWaveIntervalSec": 60,
+    "enemyWaveIntervalSec": 65,
     "nodeRespawnSec": 55,
     "goals": {
       "stewed_chicken": 2,
