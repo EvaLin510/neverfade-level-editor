@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 5,
+  "revision": 6,
   "customContent": {
     "ingredients": [
       {
@@ -715,14 +715,6 @@
             "qty": 3
           }
         ]
-      },
-      {
-        "id": "dish_mye6efiz",
-        "name": "新成品",
-        "deliveryValue": 0,
-        "weight": 1,
-        "smoke": true,
-        "recipe": []
       }
     ]
   }

@@ -1002,14 +1002,6 @@
               "qty": 3
             }
           ]
-        },
-        {
-          "id": "dish_mye6efiz",
-          "name": "新成品",
-          "deliveryValue": 0,
-          "weight": 1,
-          "smoke": true,
-          "recipe": []
         }
       ]
     }
