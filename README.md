@@ -22,11 +22,12 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 ## Layout
 
 - Blue = affects only the selected stage; orange = shared by every stage.
-- Left panel: **放置物件** (this stage) and **全部關卡共用** (dishes, monsters, gathering points, ingredients).
-- Right panel: **選取物件**, **本關設定** and **菜單與星級** (this stage).
+- Left panel: data shared by every stage only (dishes, monsters, gathering points, ingredients).
+- Right panel: **放置物件** (stays open while you place several objects), **選取物件**, **本關設定** and **菜單與星級** (this stage).
 - **全域資訊欄** and **關卡資訊欄** above the canvas fold the left and right panels: **−** means open, **＋** means folded.
 - Every collapsible section starts folded each time the editor opens; what you open stays open until you reload. A failed map in the publish check still opens by itself.
-- Header: **關卡操作** (copy/paste a stage, new draft, clear), then **載入線上版本**, **線上自動發布此關卡** and **線上自動發布全部關卡** (each map is checked before it is sent). There is no local import or export.
+- Header: the stage picker and **關卡操作** (copy/paste a stage, new draft, clear).
+- Above the canvas, so they also work in fullscreen: **儲存草稿**, **載入線上版本**, **線上自動發布此關卡** and **線上自動發布全部關卡** (each map is checked before it is sent). There is no local import or export.
 
 ## Processing stations
 
@@ -116,7 +117,7 @@ The public `published/` directory contains only production map configuration con
 The private game's CI checks out this public repository read-only, validates the manifest, camp schema, and every allow-listed stage JSON, then imports them into `data/balance.json` and embedded `DEFAULT_DATA` before tests/build. Stage JSON can now be published individually for any existing stage and updates only `config.stageLayouts[stageId]` and that stage's `processingStations`. Unlisted stages continue using the legacy shared layout. The CI artifact includes `published-map-version.json`, which records the exact public repository commit and imported stage map paths.
 
 
-The editor publishes maps directly through a dedicated Cloudflare Worker. Enter the publisher password in the header and press **線上自動發布此關卡**, or **線上自動發布全部關卡** to send the camp and every stage. The Worker validates the map type and ID, writes the map JSON to the correct path, then updates `published/manifest.json`. No local download or manual upload is involved. The publisher password is held only in the current page session and is never saved to browser storage.
+The editor publishes maps directly through a dedicated Cloudflare Worker. Enter the publisher password above the canvas and press **線上自動發布此關卡**, or **線上自動發布全部關卡** to send the camp and every stage. The Worker validates the map type and ID, writes the map JSON to the correct path, then updates `published/manifest.json`. No local download or manual upload is involved. The publisher password is held only in the current page session and is never saved to browser storage.
 
 The GitHub fine-grained token and publisher password are stored as Cloudflare Worker Secrets; neither is embedded in the public editor. The GitHub token should be restricted to this repository with **Contents: Read and write**. The Worker accepts requests only from the published GitHub Pages origin and only writes the supported map paths. Configure these Worker Secrets before publishing:
 - `GITHUB_TOKEN`: fine-grained token with Contents read/write access to this repository.

@@ -232,10 +232,10 @@ test("the editor exposes selected-part duplication and configurable jump guides"
 });
 
 
-test("maps go online straight from the header; no local upload or download path",()=>{
+test("maps go online straight from the toolbar; no local upload or download path",()=>{
   const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
-  const header=html.slice(html.indexOf("<header>"),html.indexOf("</header>"));
-  const online=header.slice(header.indexOf('<div class="online"'));
+  const bar=html.slice(html.indexOf('<div class="bar save-bar">'),html.indexOf('id="publishPath"'));
+  const online=bar.slice(bar.indexOf('<div class="online"'));
   for(const label of ["載入線上版本","線上自動發布此關卡","線上自動發布全部關卡"])assert.ok(online.includes(">"+label+"</button>"),label);
   assert.ok(!online.includes("<details"),"online buttons are not hidden in a menu");
   assert.doesNotMatch(html,/type="file"|\.download=|createObjectURL|importBtn|exportBtn|batchExport/i);
@@ -481,12 +481,12 @@ test("stage selector is always visible in header, single entry outside collapsib
   }
 });
 
-test("left panel: map objects first, palette 3 columns compact", () => {
+test("left panel holds only shared data; the palette is 3 compact columns on the right", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const left = html.slice(html.indexOf('<aside class="panel">'), html.indexOf('<section class="workspace">'));
-  // 2026-12-31 reorganisation: this stage's palette first, then the data shared
-  // by every stage under its own clearly marked tab.
-  const order = ["只影響這一關", "地圖物件", "影響全部關卡", "菜色定義", "怪物種類", "採集點種類", "原料定義"];
+  // 2027-01-02: the palette moved to the right, so the left is shared data only.
+  assert.doesNotMatch(left, /只影響這一關|地圖物件|class="tabs"/);
+  const order = ["影響全部關卡", "菜色定義", "怪物種類", "採集點種類", "原料定義"];
   let pos = -1;
   for (const marker of order) {
     const next = left.indexOf(marker, pos + 1);

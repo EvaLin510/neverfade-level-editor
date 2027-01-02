@@ -20,10 +20,9 @@ test("each settings area says whether it affects one stage or all of them", () =
   const right = markup.slice(markup.indexOf('<aside class="panel right">'));
   const shared = left.slice(left.indexOf('data-pane="shared"'));
   assert.match(shared, /class="scope global"><b>影響全部關卡/);
-  assert.match(left.slice(0, left.indexOf('data-pane="shared"')), /<b>只影響這一關<\/b>/);
   assert.match(right, /<b>只影響這一關<\/b>/);
   for (const id of ["globalDishList", "monsterCatalog", "nodeCatalog", "ingredientCatalog"]) assert.ok(shared.includes(`id="${id}"`), id);
-  for (const id of ["inspector", "stageMetaEditor", "menuList", "starThresholdEditor"]) assert.ok(right.includes(`id="${id}"`), id);
+  for (const id of ["palette", "inspector", "stageMetaEditor", "menuList", "starThresholdEditor"]) assert.ok(right.includes(`id="${id}"`), id);
 });
 
 test("catalog rows render their remove buttons instead of NaN", () => {
@@ -42,4 +41,16 @@ test("every menu starts folded; only a failed publish check opens by itself", ()
   for (const tag of markup.match(/<details[^>]*>/g)) assert.doesNotMatch(tag, /\sopen/, tag);
   const opened = script.match(/<details[^\n]{0,80}? open'/g) || [];
   assert.deepEqual(opened, ["<details'+(x.ok?'':' open'"]);
+});
+
+test("everything needed to save and publish stays reachable in fullscreen", () => {
+  // .workspace is the element that goes fullscreen; anything outside it disappears.
+  const workspace = markup.slice(markup.indexOf('<section class="workspace">'), markup.indexOf("</section>"));
+  for (const id of ["draftStatus", "saveBtn", "fetchPublishedBtn", "publishPassword", "publishBtn", "publishAllBtn", "publishPath", "toast"]) assert.ok(workspace.includes(`id="${id}"`), id);
+});
+
+test("placing an object keeps the palette open; picking one on the map shows its settings", () => {
+  assert.match(markup, /data-tab="place" aria-selected="true">放置物件/);
+  assert.match(script, /select\(o\.id,true\)/);
+  assert.match(script, /if\(id!==null&&!keepTab\)showTab\('right','object'\)/);
 });
