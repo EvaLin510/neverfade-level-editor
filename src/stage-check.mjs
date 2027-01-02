@@ -1,6 +1,6 @@
 // Pre-publish stage check. One report feeds both the side panel and the publish
 // dialog, and a stage that fails any line cannot be published.
-import { enemyCountForParty } from "./editor-core.mjs?v=20270102f";
+import { enemyCountForParty } from "./editor-core.mjs?v=20270102g";
 
 // Must match the game (docs/spec.md section 10, balance config.partyScaling).
 const PARTY_RESPAWN = { 2: 1, 3: 0.6667, 4: 0.5 };
@@ -70,27 +70,29 @@ function checkSupply(document) {
         const monster = monsters.find(item => item.id === entry.id);
         return sum + enemyCountForParty(entry.count, party, monster?.rank) * perKill(monster);
       }, 0);
-      // Reserve dishes count for gathering; for monster drops they are a bonus.
-      const gathers = gathered > 0 || type && !dropped;
-      const wanted = (normal[id] || 0) + (gathers ? reserve[id] || 0 : 0), none = !gathered && !dropped;
-      const warn = none && !type && !wanted; // only reserve dishes ask for something this stage never gives
-      const have = Math.floor(gathered + dropped), need = Math.ceil((warn ? reserve[id] : wanted) / SUPPLY_LOAD - 1e-9);
-      if (warn && !need) continue;
+      // Gathering must cover both menus in one line. Drops must cover the normal menu;
+      // a second line says whether the reserve dishes fit too, as a reminder only.
+      const gathers = gathered > 0 || type && !dropped, none = !gathered && !dropped;
+      const base = normal[id] || 0, extra = reserve[id] || 0, have = Math.floor(gathered + dropped);
       const unit = gathers ? (dropped ? "份採集＋掉落" : "份採集") : dropped || monsters.some(perKill) ? "份掉落" : "份";
-      const nodes = type && need > have ? Math.ceil((need - have) / perNode(type)) : 0;
-      const worst = rows.get(id), row = { name, type: gathers ? type : null, unit, party, have, need, none, warn, nodes: Math.max(nodes, worst?.nodes || 0) };
-      if (!worst || need - have > worst.need - worst.have) rows.set(id, row); else worst.nodes = row.nodes;
+      const menus = gathers ? [["", base + extra]] : [["基本菜單", base], [base ? "加上備用" : "備用菜單", extra && base + extra]];
+      for (const [menu, wanted] of menus) {
+        if (!wanted) continue;
+        const key = id + "/" + menu, worst = rows.get(key), need = Math.ceil(wanted / SUPPLY_LOAD - 1e-9), bonus = !gathers && menu !== "基本菜單";
+        const nodes = Math.max(gathers && need > have ? Math.ceil((need - have) / perNode(type)) : 0, worst?.nodes || 0);
+        if (!worst || need - have > worst.need - worst.have) rows.set(key, { name, menu, bonus, type: gathers ? type : null, unit, party, have, need, none, nodes }); else worst.nodes = nodes;
+      }
     }
   }
   const spare = spots.filter(spot => spot.resourceTypeId === "__disabled__").length;
-  return [...rows.values()].map(({ name, type, unit, party, have, need, none, warn, nodes }) => {
-    const short = need - have, missing = none ? "這關沒有來源，" : "";
-    const fix = warn ? "只有備用菜用到，這關沒有來源；不影響發布"
-      : short <= 0 ? ""
+  return [...rows.values()].map(({ name, menu, bonus, type, unit, party, have, need, none, nodes }) => {
+    const short = need - have, warn = bonus && short > 0, missing = none ? "這關沒有來源，" : "";
+    const fix = short <= 0 ? ""
+      : bonus ? missing + "少 " + short + " 份；不影響發布"
       : missing + "少 " + short + " 份：" + (!type ? (none ? "加入會掉「" + name + "」的怪物" : "增加每波怪物") + "，或減少菜單道數"
         : !Number.isFinite(nodes) ? "關卡時間太短，採不到一次"
         : "再放 " + nodes + " 個「" + (type.name || name) + "」" + (spare ? "，或改用停用的點（有 " + spare + " 個）" : ""));
-    return { ok: warn || short <= 0, warn, label: name, have, need, unit, party, text: fix };
+    return { ok: bonus || short <= 0, warn, label: name, menu, have, need, unit, party, text: fix };
   });
 }
 
@@ -129,7 +131,7 @@ export function unreachablePlatforms(layout = {}) {
   });
 }
 
-// { ok, supply: [{ok,warn,label,have,need,unit,party,text}], lines: [{ok,label,text}] }
+// { ok, supply: [{ok,warn,label,menu,have,need,unit,party,text}], lines: [{ok,label,text}] }
 export function checkStage(document = {}) {
   const config = document.stageConfig || {}, supply = checkSupply(document), blocked = unreachablePlatforms(document.layout);
   const four = (document.processingStations || []).filter(station => Number(station.minPartySize) === 4).length;

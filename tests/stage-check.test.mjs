@@ -61,13 +61,22 @@ test("an ingredient without any source is named: refused on the menu, a reminder
   assert.match(nowhere(refused).text, /^這關沒有來源，少 \d+ 份/);
   const reminded = checkStage(only({ herb: 1 }, { ingredients }, { reserveGoals: { ore: 2 } }));
   assert.deepEqual([reminded.ok, nowhere(reminded).ok, nowhere(reminded).warn], [true, true, true]);
-  assert.match(nowhere(reminded).text, /只有備用菜用到.*不影響發布/);
+  assert.match(nowhere(reminded).text, /^這關沒有來源，少 \d+ 份；不影響發布$/);
   const unplaced = herbRow(stage({ herbs: 0 }));
   assert.match(unplaced.text, /^這關沒有來源，少 31 份：再放 3 個/);
 });
 
 test("too few monsters for the meat on the menu is refused", () => {
   assert.equal(checkStage(stage({ wolves: 1 })).supply.find(x => x.label === "獸肉").ok, false);
+});
+
+test("drops are shown against the normal menu and, as a reminder, with the reserve dishes added", () => {
+  const meat = document => checkStage(document).supply.filter(x => x.label === "獸肉").map(x => [x.menu, x.ok, x.warn, x.have >= x.need]);
+  assert.deepEqual(meat(stage({ wolves: 2 })), [["基本菜單", true, false, true], ["加上備用", true, true, false]]);
+  assert.deepEqual(meat(stage({ wolves: 4 })), [["基本菜單", true, false, true], ["加上備用", true, false, true]]);
+  assert.deepEqual(meat(stage({ wolves: 1 })), [["基本菜單", false, false, false], ["加上備用", true, true, false]]);
+  assert.equal(checkStage(stage({ wolves: 2 })).ok, true);
+  assert.match(checkStage(stage({ wolves: 2 })).supply.find(x => x.warn).text, /^少 \d+ 份；不影響發布$/);
 });
 
 test("a stage without a four-player station is refused", () => {
