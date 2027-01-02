@@ -170,23 +170,57 @@ export const LADDER_WIDTH = 28;
 // The delivery box only avoids the interact button itself, not the whole
 // right pad. Dragging shows these as translucent grey zones and a drop
 // inside one is rejected.
-export function facilityForbiddenZones(type, stageWidth = 1200) {
+//
+// Processing clearance (user decision 2027-01-02, later the same day): a
+// processing station keeps one player width (26, the player body width)
+// clear on both sides — the operator stands at its right side and another
+// player deposits from the left. So for a processing station the control
+// pads grow by that width, the map edges keep that width, and every other
+// facility is greyed out expanded by that width; dragging another facility
+// greys out each processing station expanded the same way.
+export const PROCESSING_CLEARANCE = 26;
+const CLEARANCE_FACILITY_TYPES = new Set(["processing", "longtable", "delivery", "trash"]);
+
+export function facilityForbiddenZones(type, stageWidth = 1200, objects = [], self = null) {
   const width = Math.max(1, Number(stageWidth) || 1200);
-  if (type === "delivery") return [{ x: width - 118, y: 284, w: 97, h: 97, label: "互動鈕" }];
-  if (type !== "processing" && type !== "longtable") return [];
-  const zones = [
-    { x: 0, y: 200, w: 185, h: 210, label: "手機左操作區" },
-    { x: width - 185, y: 200, w: 185, h: 210, label: "手機右操作區" },
-  ];
-  if (type === "processing") zones.push({ x: 0, y: 0, w: width, h: 72, label: "太高：加工材料會超出畫面" });
+  const zones = [];
+  if (type === "delivery") zones.push({ x: width - 118, y: 284, w: 97, h: 97, label: "互動鈕" });
+  if (type === "processing" || type === "longtable") {
+    const grow = type === "processing" ? PROCESSING_CLEARANCE : 0;
+    zones.push(
+      { x: 0, y: 200, w: 185 + grow, h: 210, label: "手機左操作區" },
+      { x: width - 185 - grow, y: 200, w: 185 + grow, h: 210, label: "手機右操作區" },
+    );
+  }
+  if (type === "processing") {
+    zones.push(
+      { x: 0, y: 0, w: width, h: 72, label: "太高：加工材料會超出畫面" },
+      { x: 0, y: 0, w: PROCESSING_CLEARANCE, h: 410, label: "加工臺左側需預留一人寬" },
+      { x: width - PROCESSING_CLEARANCE, y: 0, w: PROCESSING_CLEARANCE, h: 410, label: "加工臺右側需預留一人寬" },
+    );
+  }
+  if (CLEARANCE_FACILITY_TYPES.has(type)) {
+    for (const other of objects || []) {
+      if (!other || other === self || (self && other.id === self.id)) continue;
+      if (type !== "processing" && other.type !== "processing") continue;
+      if (type === "processing" && !CLEARANCE_FACILITY_TYPES.has(other.type)) continue;
+      zones.push({
+        x: (Number(other.x) || 0) - PROCESSING_CLEARANCE,
+        y: Number(other.y) || 0,
+        w: Math.max(1, Number(other.w) || 1) + PROCESSING_CLEARANCE * 2,
+        h: Math.max(1, Number(other.h) || 1),
+        label: "加工臺左右需預留一人寬",
+      });
+    }
+  }
   return zones;
 }
 
-export function facilityPlacementForbidden(object, stageWidth = 1200) {
+export function facilityPlacementForbidden(object, stageWidth = 1200, objects = []) {
   if (!object) return null;
   const x = Number(object.x) || 0, y = Number(object.y) || 0;
   const w = Math.max(1, Number(object.w) || 1), h = Math.max(1, Number(object.h) || 1);
-  for (const zone of facilityForbiddenZones(object.type, stageWidth)) {
+  for (const zone of facilityForbiddenZones(object.type, stageWidth, objects, object)) {
     if (x < zone.x + zone.w && x + w > zone.x && y < zone.y + zone.h && y + h > zone.y) return zone;
   }
   return null;

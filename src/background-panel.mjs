@@ -1,10 +1,10 @@
 // 全部關卡共用 → 背景、背景音樂, and the upload dialog. Everything it needs comes in through `env`:
 //   $ esc toast · catalog() tunes() links() set(links) · pictureUrl(background) · usedBy(id) stage names
 //   player() · upload(kind, prepared, progress) · remove(kind, id) · password() setPassword(text)
-import { CONTROL_STYLES } from "./editor-core.mjs?v=20270102l";
-import { FIRST_TUNE, NO_PICTURE, linkOf, setLink, styleName, tuneName } from "./backgrounds.mjs?v=20270102l";
-import { LIMITS, cleanName } from "./media.mjs?v=20270102l";
-import { prepareMusic, preparePicture } from "./prepare-upload.mjs?v=20270102l";
+import { CONTROL_STYLES } from "./editor-core.mjs?v=20270102m";
+import { FIRST_TUNE, NO_PICTURE, linkOf, setLink, styleName, tuneName } from "./backgrounds.mjs?v=20270102m";
+import { LIMITS, cleanName } from "./media.mjs?v=20270102m";
+import { prepareMusic, preparePicture } from "./prepare-upload.mjs?v=20270102m";
 
 export function createBackgroundPanel(env) {
   const { $, esc } = env, css = url => url ? ' style="background-image:url(&quot;' + esc(url) + '&quot;)"' : "";

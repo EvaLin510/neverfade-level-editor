@@ -1,5 +1,5 @@
 // Turns a chosen file into what the game can carry. Browser only.
-import { LIMITS, cleanName, gainFor, mediaType, problemWith } from "./media.mjs?v=20270102l";
+import { LIMITS, cleanName, gainFor, mediaType, problemWith } from "./media.mjs?v=20270102m";
 
 const bytesOf = async blob => new Uint8Array(await blob.arrayBuffer());
 

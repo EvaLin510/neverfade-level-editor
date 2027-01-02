@@ -320,7 +320,7 @@
     },
     {
       "id": "station_2",
-      "x": 968,
+      "x": 941,
       "y": 300,
       "interactionRadius": 58,
       "minPartySize": 4
@@ -374,7 +374,7 @@
       },
       {
         "id": "station_2",
-        "x": 968,
+        "x": 941,
         "y": 300,
         "interactionRadius": 58,
         "minPartySize": 4

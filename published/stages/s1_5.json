@@ -284,7 +284,7 @@
   "processingStations": [
     {
       "id": "station_1",
-      "x": 56,
+      "x": 59,
       "y": 120,
       "interactionRadius": 58
     },
@@ -324,7 +324,7 @@
     "processingStations": [
       {
         "id": "station_1",
-        "x": 56,
+        "x": 59,
         "y": 120,
         "interactionRadius": 58
       },
