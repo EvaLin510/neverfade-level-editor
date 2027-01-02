@@ -14,77 +14,77 @@
         "h": 50
       },
       {
-        "id": "editor_platform_10069",
+        "id": "editor_platform_15072",
         "x": 468,
         "y": 354,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_10070",
+        "id": "editor_platform_15073",
         "x": 1032,
         "y": 328,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_10071",
+        "id": "editor_platform_15074",
         "x": 496,
         "y": 270,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_10072",
+        "id": "editor_platform_15075",
         "x": 89,
         "y": 270,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_10073",
+        "id": "editor_platform_15076",
         "x": 1040,
         "y": 270,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_10074",
+        "id": "editor_platform_15077",
         "x": 788,
         "y": 268,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_10075",
+        "id": "editor_platform_15078",
         "x": 1015,
         "y": 210,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_10076",
+        "id": "editor_platform_15079",
         "x": 327,
         "y": 150,
         "w": 191,
         "h": 14
       },
       {
-        "id": "editor_platform_10077",
+        "id": "editor_platform_15080",
         "x": 870,
         "y": 150,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_10078",
+        "id": "editor_platform_15081",
         "x": 106,
         "y": 90,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_10079",
+        "id": "editor_platform_15082",
         "x": 1040,
         "y": 60,
         "w": 160,
@@ -144,7 +144,7 @@
         "resourceTypeId": "berry"
       },
       {
-        "x": 1185,
+        "x": 1082,
         "y": 246,
         "resourceTypeId": "berry"
       },
@@ -171,7 +171,7 @@
       {
         "x": 134,
         "y": 246,
-        "resourceTypeId": "__disabled__"
+        "resourceTypeId": "__random__"
       },
       {
         "x": 516,
@@ -189,14 +189,14 @@
         "resourceTypeId": "berry"
       },
       {
-        "x": 1110,
+        "x": 1053,
         "y": 186,
         "resourceTypeId": "herb"
       }
     ],
     "props": [
       {
-        "id": "long_table_10111",
+        "id": "long_table_15114",
         "type": "table",
         "x": 700,
         "y": 360,
@@ -206,7 +206,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_10112",
+        "id": "trash_can_15115",
         "type": "trash",
         "x": 963,
         "y": 360,
@@ -239,94 +239,101 @@
         "minX": 520,
         "maxX": 660,
         "y": 270,
-        "platformId": "editor_platform_10071",
+        "platformId": "editor_platform_15074",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 786,
         "maxX": 941,
         "y": 268,
-        "platformId": "editor_platform_10074",
+        "platformId": "editor_platform_15077",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 925,
         "maxX": 1029,
         "y": 150,
-        "platformId": "editor_platform_10077",
+        "platformId": "editor_platform_15080",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 91,
         "maxX": 251,
         "y": 270,
-        "platformId": "editor_platform_10072",
+        "platformId": "editor_platform_15075",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 326,
         "maxX": 518,
         "y": 150,
-        "platformId": "editor_platform_10076",
+        "platformId": "editor_platform_15079",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 1091,
         "maxX": 1251,
         "y": 270,
-        "platformId": "editor_platform_10073",
+        "platformId": "editor_platform_15076",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 107,
         "maxX": 267,
         "y": 90,
-        "platformId": "editor_platform_10078",
+        "platformId": "editor_platform_15081",
         "monsterTypeId": "__random__"
       }
     ],
     "ladders": [
       {
-        "id": "10083",
+        "id": "15086",
         "x": 98,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "10084",
+        "id": "15087",
         "x": 611,
         "y": 270,
         "w": 28,
         "h": 84
       },
       {
-        "id": "10085",
+        "id": "15088",
         "x": 1035,
         "y": 328,
         "w": 28,
         "h": 32
       },
       {
-        "id": "10086",
+        "id": "15089",
         "x": 148,
         "y": 90,
         "w": 28,
         "h": 128
       },
       {
-        "id": "10087",
+        "id": "15090",
         "x": 434,
         "y": 150,
         "w": 28,
         "h": 128
       },
       {
-        "id": "10088",
+        "id": "15091",
         "x": 892,
         "y": 268,
         "w": 28,
         "h": 92
+      },
+      {
+        "id": "15120",
+        "x": 1119,
+        "y": 60,
+        "w": 28,
+        "h": 135
       }
     ],
     "deliveryBox": {
@@ -338,7 +345,7 @@
       "x": 1060,
       "y": 60
     },
-    "sharedRevision": 5
+    "sharedRevision": 7
   },
   "processingStations": [
     {
@@ -356,8 +363,8 @@
     }
   ],
   "stageConfig": {
-    "timeSec": 420,
-    "enemyWaveIntervalSec": 95,
+    "timeSec": 450,
+    "enemyWaveIntervalSec": 99,
     "nodeRespawnSec": 50,
     "goals": {
       "stewed_chicken": 3,
@@ -372,18 +379,18 @@
       "dish_mye68tux": 1
     },
     "nodes": {
-      "berry": 3,
-      "herb": 1,
+      "berry": 6,
+      "herb": 6,
       "ore": 0
     },
     "enemies": [
       {
         "id": "mob_1a",
-        "count": 3
+        "count": 4
       },
       {
         "id": "mob_1b",
-        "count": 3
+        "count": 4.5
       }
     ],
     "processingStations": [
@@ -1108,22 +1115,18 @@
         },
         {
           "id": "dish_mye68tux",
-          "name": "花好月圓",
+          "name": "瘦子吃草",
           "deliveryValue": 1,
           "weight": 1,
           "smoke": true,
           "recipe": [
             {
               "ingredient": "果實",
-              "qty": 2
-            },
-            {
-              "ingredient": "獸肉",
-              "qty": 1
+              "qty": 3
             },
             {
               "ingredient": "草藥",
-              "qty": 3
+              "qty": 2
             }
           ]
         }
