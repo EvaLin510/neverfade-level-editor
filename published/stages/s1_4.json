@@ -14,63 +14,63 @@
         "h": 50
       },
       {
-        "id": "editor_platform_3677",
-        "x": 1007,
+        "id": "editor_platform_1728",
+        "x": 1004,
         "y": 330,
         "w": 120,
         "h": 14
       },
       {
-        "id": "editor_platform_3678",
+        "id": "editor_platform_1729",
         "x": 315,
         "y": 300,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_3679",
+        "id": "editor_platform_1730",
         "x": 496,
         "y": 270,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_3680",
+        "id": "editor_platform_1731",
         "x": 768,
         "y": 270,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_3681",
+        "id": "editor_platform_1732",
         "x": 346,
         "y": 240,
         "w": 100,
         "h": 14
       },
       {
-        "id": "editor_platform_3683",
+        "id": "editor_platform_1733",
         "x": 995,
         "y": 210,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_3682",
+        "id": "editor_platform_1734",
         "x": 92,
         "y": 180,
         "w": 80,
         "h": 14
       },
       {
-        "id": "editor_platform_3685",
+        "id": "editor_platform_1735",
         "x": 440,
         "y": 148,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_3684",
+        "id": "editor_platform_1736",
         "x": 303,
         "y": 120,
         "w": 150,
@@ -164,7 +164,7 @@
     ],
     "props": [
       {
-        "id": "long_table_3711",
+        "id": "long_table_1763",
         "type": "table",
         "x": 253,
         "y": 360,
@@ -174,7 +174,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_3712",
+        "id": "trash_can_1764",
         "type": "trash",
         "x": 811,
         "y": 360,
@@ -204,8 +204,8 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 849,
-        "maxX": 1189,
+        "minX": 846,
+        "maxX": 1186,
         "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
@@ -214,21 +214,21 @@
         "minX": 423,
         "maxX": 563,
         "y": 270,
-        "platformId": "editor_platform_3679",
+        "platformId": "editor_platform_1730",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 993,
         "maxX": 1148,
         "y": 210,
-        "platformId": "editor_platform_3683",
+        "platformId": "editor_platform_1733",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 91,
         "maxX": 171,
         "y": 180,
-        "platformId": "editor_platform_3682",
+        "platformId": "editor_platform_1734",
         "monsterTypeId": "__random__"
       },
       {
@@ -242,14 +242,14 @@
         "minX": 317,
         "maxX": 477,
         "y": 300,
-        "platformId": "editor_platform_3678",
+        "platformId": "editor_platform_1729",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 344,
         "maxX": 444,
         "y": 240,
-        "platformId": "editor_platform_3681",
+        "platformId": "editor_platform_1732",
         "monsterTypeId": "__random__"
       },
       {
@@ -262,22 +262,22 @@
     ],
     "ladders": [
       {
-        "id": "3688",
+        "id": "1739",
         "x": 611,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "3689",
+        "id": "1740",
         "x": 524,
         "y": 148,
-        "w": 20,
+        "w": 28,
         "h": 100
       }
     ],
     "deliveryBox": {
-      "x": 1068,
+      "x": 1038,
       "y": 330,
       "interactionRadius": 58
     },
@@ -285,12 +285,12 @@
       "x": 182,
       "y": 360
     },
-    "sharedRevision": 3
+    "sharedRevision": 4
   },
   "processingStations": [
     {
       "id": "station_1",
-      "x": 560,
+      "x": 561,
       "y": 360,
       "interactionRadius": 58
     },
@@ -334,7 +334,7 @@
     "processingStations": [
       {
         "id": "station_1",
-        "x": 560,
+        "x": 561,
         "y": 360,
         "interactionRadius": 58
       },
