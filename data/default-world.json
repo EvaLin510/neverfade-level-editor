@@ -302,7 +302,7 @@
   "stages": [
     {
       "id": "s1_1",
-      "name": "關卡1",
+      "name": "第 1關",
       "timeSec": 480,
       "goals": {
         "stewed_chicken": 2,
@@ -659,7 +659,7 @@
     },
     {
       "id": "s1_2",
-      "name": "關卡2",
+      "name": "第 2關",
       "timeSec": 480,
       "goals": {
         "stewed_chicken": 2,
@@ -1016,7 +1016,7 @@
     },
     {
       "id": "s1_3",
-      "name": "關卡3",
+      "name": "第 3關",
       "timeSec": 480,
       "goals": {
         "killElite": 1
@@ -1371,7 +1371,7 @@
     },
     {
       "id": "s1_4",
-      "name": "關卡4",
+      "name": "第 4關",
       "timeSec": 480,
       "goals": {
         "herb": 3
@@ -1730,7 +1730,7 @@
     },
     {
       "id": "s1_5",
-      "name": "關卡5",
+      "name": "第 5關",
       "timeSec": 480,
       "goals": {
         "killBoss": 1
@@ -2085,7 +2085,7 @@
     },
     {
       "id": "s2_1",
-      "name": "關卡6",
+      "name": "第 6關",
       "timeSec": 480,
       "goals": {
         "ore": 3
@@ -2440,7 +2440,7 @@
     },
     {
       "id": "s2_2",
-      "name": "關卡7",
+      "name": "第 7關",
       "timeSec": 480,
       "goals": {
         "herb": 1
@@ -2795,7 +2795,7 @@
     },
     {
       "id": "s2_3",
-      "name": "關卡8",
+      "name": "第 8關",
       "timeSec": 480,
       "goals": {
         "killElite": 1
@@ -3150,7 +3150,7 @@
     },
     {
       "id": "s2_4",
-      "name": "關卡9",
+      "name": "第 9關",
       "timeSec": 480,
       "goals": {
         "herb": 1
@@ -3509,7 +3509,7 @@
     },
     {
       "id": "s2_5",
-      "name": "關卡10",
+      "name": "第10關",
       "timeSec": 480,
       "goals": {
         "killBoss": 1
@@ -3864,7 +3864,7 @@
     },
     {
       "id": "s3_1",
-      "name": "關卡11",
+      "name": "第11關",
       "timeSec": 480,
       "goals": {
         "ore": 4
@@ -4219,7 +4219,7 @@
     },
     {
       "id": "s3_2",
-      "name": "關卡12",
+      "name": "第12關",
       "timeSec": 480,
       "goals": {
         "berry": 4
@@ -4574,7 +4574,7 @@
     },
     {
       "id": "s3_3",
-      "name": "關卡13",
+      "name": "第13關",
       "timeSec": 480,
       "goals": {
         "killElite": 1
@@ -4929,7 +4929,7 @@
     },
     {
       "id": "s3_4",
-      "name": "關卡14",
+      "name": "第14關",
       "timeSec": 480,
       "goals": {
         "berry": 4
@@ -5288,7 +5288,7 @@
     },
     {
       "id": "s3_5",
-      "name": "關卡15",
+      "name": "第15關",
       "timeSec": 480,
       "goals": {
         "killBoss": 1
@@ -5643,7 +5643,7 @@
     },
     {
       "id": "s4_1",
-      "name": "關卡16",
+      "name": "第16關",
       "timeSec": 480,
       "goals": {
         "ore": 5
@@ -5998,7 +5998,7 @@
     },
     {
       "id": "s4_2",
-      "name": "關卡17",
+      "name": "第17關",
       "timeSec": 480,
       "goals": {
         "herb": 5
@@ -6353,7 +6353,7 @@
     },
     {
       "id": "s4_3",
-      "name": "關卡18",
+      "name": "第18關",
       "timeSec": 480,
       "goals": {
         "killElite": 1
@@ -6708,7 +6708,7 @@
     },
     {
       "id": "s4_4",
-      "name": "關卡19",
+      "name": "第19關",
       "timeSec": 480,
       "goals": {
         "herb": 5
@@ -7067,7 +7067,7 @@
     },
     {
       "id": "s4_5",
-      "name": "關卡20",
+      "name": "第20關",
       "timeSec": 480,
       "goals": {
         "killBoss": 1

@@ -2,7 +2,7 @@
 // touch keys (user decision 2027-01-02: a stage only picks its background). Kept as the shared
 // list `customContent.backgrounds` [{ id, name, music, controls }], so it is merged and published
 // like dishes and monsters. Only backgrounds somebody set differently have an entry.
-import { CONTROL_STYLES } from "./editor-core.mjs?v=20270102m";
+import { CONTROL_STYLES } from "./editor-core.mjs?v=20270102n";
 
 // Stages without a picture show the plain night sky; they have a choice of their own.
 export const NO_PICTURE = { id: "default", name: "原本夜空" };

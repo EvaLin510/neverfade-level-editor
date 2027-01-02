@@ -136,7 +136,7 @@ test("all non-land objects snap to the nearest land surface beneath their footpr
   assert.equal(snapObjectToLand({type:"spawn",x:10,y:500,w:32,h:32},land).y,308);
 });
 
-test("land objects are exempt and unsupported objects are reported",()=>{
+test("land objects are exempt and floating objects drop to the nearest platform",()=>{
   const objects=[
     {id:"ground",type:"platform",x:0,y:340,w:400,h:70},
     {id:"platform2",type:"movingPlatform",x:50,y:200,w:100,h:14},
@@ -144,8 +144,10 @@ test("land objects are exempt and unsupported objects are reported",()=>{
   ];
   assert.deepEqual(snapObjectToLand(objects[1],objects),objects[1]);
   const result=normalizeObjectsToLand(objects);
-  assert.deepEqual(result.invalid,["floating"]);
-  assert.equal(result.objects[2].y,40);
+  assert.deepEqual(result.invalid,[]);
+  // Centre is past the ground's right edge: clamped inside, resting on top.
+  assert.equal(result.objects[2].x,336);
+  assert.equal(result.objects[2].y,312);
 });
 
 

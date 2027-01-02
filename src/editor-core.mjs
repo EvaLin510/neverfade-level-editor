@@ -259,10 +259,30 @@ export function findSupportingLand(object, objects=[]) {
   return pool[0];
 }
 
+// Facilities and resource nodes never float (user rule 2027-01-03): when
+// the object's centre is not over any platform, drop it onto the nearest
+// platform below-or-beside, clamped inside that platform's span.
+export function dropToNearestPlatform(object, objects=[]) {
+  const land=(objects||[]).filter(isLandObject);
+  if(!land.length) return null;
+  const w=Math.max(1,Number(object.w)||1), h=Math.max(1,Number(object.h)||1);
+  const centerX=Number(object.x||0)+w/2, bottom=Number(object.y||0)+h;
+  let best=null;
+  for(const surface of land){
+    const left=Number(surface.x||0), right=left+Math.max(1,Number(surface.w)||1), top=Number(surface.y)||0;
+    const dx=centerX<left?left-centerX:centerX>right?centerX-right:0;
+    const dy=top>=bottom-2?top-bottom:Math.abs(top-bottom)+10000;
+    const score=dx*4+dy;
+    if(!best||score<best.score) best={surface,left,right,top,score};
+  }
+  const x=Math.round(Math.max(best.left,Math.min(best.right-w,Number(object.x||0))));
+  return {...object,x,y:Math.max(0,Math.round(best.top-h))};
+}
+
 export function snapObjectToLand(object, objects=[]) {
   if(!object || isLandObject(object)) return {...object};
   const surface=findSupportingLand(object,objects);
-  if(!surface) return null;
+  if(!surface) return object.type==='ladder' ? null : dropToNearestPlatform(object,objects);
   return {...object,y:Math.max(0,Math.round(object.type==='ladder' ? Number(surface.y) : Number(surface.y)-Number(object.h||0)))};
 }
 
@@ -661,6 +681,15 @@ export function documentHash(document) {
   return text.length + ":" + h1.toString(16) + ":" + h2.toString(16);
 }
 
+// Display name hides the internal stage code: s2_1 shows as 第 6關,
+// s2_5 as 第10關 (two-digit space reserved so labels align).
+export function stageDisplayName(id) {
+  const match = /^s(\d+)_(\d+)$/.exec(String(id || ""));
+  if (!match) return String(id || "");
+  const number = (Number(match[1]) - 1) * 5 + Number(match[2]);
+  return "第" + String(number).padStart(2, " ") + "關";
+}
+
 export const LAB_URL = "https://neverfade-carry-history-lab.eva5107911.workers.dev";
 
 // Lab auto-deploy fires exactly once per publish action: always for a single
@@ -947,4 +976,17 @@ export function storedEnemyCountFromDuo(duo,rank){
  const count=Math.max(0,Math.floor(Number(duo)||0));
  if(rank==="boss")return count;
  return Math.floor(count/3)*2+(count%3)/2;
+}
+
+// Stage locks (user decision 2027-01-02): finished stages stay locked so a
+// stray edit or publish cannot change them. Stages 1-5 are locked by
+// default; the author's toggle is remembered per browser.
+export const DEFAULT_LOCKED_STAGES = ["s1_1", "s1_2", "s1_3", "s1_4", "s1_5"];
+export function lockedStageIds(stored) {
+  return new Set(Array.isArray(stored) ? stored.filter(id => typeof id === "string") : DEFAULT_LOCKED_STAGES);
+}
+export function toggleStageLock(stored, stageId) {
+  const locked = lockedStageIds(stored);
+  if (locked.has(stageId)) locked.delete(stageId); else locked.add(stageId);
+  return [...locked].sort();
 }

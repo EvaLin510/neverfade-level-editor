@@ -41,3 +41,27 @@ test("a map whose stations are all four-player-only cannot be published", () => 
   assert.match(publishedMapProblems(map({}, { processingStations: [four] }))[0], /至少留一座/);
   assert.deepEqual(publishedMapProblems(map({}, { processingStations: [four, normal] })), []);
 });
+
+test("stages 1-5 are locked by default and the toggle round-trips", async () => {
+  const { DEFAULT_LOCKED_STAGES, lockedStageIds, toggleStageLock } = await import("../src/editor-core.mjs");
+  assert.deepEqual(DEFAULT_LOCKED_STAGES, ["s1_1", "s1_2", "s1_3", "s1_4", "s1_5"]);
+  assert.ok(lockedStageIds(null).has("s1_5") && !lockedStageIds(null).has("s2_1"));
+  const unlocked = toggleStageLock(null, "s1_1");
+  assert.ok(!lockedStageIds(unlocked).has("s1_1") && lockedStageIds(unlocked).has("s1_2"));
+  assert.ok(lockedStageIds(toggleStageLock(unlocked, "s1_1")).has("s1_1"));
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(html.includes("已鎖定，不能發布"), "publish path refuses locked stages");
+  assert.ok(html.includes("stageLockBtn"), "lock toggle button exists");
+});
+
+test("a dish with an empty recipe blocks publishing", async () => {
+  const { checkStage } = await import("../src/stage-check.mjs");
+  const document = {
+    layout: { platforms: [{ id: "ground", x: 0, y: 360, w: 1200, h: 50 }] },
+    processingStations: [{ id: "a", x: 400, y: 360 }, { id: "b", x: 600, y: 360, minPartySize: 4 }],
+    stageConfig: { goals: { dish_x: 1 }, customContent: { dishes: [{ id: "dish_x", name: "新成品", recipe: [] }] } }
+  };
+  const report = checkStage(document);
+  assert.equal(report.ok, false);
+  assert.match(report.lines.find(line => line.label === "菜色配方").text, /新成品.*配方是空的/);
+});
