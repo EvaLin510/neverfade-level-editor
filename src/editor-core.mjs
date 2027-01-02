@@ -619,6 +619,7 @@ export function buildCustomContent(catalog = {}, dishes = []) {
     ingredients: JSON.parse(JSON.stringify(catalog.ingredients || [])),
     nodeTypes: JSON.parse(JSON.stringify(catalog.collection?.nodeTypes || [])),
     monsters: JSON.parse(JSON.stringify(catalog.monsters || [])),
+    ...(Array.isArray(catalog.backgrounds) ? { backgrounds: JSON.parse(JSON.stringify(catalog.backgrounds)) } : {}),
     // Global dish definitions only: strip per-stage target/reserve counts.
     dishes: globalDishes.map(d => {
       const { target, reserve, ...definition } = d || {};
@@ -639,6 +640,7 @@ export function catalogFromCustomContent(baseCatalog = {}, custom = null) {
   if (Array.isArray(custom.monsters) && custom.monsters.length) {
     next.monsters = JSON.parse(JSON.stringify(custom.monsters));
   }
+  if (Array.isArray(custom.backgrounds)) next.backgrounds = JSON.parse(JSON.stringify(custom.backgrounds));
   if (Array.isArray(custom.dishes) && custom.dishes.length) {
     // Dish definitions are global. Older publishes carried the stage menu
     // here; strip any per-stage counts so one stage cannot leak its
@@ -678,8 +680,9 @@ function contentHash(document) {
   const rename = value => {
     if (Array.isArray(value)) return value.map(rename);
     if (!value || typeof value !== "object") return value;
-    // The stamp says which shared settings a publish was based on; it is not part of the map.
-    return Object.fromEntries(Object.entries(value).filter(([key]) => key !== "sharedRevision").map(([key, child]) => {
+    // The stamp says which shared settings a publish was based on, and an upload only travels in
+    // this file; neither is part of the map.
+    return Object.fromEntries(Object.entries(value).filter(([key]) => key !== "sharedRevision" && key !== "upload").map(([key, child]) => {
       const serial = (key === "id" || key === "platformId") && /^(.*?)(\d+)$/.exec(String(child));
       if (!serial || !/^(editor_(moving_)?platform_|long_table_|trash_can_)?$/.test(serial[1])) return [key, rename(child)];
       if (!seen.has(child)) seen.set(child, serial[1] + "#" + seen.size);
@@ -851,11 +854,10 @@ export function backgroundChoices(catalog, isCamp) {
   return isCamp ? [...(catalog || [])] : [{ id: "", name: "原本夜空" }, ...(catalog || [])];
 }
 
-// ---- Touch key look (layout.controls) ----
-// "" = today's look, for dark scenes, and is left out of the published map;
-// "bright" = the same glass with dark-outlined labels. One choice per map.
+// ---- Touch key look ----
+// "" = the look for dark scenes; "bright" = the same glass with dark-outlined labels.
+// Chosen per background (src/backgrounds.mjs), no longer per map.
 export const CONTROL_STYLES = [{ id: "", name: "暗背景版（預設）" }, { id: "bright", name: "亮背景版" }];
-export function publishedControls(id) { return id === "bright" ? { controls: id } : {}; }
 
 // Published enemy counts keep the game's own unit (solo baseline; the game
 // spawns ceil(count * (1 + 0.5 * (party - 1)))). The editor shows and accepts

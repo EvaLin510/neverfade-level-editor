@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 2,
+  "revision": 3,
   "customContent": {
     "ingredients": [
       {
@@ -682,6 +682,13 @@
             "qty": 1
           }
         ]
+      }
+    ],
+    "backgrounds": [
+      {
+        "id": "market",
+        "name": "台灣菜市場",
+        "controls": "bright"
       }
     ]
   }

@@ -8,6 +8,8 @@ import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { sameDocument, withGlobalCatalog } from "../src/editor-core.mjs";
 import { resolveShared, staleMap } from "../src/online-sync.mjs";
+import { CARRIER, FOLDERS } from "../src/media.mjs";
+import { settleUploads } from "./settle-uploads.mjs";
 
 // docs: { label: document }, oldest publish first. versions(label): newest first [{ message, document }].
 export function settle({ file, docs, versions }) {
@@ -15,7 +17,8 @@ export function settle({ file, docs, versions }) {
   for (const [label, document] of Object.entries(docs)) {
     const good = staleMap(versions(label));
     if (good) putBack.push(label);
-    next[label] = withGlobalCatalog(good || document, shared);
+    const { upload: _arrived, ...layout } = (good || document).layout || {};
+    next[label] = withGlobalCatalog({ ...(good || document), layout }, shared);
   }
   return { file: { schemaVersion: 1, revision, customContent: shared }, docs: next, putBack };
 }
@@ -37,7 +40,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       try { return [{ message, document: JSON.parse(git("show", sha + ":" + paths[label]).replace(/(?:\\n)+\s*$/, "")) }]; } catch { return []; }
     })
   });
+  // Uploaded pictures and music, piece by piece in the carrier's history.
+  const lists = Object.fromEntries(Object.entries(FOLDERS).map(([kind, { dir }]) => [kind, read("published/" + dir + "/index.json")]));
+  const carried = git("log", "-400", "--format=%H", "--grep=^Publish map", "--", paths[CARRIER]).trim().split("\n").filter(Boolean).reverse().map(sha => {
+    try { const text = git("show", sha + ":" + paths[CARRIER]); return text.includes('"upload"') ? JSON.parse(text) : null; } catch { return null; }
+  });
+  const uploads = settleUploads(carried, lists);
+  for (const [file, bytes] of uploads.files) fs.writeFileSync("published/" + file, bytes);
+  for (const file of uploads.removed) fs.rmSync("published/" + file, { force: true });
+  for (const note of uploads.notes) console.log(note);
   const write = (path, value) => fs.writeFileSync(path, JSON.stringify(value, null, 2) + "\n");
   for (const label of labels) if (!sameDocument(result.docs[label], before[label])) { write(paths[label], result.docs[label]); console.log("settled " + label + (result.putBack.includes(label) ? " (older map put back)" : "")); }
+  for (const [kind, { dir }] of Object.entries(FOLDERS)) if (!sameDocument(uploads.lists[kind], lists[kind])) write("published/" + dir + "/index.json", uploads.lists[kind]);
   if (!sameDocument(result.file, read("published/shared.json"))) { write("published/shared.json", result.file); console.log("shared settings now revision " + result.file.revision); }
 }

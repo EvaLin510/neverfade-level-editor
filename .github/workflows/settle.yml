@@ -4,7 +4,7 @@ name: Settle shared settings
 on:
   push:
     branches: [main]
-    paths: ["published/camp.json", "published/stages/**", "published/shared.json", "scripts/settle-published.mjs", ".github/workflows/settle.yml"]
+    paths: ["published/camp.json", "published/stages/**", "published/shared.json", "scripts/settle-published.mjs", "scripts/settle-uploads.mjs", ".github/workflows/settle.yml"]
   workflow_dispatch:
 
 permissions:
@@ -35,8 +35,9 @@ jobs:
           for attempt in 1 2 3 4 5 6; do
             git fetch -q origin main && git reset -q --hard origin/main
             node scripts/settle-published.mjs
-            git diff --quiet -- published && exit 0
-            git commit -qam "Settle shared settings after a publish"
+            git add -A published
+            git diff --cached --quiet && exit 0
+            git commit -qm "Settle shared settings after a publish"
             git push -q origin HEAD:main && exit 0
             sleep $((attempt * 2))
           done

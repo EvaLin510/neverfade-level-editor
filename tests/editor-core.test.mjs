@@ -238,7 +238,7 @@ test("maps go online straight from the toolbar; no local upload or download path
   const online=bar.slice(bar.indexOf('<div class="online"'));
   for(const label of ["儲存","載入線上","發布本關","發布全部"])assert.ok(online.includes(">"+label+"</button>"),label);
   assert.ok(!online.includes("<details"),"online buttons are not hidden in a menu");
-  assert.doesNotMatch(html,/type="file"|\.download=|createObjectURL|importBtn|exportBtn|batchExport/i);
+  assert.doesNotMatch(html.replace(/<input id="uploadFile"[^>]*>/,""),/type="file"|\.download=|createObjectURL|importBtn|exportBtn|batchExport/i);
   // Exporting other maps for the comparison always returns to the one being edited.
   assert.match(html,/finally\{workingPresets=presets;put\(original\)/);
 });

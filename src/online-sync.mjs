@@ -4,10 +4,10 @@
 //   - what only I changed,
 //   - what only changed online,
 //   - and asks when both changed the same thing.
-import { mapContentChanged, sameDocument, stableStringify, withGlobalCatalog } from "./editor-core.mjs?v=20270102j";
+import { mapContentChanged, sameDocument, stableStringify, withGlobalCatalog } from "./editor-core.mjs?v=20270102k";
 
-const SHARED_LISTS = { ingredients: "原料", nodeTypes: "採集點", monsters: "怪物", dishes: "菜色" };
-const FIELD_NAMES = { name: "名稱", drops: "掉落", size: "大小", color: "顏色", deliveryValue: "售價", recipe: "配方", weight: "重量", smoke: "冒煙", outputs: "產出", hp: "生命", atk: "攻擊", def: "防禦", speed: "速度", exp: "經驗" };
+const SHARED_LISTS = { ingredients: "原料", nodeTypes: "採集點", monsters: "怪物", dishes: "菜色", backgrounds: "背景" };
+const FIELD_NAMES = { name: "名稱", drops: "掉落", size: "大小", color: "顏色", deliveryValue: "售價", recipe: "配方", weight: "重量", smoke: "冒煙", outputs: "產出", hp: "生命", atk: "攻擊", def: "防禦", speed: "速度", exp: "經驗", music: "音樂", controls: "操作鈕" };
 const MAX_ROUNDS = 3;
 
 const same = (a, b) => stableStringify(a ?? null) === stableStringify(b ?? null);
@@ -20,6 +20,7 @@ const byKey = list => new Map((list || []).map(item => [itemKey(item), item]));
 export function mergeShared(base, mine, online, choices = {}) {
   const conflicts = [], shared = {};
   for (const [list, listName] of Object.entries(SHARED_LISTS)) {
+    if (list === "backgrounds" && !mine?.[list] && !online?.[list]) continue; // published before backgrounds had settings
     const b = byKey(base?.[list]), m = byKey(mine?.[list]), o = byKey(online?.[list]);
     shared[list] = [];
     for (const key of new Set([...o.keys(), ...m.keys()])) {
@@ -107,6 +108,8 @@ export async function syncOnto(editor, online, { mustChoose = false, base: nextB
 // existed: whatever shared settings it carries are ignored.
 
 const sharedOf = document => document?.stageConfig?.customContent || null;
+// Settings published before backgrounds had any say nothing about them.
+const keepBackgrounds = (shared, earlier) => shared && !shared.backgrounds && earlier?.backgrounds ? { ...shared, backgrounds: earlier.backgrounds } : shared;
 const stampOf = document => Number(document?.layout?.sharedRevision) || 0;
 const stamp = (document, revision) => ({ ...document, layout: { ...document.layout, sharedRevision: revision } });
 
@@ -116,7 +119,7 @@ export function resolveShared(file, docs) {
   let { revision, customContent: shared } = file, before = shared;
   const newer = Object.values(docs).filter(doc => sharedOf(doc) && stampOf(doc) > file.revision).sort((a, b) => stampOf(a) - stampOf(b));
   for (const doc of newer) {
-    if (stampOf(doc) > revision) { before = shared; shared = sharedOf(doc); revision = stampOf(doc); }
+    if (stampOf(doc) > revision) { before = shared; shared = keepBackgrounds(sharedOf(doc), before); revision = stampOf(doc); }
     else shared = mergeShared(before, shared, sharedOf(doc)).shared; // two people changed them at the same moment
   }
   return { shared, revision };

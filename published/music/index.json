@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "tunes": [
+    {
+      "id": "hearth",
+      "name": "營火"
+    },
+    {
+      "id": "forest",
+      "name": "森林"
+    },
+    {
+      "id": "city",
+      "name": "城市"
+    },
+    {
+      "id": "countryside",
+      "name": "鄉村"
+    },
+    {
+      "id": "volcano",
+      "name": "熱帶火山"
+    },
+    {
+      "id": "desert",
+      "name": "沙漠"
+    },
+    {
+      "id": "snow",
+      "name": "雪山"
+    },
+    {
+      "id": "ruins",
+      "name": "水晶遺跡"
+    },
+    {
+      "id": "alien",
+      "name": "外星"
+    },
+    {
+      "id": "oldstreet",
+      "name": "台灣老街"
+    },
+    {
+      "id": "market",
+      "name": "台灣菜市場"
+    },
+    {
+      "id": "wasteland",
+      "name": "末日"
+    },
+    {
+      "id": "pyramid",
+      "name": "埃及金字塔"
+    },
+    {
+      "id": "cave",
+      "name": "地洞"
+    },
+    {
+      "id": "village",
+      "name": "黃昏村莊"
+    },
+    {
+      "id": "night",
+      "name": "夜空"
+    }
+  ]
+}
