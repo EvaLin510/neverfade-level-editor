@@ -79,7 +79,7 @@ const layerVisibility={resource:true,monster:true,land:true,facility:true,spawn:
 let objects=[],selected=null,activeTool=null,grid=true,jumpGuidesEnabled=true,jumpGuideHeight=DEFAULT_PLAYER_JUMP_HEIGHT,nextId=1,preview=false,raf=0,previewStart=0;
 let contentCatalog=null;let defaultWorld=null,currentPreset='stage:s1_1',workingPresets={},hasActivePreset=false;
 let stageMeta=null,canvasScale=1,mapBackground='',mapControls='',backgroundCatalog=[];
-const undoStack=[],redoStack=[];let pointerUndoSnapshot=null,historyRestoring=false;
+const undoStack=[],redoStack=[];let pointerUndoSnapshot=null,historyRestoring=false,historyEpoch=0;
 function historySnapshot(){return JSON.stringify({objects,ingredients,dishes,stageMeta,contentCatalog,workingPresets,currentPreset,hasActivePreset,nextId,jumpGuideHeight,jumpGuidesEnabled,stage:{id:$('stageId').value,name:$('stageName').value,w:$('mapW').value,h:$('mapH').value,grid:$('gridSize').value,background:mapBackground,controls:mapControls}})}
 let editorReady=false,draftSaveTimer=null;
 function scheduleDraftSave(){if(!editorReady)return;clearTimeout(draftSaveTimer);draftSaveTimer=setTimeout(()=>{try{localStorage.setItem('neverfade-level-editor-v3',JSON.stringify(data()));draftSaved()}catch(e){$('draftStatus').textContent='⚠ 草稿存不進這台電腦'}},400)}
@@ -448,7 +448,7 @@ const onlineEditor={
   onlineBase=baseOf(base);
   if(changed){
    // Undo would bring the old online version back as if it were my edit.
-   undoStack.length=redoStack.length=0;updateHistoryButtons();
+   undoStack.length=redoStack.length=0;historyEpoch++;pointerUndoSnapshot=null;updateHistoryButtons();
    hasActivePreset=false;activatePreset(currentPreset);
    syncGlobalDishesToMenus();renderPresetSelector();renderIngredientCatalog();renderNodeCatalog();renderMonsterCatalog();renderGlobalDishes();renderMenu();renderStageMeta();render();saveCurrentPreset();
   }
@@ -655,7 +655,8 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&
  if(type==='keydown'&&!['Delete','Backspace'].includes(e.key)&&!((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='d'))return;
  if(type==='keydown'&&['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;
  // A microtask would run before the target's own handler and see no change.
- const before=historySnapshot();setTimeout(()=>historyCommit(before),0);
+ // A merge with online in between starts a new epoch: what came before it must not become an undo step.
+ const before=historySnapshot(),epoch=historyEpoch;setTimeout(()=>{if(epoch===historyEpoch)historyCommit(before)},0);
 },true));
 document.addEventListener('pointerdown',e=>{if(e.target.closest?.('.item,.moving-end-ghost')&&!preview)pointerUndoSnapshot=historySnapshot()},true);
 document.addEventListener('pointerup',()=>{if(pointerUndoSnapshot){historyCommit(pointerUndoSnapshot);pointerUndoSnapshot=null}},true);

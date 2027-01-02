@@ -76,3 +76,9 @@ test("every module import carries the same version, so a browser never mixes an 
   }
   assert.equal(versions.size, 1, [...versions].join(", ")); assert.ok(![...versions].includes(undefined));
 });
+
+test("merging with online leaves no undo step that would bring the old version back", () => {
+  const adopt = html.split(" adopt({take,shared,base,changed}){")[1].split("\n },")[0];
+  assert.match(adopt, /undoStack\.length=redoStack\.length=0;historyEpoch\+\+/);
+  assert.match(html, /if\(epoch===historyEpoch\)historyCommit\(before\)/);
+});
