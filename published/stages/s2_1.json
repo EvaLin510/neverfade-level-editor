@@ -14,77 +14,77 @@
         "h": 50
       },
       {
-        "id": "editor_platform_15072",
+        "id": "editor_platform_18090",
         "x": 468,
         "y": 354,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_15073",
+        "id": "editor_platform_18091",
         "x": 1032,
         "y": 328,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_15074",
+        "id": "editor_platform_18092",
         "x": 496,
         "y": 270,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_15075",
+        "id": "editor_platform_18093",
         "x": 89,
         "y": 270,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_15076",
+        "id": "editor_platform_18094",
         "x": 1040,
         "y": 270,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_15077",
+        "id": "editor_platform_18095",
         "x": 788,
         "y": 268,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_15078",
+        "id": "editor_platform_18096",
         "x": 1015,
         "y": 210,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_15079",
+        "id": "editor_platform_18097",
         "x": 327,
         "y": 150,
         "w": 191,
         "h": 14
       },
       {
-        "id": "editor_platform_15080",
+        "id": "editor_platform_18098",
         "x": 870,
         "y": 150,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_15081",
+        "id": "editor_platform_18099",
         "x": 106,
         "y": 90,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_15082",
+        "id": "editor_platform_18100",
         "x": 1040,
         "y": 60,
         "w": 160,
@@ -169,12 +169,12 @@
         "resourceTypeId": "berry"
       },
       {
-        "x": 134,
+        "x": 151,
         "y": 246,
         "resourceTypeId": "__random__"
       },
       {
-        "x": 516,
+        "x": 526,
         "y": 246,
         "resourceTypeId": "herb"
       },
@@ -184,8 +184,8 @@
         "resourceTypeId": "herb"
       },
       {
-        "x": 615,
-        "y": 96,
+        "x": 808,
+        "y": 336,
         "resourceTypeId": "berry"
       },
       {
@@ -196,7 +196,7 @@
     ],
     "props": [
       {
-        "id": "long_table_15114",
+        "id": "long_table_18133",
         "type": "table",
         "x": 700,
         "y": 360,
@@ -206,9 +206,9 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_15115",
+        "id": "trash_can_18134",
         "type": "trash",
-        "x": 963,
+        "x": 952,
         "y": 360,
         "interactionRadius": 36
       }
@@ -239,97 +239,97 @@
         "minX": 520,
         "maxX": 660,
         "y": 270,
-        "platformId": "editor_platform_15074",
+        "platformId": "editor_platform_18092",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 786,
         "maxX": 941,
         "y": 268,
-        "platformId": "editor_platform_15077",
+        "platformId": "editor_platform_18095",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 925,
         "maxX": 1029,
         "y": 150,
-        "platformId": "editor_platform_15080",
+        "platformId": "editor_platform_18098",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 91,
         "maxX": 251,
         "y": 270,
-        "platformId": "editor_platform_15075",
+        "platformId": "editor_platform_18093",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 326,
         "maxX": 518,
         "y": 150,
-        "platformId": "editor_platform_15079",
+        "platformId": "editor_platform_18097",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 1091,
         "maxX": 1251,
         "y": 270,
-        "platformId": "editor_platform_15076",
+        "platformId": "editor_platform_18094",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 107,
         "maxX": 267,
         "y": 90,
-        "platformId": "editor_platform_15081",
+        "platformId": "editor_platform_18099",
         "monsterTypeId": "__random__"
       }
     ],
     "ladders": [
       {
-        "id": "15086",
+        "id": "18104",
         "x": 98,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "15087",
+        "id": "18105",
         "x": 611,
         "y": 270,
         "w": 28,
         "h": 84
       },
       {
-        "id": "15088",
+        "id": "18106",
         "x": 1035,
         "y": 328,
         "w": 28,
         "h": 32
       },
       {
-        "id": "15089",
+        "id": "18107",
         "x": 148,
         "y": 90,
         "w": 28,
         "h": 128
       },
       {
-        "id": "15090",
+        "id": "18108",
         "x": 434,
         "y": 150,
         "w": 28,
         "h": 128
       },
       {
-        "id": "15091",
+        "id": "18109",
         "x": 892,
         "y": 268,
         "w": 28,
         "h": 92
       },
       {
-        "id": "15120",
+        "id": "18110",
         "x": 1119,
         "y": 60,
         "w": 28,
@@ -385,11 +385,11 @@
     },
     "enemies": [
       {
-        "id": "mob_1a",
-        "count": 4
+        "id": "mob_1b",
+        "count": 4.5
       },
       {
-        "id": "mob_1b",
+        "id": "mob_1a",
         "count": 4.5
       }
     ],
