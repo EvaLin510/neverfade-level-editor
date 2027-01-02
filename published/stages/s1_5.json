@@ -213,8 +213,8 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 834,
-        "maxX": 974,
+        "minX": 833,
+        "maxX": 973,
         "y": 268,
         "platformId": "editor_platform_3661",
         "monsterTypeId": "__random__"
@@ -227,8 +227,8 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 925,
-        "maxX": 1075,
+        "minX": 923,
+        "maxX": 1073,
         "y": 148,
         "platformId": "editor_platform_3664",
         "monsterTypeId": "__random__"
@@ -298,8 +298,8 @@
     }
   ],
   "stageConfig": {
-    "timeSec": 420,
-    "enemyWaveIntervalSec": 65,
+    "timeSec": 480,
+    "enemyWaveIntervalSec": 75,
     "nodeRespawnSec": 55,
     "goals": {
       "stewed_chicken": 2,
