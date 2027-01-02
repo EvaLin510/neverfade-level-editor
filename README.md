@@ -24,7 +24,7 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 - Blue = affects only the selected stage; orange = shared by every stage.
 - Left panel: data shared by every stage only (dishes, monsters, gathering points, ingredients).
 - Right panel: **放置** (stays open while you place several objects), **選取**, **設定** and **菜單** (this stage).
-- **全域資訊欄** and **關卡資訊欄** above the canvas fold the left and right panels: **−** means open, **＋** means folded.
+- **全域資訊欄** and **關卡資訊欄** above the canvas fold the left and right panels: **−** means open, **＋** means folded. Between 761 and 1000px wide both start folded and only one opens at a time.
 - Second row: panel toggles, undo/redo, **複製**, **鎖定**, **預覽**, **圖層** (layer visibility, names, grid, guide lines), zoom (tap the percentage to fit the width) and **全螢幕**.
 - Keep labels short and add no standing instructions; the two rows must each fit about 770px, a phone held sideways. Explanations go in `title`. Hold Shift to lock the drag direction; Delete removes the selected object.
 - Every collapsible section starts folded each time the editor opens; what you open stays open until you reload. A failed map in the publish check still opens by itself.

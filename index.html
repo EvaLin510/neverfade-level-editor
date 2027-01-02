@@ -612,8 +612,14 @@ function togglePanel(sel,side){if(!document.fullscreenElement){document.querySel
 function syncFoldButtons(){[['fsLeftBtn','left','全域資訊欄'],['fsRightBtn','right','關卡資訊欄']].forEach(([id,side,name])=>{const panel=document.querySelector(side==='left'?'.panel:not(.right)':'.panel.right'),shown=document.fullscreenElement?!!panel?.classList.contains('fs-panel'):!document.querySelector('main').classList.contains('hide-'+side),b=$(id);b.querySelector('.sign').textContent=shown?'−':'＋';b.title=(shown?'收起':'展開')+name;b.setAttribute('aria-expanded',shown)})}
 document.addEventListener('fullscreenchange',()=>setTimeout(syncFoldButtons,0));
 document.addEventListener('fullscreenchange',()=>{$('canvasFullscreenBtn').textContent=document.fullscreenElement?'離開':'全螢幕'});
-$('fsLeftBtn').onclick=()=>{togglePanel('.panel:not(.right)','left');syncFoldButtons();setTimeout(()=>window.__fitCanvas&&window.__fitCanvas(),50)};
-$('fsRightBtn').onclick=()=>{togglePanel('.panel.right','right');syncFoldButtons();setTimeout(()=>window.__fitCanvas&&window.__fitCanvas(),50)};
+// 761–1000px (a phone held sideways) has no room for two panels beside the map:
+// both start folded there, and opening one folds the other.
+const SIDES={left:'.panel:not(.right)',right:'.panel.right'},tight=matchMedia('(min-width:761px) and (max-width:1000px)'),isOpen=side=>$(side==='left'?'fsLeftBtn':'fsRightBtn').getAttribute('aria-expanded')==='true';
+function flipPanel(side){const other=side==='left'?'right':'left';if(tight.matches&&!isOpen(side)&&isOpen(other))togglePanel(SIDES[other],other);togglePanel(SIDES[side],side);syncFoldButtons()}
+function foldWhenTight(){if(tight.matches&&isOpen('left')&&isOpen('right')){for(const side in SIDES)togglePanel(SIDES[side],side);syncFoldButtons()}}
+tight.addEventListener('change',foldWhenTight);foldWhenTight();
+$('fsLeftBtn').onclick=()=>{flipPanel('left');setTimeout(()=>window.__fitCanvas&&window.__fitCanvas(),50)};
+$('fsRightBtn').onclick=()=>{flipPanel('right');setTimeout(()=>window.__fitCanvas&&window.__fitCanvas(),50)};
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){[...moved].forEach(m=>{m.panel.classList.remove('fs-panel');m.parent.insertBefore(m.panel,m.next);});moved=[];}});
 })();
 </script></body></html>

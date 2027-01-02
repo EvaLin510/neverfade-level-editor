@@ -63,3 +63,8 @@ test("the map keeps the room: two toolbar rows, no standing instructions", () =>
   const rows = [...workspace.replace(/<div class="menu-pop[\s\S]*?<\/details>/g, "").matchAll(/<button class="btn(?! fold)[^>]*>([^<]*)</g)];
   for (const [, label] of rows) assert.ok([...label].length <= 4, label);
 });
+
+test("a phone held sideways starts with both panels folded and opens one at a time", () => {
+  assert.match(script, /matchMedia\('\(min-width:761px\) and \(max-width:1000px\)'\)/);
+  assert.match(script, /if\(tight\.matches&&!isOpen\(side\)&&isOpen\(other\)\)togglePanel/);
+});
