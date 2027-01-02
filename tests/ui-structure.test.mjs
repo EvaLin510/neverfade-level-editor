@@ -92,7 +92,7 @@ test("the version check can only ask for a version that exists", () => {
 test("menu and settings share one tab: what the publish check reads sits above it", () => {
   const right = markup.slice(markup.indexOf('<aside class="panel right">'));
   assert.deepEqual([...right.matchAll(/data-tab="(\w+)"/g)].map(x => x[1]), ["place", "object", "stage"]);
-  const at = ["menuList", "starThresholdEditor", "stageMetaEditor", "stageFeasibility", "backgroundPicker", "stageName"].map(id => right.indexOf(`id="${id}"`));
+  const at = ["menuList", "stageMetaEditor", "stageFeasibility", "starThresholdEditor", "backgroundPicker", "stageName"].map(id => right.indexOf(`id="${id}"`));
   assert.deepEqual(at, [...at].sort((a, b) => a - b));
   assert.ok(at.every(x => x > right.indexOf('data-pane="stage"')));
 });
