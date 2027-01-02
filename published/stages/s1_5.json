@@ -5,6 +5,7 @@
   "kind": "stage",
   "layout": {
     "background": "market",
+    "controls": "bright",
     "platforms": [
       {
         "id": "ground",
@@ -104,7 +105,7 @@
         "y": 210,
         "w": 120,
         "h": 24,
-        "endX": 323,
+        "endX": 353,
         "endY": 210,
         "speed": 80,
         "dwell": 1,
@@ -129,13 +130,13 @@
         "resourceTypeId": "berry"
       },
       {
-        "x": 893,
-        "y": 244,
+        "x": 108,
+        "y": 126,
         "resourceTypeId": "berry"
       },
       {
-        "x": 112,
-        "y": 126,
+        "x": 77,
+        "y": 246,
         "resourceTypeId": "herb"
       },
       {
@@ -144,9 +145,9 @@
         "resourceTypeId": "__random__"
       },
       {
-        "x": 59,
+        "x": 63,
         "y": 186,
-        "resourceTypeId": "__disabled__"
+        "resourceTypeId": "__random__"
       },
       {
         "x": 180,
@@ -168,7 +169,7 @@
       {
         "id": "long_table_128",
         "type": "table",
-        "x": 726,
+        "x": 697,
         "y": 360,
         "width": 108,
         "slots": 4,
@@ -181,37 +182,29 @@
         "x": 963,
         "y": 360,
         "interactionRadius": 36
+      },
+      {
+        "id": "long_table_134",
+        "type": "table",
+        "x": 570,
+        "y": 270,
+        "width": 128,
+        "slots": 4,
+        "maxLoad": 4,
+        "interactionRadius": 28
+      },
+      {
+        "id": "long_table_135",
+        "type": "table",
+        "x": 504,
+        "y": 360,
+        "width": 128,
+        "slots": 4,
+        "maxLoad": 4,
+        "interactionRadius": 28
       }
     ],
     "enemyRanges": [
-      {
-        "minX": 76,
-        "maxX": 236,
-        "y": 360,
-        "platformId": "ground",
-        "monsterTypeId": "__random__"
-      },
-      {
-        "minX": 594,
-        "maxX": 814,
-        "y": 360,
-        "platformId": "ground",
-        "monsterTypeId": "__random__"
-      },
-      {
-        "minX": 348,
-        "maxX": 488,
-        "y": 360,
-        "platformId": "ground",
-        "monsterTypeId": "__random__"
-      },
-      {
-        "minX": 849,
-        "maxX": 1189,
-        "y": 360,
-        "platformId": "ground",
-        "monsterTypeId": "__random__"
-      },
       {
         "minX": 494,
         "maxX": 634,
@@ -234,8 +227,8 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 237,
-        "maxX": 376,
+        "minX": 160,
+        "maxX": 1060,
         "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
@@ -252,13 +245,6 @@
         "maxX": 269,
         "y": 150,
         "platformId": "editor_platform_96",
-        "monsterTypeId": "__random__"
-      },
-      {
-        "minX": 500,
-        "maxX": 636,
-        "y": 360,
-        "platformId": "ground",
         "monsterTypeId": "__random__"
       }
     ],
@@ -452,6 +438,86 @@
           "source": "首領掉落",
           "color": "#c39a43",
           "glyph": "卷"
+        },
+        {
+          "id": "material_myd5z2kb_vdn",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5z3rp_94b",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5z4fh_mqm",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5zfu2_q0f",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5zgh2_qan",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5zvn4_e7x",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd602dz_dni",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd7hwtt_7w7",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd7hx89_ovr",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd7hxmj_1b2",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
         }
       ],
       "nodeTypes": [
@@ -558,9 +624,19 @@
           "meatYield": 1,
           "drops": [
             {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            },
+            {
               "item": "crystal",
               "itemName": "魔晶",
-              "rate": 1
+              "rate": 0.55
             }
           ],
           "color": "#8c7b55",
@@ -582,12 +658,46 @@
             {
               "item": "meat",
               "itemName": "獸肉",
-              "rate": 1,
-              "quantity": 8
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
             }
           ],
           "color": "#7b6ab1",
-          "size": 32
+          "size": 64
         },
         {
           "id": "mob_2a",
@@ -1034,27 +1144,6 @@
             }
           ],
           "smoke": true
-        },
-        {
-          "id": "dish_myd6ri4y",
-          "name": "魔法果醬",
-          "deliveryValue": 70,
-          "weight": 1,
-          "smoke": true,
-          "recipe": [
-            {
-              "ingredient": "果實",
-              "qty": 3
-            },
-            {
-              "ingredient": "草藥",
-              "qty": 2
-            },
-            {
-              "ingredient": "魔晶",
-              "qty": 1
-            }
-          ]
         }
       ]
     }
