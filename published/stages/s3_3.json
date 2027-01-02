@@ -980,22 +980,18 @@
         },
         {
           "id": "dish_mye68tux",
-          "name": "花好月圓",
+          "name": "瘦子吃草",
           "deliveryValue": 1,
           "weight": 1,
           "smoke": true,
           "recipe": [
             {
               "ingredient": "果實",
-              "qty": 2
-            },
-            {
-              "ingredient": "獸肉",
-              "qty": 1
+              "qty": 3
             },
             {
               "ingredient": "草藥",
-              "qty": 3
+              "qty": 2
             }
           ]
         }
