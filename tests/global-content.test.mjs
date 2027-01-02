@@ -4,8 +4,6 @@ import fs from "node:fs";
 import {
   buildCustomContent,
   catalogFromCustomContent,
-  pickPublishedCustomContent,
-  selectPublishAll,
   withGlobalCatalog
 } from "../src/editor-core.mjs";
 
@@ -29,15 +27,6 @@ test("global catalog round-trips through published customContent", () => {
   assert.deepEqual(restored.dishes, [{ ...catalog().dishes[0], recipe: [] }]);
 });
 
-test("pickPublishedCustomContent uses the one catalog and flags conflicts", () => {
-  const a = buildCustomContent(catalog(), []);
-  const b = buildCustomContent({ ...catalog(), monsters: [{ id: "mob_1a", drops: [{ item: "meat", rate: 0.5 }] }] }, []);
-  assert.equal(pickPublishedCustomContent([{ stageConfig: {} }, { stageConfig: { customContent: a } }]).custom, a);
-  assert.equal(pickPublishedCustomContent([{ stageConfig: { customContent: a } }, { stageConfig: { customContent: a } }]).conflict, false);
-  assert.equal(pickPublishedCustomContent([{ stageConfig: { customContent: a } }, { stageConfig: { customContent: b } }]).conflict, true);
-  assert.equal(pickPublishedCustomContent([{ stageConfig: {} }]).custom, null);
-});
-
 test("stage publish document carries the global customContent", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   // Both camp and stage production patches must build customContent, and the
@@ -47,7 +36,7 @@ test("stage publish document carries the global customContent", () => {
     "stage production patch includes global customContent");
   assert.ok(html.includes("customContent:patch.customContent"),
     "published stage document embeds customContent");
-  assert.ok(html.includes("pickPublishedCustomContent"),
+  assert.ok(html.includes("catalogFromCustomContent(contentCatalog,online.shared)"),
     "editor load restores the global catalog from published stages");
 });
 
@@ -92,18 +81,12 @@ test("editor UI splits global dish definition from per-stage counts", () => {
   assert.ok(!right.includes("食材配方"), "recipe editing is not per-stage");
 });
 
-test("publish-all injects global catalog into untouched stages without overwriting layout", () => {
+
+test("a shared change leaves every other part of a published stage as it was", () => {
   const published = { kind: "stage", mapId: "s1_2", layout: { platforms: [{ id: "authored" }] }, stageConfig: { goals: { roast_pork: 2 }, nodeHp: 2 } };
-  const generated = { kind: "stage", mapId: "s1_2", layout: { platforms: [{ id: "seed" }] }, stageConfig: { customContent: { dishes: [{ id: "roast_pork", smoke: true }] } } };
-  const changed = selectPublishAll([{ label: "s1_2", path: "published/stages/s1_2.json", document: generated, publishedDocument: published, touched: false }]);
-  assert.equal(changed.length, 1);
-  assert.deepEqual(changed[0].document.layout, published.layout);
-  assert.deepEqual(changed[0].document.stageConfig.goals, { roast_pork: 2 });
-  assert.equal("nodeHp" in changed[0].document.stageConfig, false);
-  assert.equal(changed[0].document.stageConfig.customContent.dishes[0].smoke, true);
-  // Already carrying the same catalog: nothing to publish.
-  const upToDate = withGlobalCatalog(published, generated.stageConfig.customContent);
-  assert.equal(selectPublishAll([{ label: "s1_2", document: generated, publishedDocument: upToDate, touched: false }]).length, 0);
-  // Untouched and published copy unavailable: never overwrite with seed defaults.
-  assert.equal(selectPublishAll([{ label: "s1_2", document: generated, publishedDocument: null, touched: false }]).length, 0);
+  const next = withGlobalCatalog(published, { dishes: [{ id: "roast_pork", smoke: true }] });
+  assert.deepEqual(next.layout, published.layout);
+  assert.deepEqual(next.stageConfig.goals, { roast_pork: 2 });
+  assert.equal("nodeHp" in next.stageConfig, false);
+  assert.equal(next.stageConfig.customContent.dishes[0].smoke, true);
 });

@@ -460,7 +460,8 @@ export function monsterDisplayName(monster, allMonsters = []) {
 }
 
 // New monster kinds: the game takes their fight values from the published definition,
-// so they start from the built-in monster of the same tier and rank.
+// so they start from the built-in monster of the same tier and rank. `models` is the
+// game's own list: published maps and drafts can carry older numbers.
 export const MONSTER_RANKS = { normal: "一般", elite: "菁英", boss: "首領" };
 export const isBuiltInMonster = id => /^mob_\d+(a|b|elite|boss)$/.test(String(id || ""));
 export function applyMonsterRank(monster, rank, monsters = []) {
@@ -470,16 +471,15 @@ export function applyMonsterRank(monster, rank, monsters = []) {
   for (const key of ["hp", "atk", "def", "speed", "exp"]) if (model) monster[key] = model[key];
   return monster;
 }
-export function createMonsterType(monsters = []) {
-  let n = 1;
-  while (monsters.some(m => m.id === "monster_" + n)) n++;
-  return applyMonsterRank({ id: "monster_" + n, name: "新怪物" + n, tier: 1, meatYield: 1, color: "#c45d5d", size: 32,
-    drops: [{ item: "meat", itemName: "獸肉", rate: 1, quantity: 1 }] }, "normal", monsters);
+// Two people adding something at the same time must not end up with the same id.
+const newId = kind => kind + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5);
+const nextNumber = (list, name) => { let n = 1; while (list.some(x => x.name === name + n)) n++; return n; };
+export function createMonsterType(monsters = [], models = monsters) {
+  return applyMonsterRank({ id: newId("monster"), name: "新怪物" + nextNumber(monsters, "新怪物"), tier: 1, meatYield: 1, color: "#c45d5d", size: 32,
+    drops: [{ item: "meat", itemName: "獸肉", rate: 1, quantity: 1 }] }, "normal", models);
 }
 export function createNodeType(nodes = [], ingredient = "berry") {
-  let n = 1;
-  while (nodes.some(node => node.id === "node_" + n)) n++;
-  return { id: "node_" + n, name: "新採集點" + n, outputs: [{ ingredient, qty: 1 }], harvestsPerNode: 0 };
+  return { id: newId("node"), name: "新採集點" + nextNumber(nodes, "新採集點"), outputs: [{ ingredient, qty: 1 }], harvestsPerNode: 0 };
 }
 
 // Map a stage id (from the 關卡 ID dropdown) to its preset key.
@@ -539,15 +539,6 @@ export function stableStringify(value) {
   return "{" + Object.keys(value).sort().map(k => JSON.stringify(k) + ":" + stableStringify(value[k])).join(",") + "}";
 }
 
-// candidates: [{path,label,document}]; publishedByPath: {path: parsedJson|null}
-// A map counts as changed when GitHub has no copy or the content differs.
-export function selectChangedMaps(candidates = [], publishedByPath = {}) {
-  return candidates.filter(c => {
-    const published = publishedByPath[c.path];
-    return published == null || stableStringify(published) !== stableStringify(c.document);
-  });
-}
-
 const PUBLISHED_SECTION_NAMES = {
   platforms: "固定地面", movingPlatforms: "移動平台", nodeSpots: "採集點", props: "設施", enemyRanges: "怪物範圍",
   ladders: "梯子", deliveryBox: "交付台", playerSpawn: "玩家出生點", processingStations: "加工台", objects: "營地物件"
@@ -597,11 +588,6 @@ export function documentHash(document) {
     h2 = Math.imul(h2 + text.charCodeAt(i), 0x85ebca6b) >>> 0;
   }
   return text.length + ":" + h1.toString(16) + ":" + h2.toString(16);
-}
-
-// hashes: {label: hash recorded at last successful publish}; missing = never recorded
-export function selectChangedByHash(candidates = [], hashes = {}) {
-  return candidates.filter(c => hashes[c.label] !== documentHash(c.document));
 }
 
 export const LAB_URL = "https://neverfade-carry-history-lab.eva5107911.workers.dev";
@@ -665,47 +651,28 @@ export function catalogFromCustomContent(baseCatalog = {}, custom = null) {
   return next;
 }
 
-export function pickPublishedCustomContent(documents = []) {
-  const found = [];
-  for (const doc of documents || []) {
-    const custom = doc?.stageConfig?.customContent;
-    if (custom && typeof custom === "object") found.push(custom);
-  }
-  if (!found.length) return { custom: null, conflict: false };
-  const first = stableStringify(found[0]);
-  return { custom: found[0], conflict: found.some(c => stableStringify(c) !== first) };
-}
-
-// Publish-all must carry the global catalog into every stage document, but
-// an untouched stage's generated document comes from seed defaults, so
-// publishing it wholesale would overwrite the author's published layout.
-// For untouched stages keep the published document exactly and only inject
-// the current global catalog; skip the stage if its published document
-// could not be fetched.
+// A change to the shared definitions goes out inside every stage document while that stage's
+// own map and settings stay exactly as published. Prices follow the definition (the game lets a
+// stage's old price win), and a menu entry for a dish that no longer exists is dropped, because
+// the game refuses to build with one.
 export function withGlobalCatalog(publishedDocument, customContent) {
   if (!publishedDocument || publishedDocument.kind !== "stage") return publishedDocument;
   const { nodeHp: _legacyNodeHp, ...stageConfig } = publishedDocument.stageConfig || {};
-  return {
-    ...publishedDocument,
-    stageConfig: { ...stageConfig, customContent }
-  };
-}
-
-export function selectPublishAll(candidates = []) {
-  const changed = [];
-  for (const c of candidates || []) {
-    if (!c.touched && !c.publishedDocument) continue;
-    const document = c.touched
-      ? c.document
-      : withGlobalCatalog(c.publishedDocument, c.document?.stageConfig?.customContent);
-    if (c.publishedDocument && contentHash(document) === contentHash(c.publishedDocument)) continue;
-    changed.push({ ...c, document });
+  if (!customContent) return { ...publishedDocument, stageConfig };
+  const dishes = new Map((customContent.dishes || []).map(dish => [getDishRuntimeItemId(dish), dish]));
+  const known = counts => Object.fromEntries(Object.entries(counts).filter(([id]) => !/^dish_/.test(id) || dishes.has(id)));
+  for (const key of ["goals", "reserveGoals", "deliveryValues"]) if (stageConfig[key]) stageConfig[key] = known(stageConfig[key]);
+  for (const id of Object.keys(stageConfig.deliveryValues || {})) {
+    const price = Number(dishes.get(id)?.deliveryValue ?? dishes.get(id)?.price);
+    if (Number.isFinite(price)) stageConfig.deliveryValues[id] = Math.max(0, Math.floor(price));
   }
-  return changed;
+  return { ...publishedDocument, stageConfig: { ...stageConfig, customContent } };
 }
 
 // The editor renumbers objects on every load (ladder 9 -> 52, editor_platform_21
 // -> editor_platform_64). Number them by first use so only real edits differ.
+export function sameDocument(a, b) { return contentHash(a) === contentHash(b); }
+
 function contentHash(document) {
   const seen = new Map();
   const rename = value => {

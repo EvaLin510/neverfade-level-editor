@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { checkStage, spawnedNodeCounts, unreachablePlatforms } from "../src/stage-check.mjs";
-import { mapContentChanged, selectPublishAll } from "../src/editor-core.mjs";
+import { mapContentChanged, sameDocument } from "../src/editor-core.mjs";
 
 const catalog = {
   ingredients: [{ id: "herb", name: "草藥" }, { id: "meat", name: "獸肉" }],
@@ -70,9 +70,8 @@ test("a stage that only receives shared definitions does not count as a changed 
   assert.equal(mapContentChanged({ ...before, layout: { a: 2 } }, before), true);
 });
 
-test("publish-all skips a map whose only difference is the editor's own numbering", () => {
+test("publishing skips a map whose only difference is the editor's own numbering", () => {
   const doc = (n, x = 1) => ({ mapId: "s1_4", layout: { platforms: [{ id: "editor_platform_" + n, x }], ladders: [{ id: String(n + 9), x: 5 }], enemyRanges: [{ platformId: "editor_platform_" + n }] } });
-  const pick = (document, publishedDocument) => selectPublishAll([{ label: "s1_4", touched: true, document, publishedDocument }]).length;
-  assert.equal(pick(doc(64), doc(21)), 0);
-  assert.equal(pick(doc(64, 2), doc(21)), 1);
+  assert.equal(sameDocument(doc(64), doc(21)), true);
+  assert.equal(sameDocument(doc(64, 2), doc(21)), false);
 });

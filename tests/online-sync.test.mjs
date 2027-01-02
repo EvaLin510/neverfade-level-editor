@@ -1,0 +1,223 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mapContentChanged } from "../src/editor-core.mjs";
+import { mergeShared, planPublish, publishMaps, readOnline, syncOnto } from "../src/online-sync.mjs";
+
+const clone = value => JSON.parse(JSON.stringify(value));
+const STAGES = ["s1_1", "s1_2", "s3_3"];
+const monster = (id, drop, extra = {}) => ({ id, name: id, drops: [{ item: drop, rate: 1 }], size: 32, ...extra });
+const SHARED = {
+  ingredients: [{ id: "meat", name: "獸肉" }], nodeTypes: [{ id: "berry", name: "果實採集點" }],
+  monsters: [monster("mob_1elite", "crystal"), monster("mob_1boss", "meat")],
+  dishes: [{ id: "roast_pork", name: "烤豬", deliveryValue: 50 }, { id: "dish_jam", name: "魔法果醬", deliveryValue: 70 }]
+};
+const stage = (label, x, shared = SHARED, goals = {}) => ({ mapId: label, kind: "stage", layout: { platforms: [{ id: "ground", x }] }, stageConfig: { goals, customContent: clone(shared) } });
+
+// The published repository: every post is one commit, as the publisher makes them.
+function server() {
+  const commits = [];
+  const api = {
+    push(changes, message) { commits.unshift({ sha: "c" + commits.length, message, at: new Date(api.time).toISOString(), docs: clone({ ...commits[0]?.docs, ...changes }) }); },
+    time: 1e12, posts: [], beforePost: null,
+    get docs() { return commits[0].docs; },
+    io() {
+      const at = sha => commits.find(c => c.sha === sha).docs;
+      return {
+        head: async () => commits[0].sha, docs: async sha => clone(at(sha)), file: async (sha, label) => clone(at(sha)[label]),
+        log: async () => commits.map(({ sha, message, at }) => ({ sha, message, at })), wait: async () => {}, now: () => api.time + 1e9,
+        post: async document => { const hook = api.beforePost; if (hook) await hook(document); api.posts.push(document.mapId); api.push({ [document.mapId]: document }, "Publish map: " + document.mapId); }
+      };
+    }
+  };
+  api.push({ camp: { mapId: "camp", kind: "camp", layout: { platforms: [] } }, ...Object.fromEntries(STAGES.map((label, i) => [label, stage(label, i)])) }, "start");
+  return api;
+}
+
+// One person's browser: the maps and shared settings they see, and the version they started from.
+function browser(name) {
+  const own = { base: null, docs: {}, shared: null, asked: [], answer: () => null, shown: [] };
+  own.editor = {
+    base: () => own.base,
+    mine(online) {
+      const start = (own.base || online).docs;
+      return { shared: clone(own.shared), maps: Object.fromEntries(Object.entries(own.docs).filter(([label, doc]) => mapContentChanged(doc, start[label])).map(([label, doc]) => [label, clone(doc)])) };
+    },
+    choose: async conflicts => { own.asked.push(conflicts.map(c => c.id)); return own.answer(conflicts); },
+    adopt({ take, shared, base }) { Object.assign(own.docs, clone(take)); own.shared = clone(shared); own.base = clone(base); },
+    confirm: async (plan, info) => { own.shown.push({ maps: plan.filter(x => !x.catalogOnly).map(x => x.label), shared: info.sharedNames }); await own.whileOpen?.(); return true; }
+  };
+  own.open = async io => { const online = await readOnline(io); if (own.shared) return syncOnto(own.editor, online, { mustChoose: true }); own.docs = clone(online.docs); own.shared = clone(online.shared); own.base = clone(online); };
+  own.publish = (io, label = null) => publishMaps({ io, editor: own.editor, label });
+  return own;
+}
+const all = (conflicts, value) => Object.fromEntries(conflicts.map(c => [c.id, value]));
+const sharedOnline = web => { const versions = STAGES.map(label => web.docs[label].stageConfig.customContent); versions.forEach(v => assert.deepEqual(v, versions[0], "every stage carries the same shared settings")); return versions[0]; };
+const groundX = (web, label) => web.docs[label].layout.platforms[0].x;
+
+test("2027-01-02 05:37: publishing one stage from an old draft leaves newer shared settings alone", async () => {
+  const web = server(), io = web.io(), ann = browser();
+  await ann.open(io);
+  const newer = clone(SHARED); newer.monsters[0].drops = [{ item: "scroll", rate: 1 }];
+  web.push(Object.fromEntries(STAGES.map((label, i) => [label, stage(label, i, newer)])), "someone's new drops");
+  ann.docs.s3_3.layout.platforms[0].x = 33;
+  await ann.publish(io, "s3_3");
+  assert.equal(groundX(web, "s3_3"), 33);
+  assert.deepEqual(sharedOnline(web), newer);
+  assert.deepEqual(web.posts, ["s3_3"], "nothing else was sent");
+  assert.deepEqual(ann.asked, []);
+});
+
+test("2027-01-02 11:46: publish-all from an old draft sends only what was edited", async () => {
+  const web = server(), io = web.io(), ann = browser(), before = clone(SHARED);
+  before.dishes.pop();
+  web.push(Object.fromEntries(STAGES.map((label, i) => [label, stage(label, i, before)])), "before the new dish");
+  await ann.open(io);
+  web.push({ ...Object.fromEntries(STAGES.map((label, i) => [label, stage(label, i)])), s1_1: stage("s1_1", 99, SHARED, { dish_jam: 3 }) }, "new dish, served in s1_1");
+  ann.docs.s1_2.layout.platforms[0].x = 12;
+  await ann.publish(io);
+  assert.deepEqual(web.posts, ["s1_2"]);
+  assert.deepEqual(sharedOnline(web), SHARED);
+  assert.equal(groundX(web, "s1_1"), 99);
+  assert.deepEqual(web.docs.s1_1.stageConfig.goals, { dish_jam: 3 });
+});
+
+test("two people on their own stages and different shared items both keep everything", async () => {
+  const web = server(), io = web.io(), ann = browser(), bo = browser();
+  await ann.open(io); await bo.open(io);
+  ann.docs.s1_1.layout.platforms[0].x = 11; ann.shared.monsters[0].size = 48;
+  bo.docs.s1_2.layout.platforms[0].x = 22; bo.shared.monsters[0].drops = [{ item: "leather", rate: 1 }]; bo.shared.dishes[0].deliveryValue = 55;
+  await ann.publish(io, "s1_1");
+  await bo.publish(io, "s1_2");
+  const shared = sharedOnline(web);
+  assert.deepEqual([groundX(web, "s1_1"), groundX(web, "s1_2")], [11, 22]);
+  assert.deepEqual([shared.monsters[0].size, shared.monsters[0].drops[0].item, shared.dishes[0].deliveryValue], [48, "leather", 55]);
+  assert.deepEqual([...ann.asked, ...bo.asked], []);
+});
+
+test("the same map or the same shared field edited twice is asked about, and either answer holds", async () => {
+  for (const answer of ["online", "mine"]) {
+    const web = server(), io = web.io(), ann = browser(), bo = browser();
+    await ann.open(io); await bo.open(io);
+    ann.docs.s1_1.layout.platforms[0].x = 11; ann.shared.monsters[0].size = 48;
+    bo.docs.s1_1.layout.platforms[0].x = 22; bo.shared.monsters[0].size = 64;
+    await ann.publish(io, "s1_1");
+    bo.answer = conflicts => all(conflicts, answer);
+    await bo.publish(io, "s1_1");
+    assert.deepEqual(bo.asked, [["map:s1_1", "monsters:mob_1elite"]]);
+    assert.deepEqual([groundX(web, "s1_1"), sharedOnline(web).monsters[0].size], answer === "mine" ? [22, 64] : [11, 48]);
+  }
+});
+
+test("cancelling the question publishes nothing and keeps the draft", async () => {
+  const web = server(), io = web.io(), ann = browser(), bo = browser();
+  await ann.open(io); await bo.open(io);
+  ann.docs.s1_1.layout.platforms[0].x = 11; await ann.publish(io, "s1_1");
+  bo.docs.s1_1.layout.platforms[0].x = 22;
+  assert.equal(await bo.publish(io, "s1_1"), null);
+  assert.equal(groundX(web, "s1_1"), 11); assert.equal(bo.docs.s1_1.layout.platforms[0].x, 22);
+});
+
+test("someone publishing while the publish dialog is open is merged before sending", async () => {
+  const web = server(), io = web.io(), ann = browser(), bo = browser();
+  await ann.open(io); await bo.open(io);
+  ann.docs.s1_1.layout.platforms[0].x = 11; bo.docs.s1_2.layout.platforms[0].x = 22; bo.shared.monsters[1].size = 64;
+  ann.whileOpen = async () => { ann.whileOpen = null; await bo.publish(io, "s1_2"); };
+  await ann.publish(io);
+  assert.deepEqual([groundX(web, "s1_1"), groundX(web, "s1_2"), sharedOnline(web).monsters[1].size], [11, 22, 64]);
+});
+
+test("two publishes crossing each other halfway repair themselves", async () => {
+  const web = server(), io = web.io(), ann = browser(), bo = browser();
+  await ann.open(io); await bo.open(io);
+  ann.shared.monsters[0].size = 48;                      // goes into every stage
+  bo.docs.s3_3.layout.platforms[0].x = 77; bo.shared.dishes[0].deliveryValue = 60;
+  let sent = 0;
+  web.beforePost = async () => { if (++sent === 2) { web.beforePost = null; await bo.publish({ ...io, now: () => web.time + 1e9 }, "s3_3"); } };
+  const done = await ann.publish(io);
+  const shared = sharedOnline(web);
+  assert.equal(groundX(web, "s3_3"), 77, "the other person's map survived being sent over");
+  assert.deepEqual([shared.monsters[0].size, shared.dishes[0].deliveryValue], [48, 60]);
+  assert.equal(done.verified, true);
+});
+
+test("a map overwritten in the gap by another map edit is asked about, not lost", async () => {
+  const web = server(), io = web.io(), ann = browser();
+  await ann.open(io);
+  ann.docs.s1_1.layout.platforms[0].x = 11;
+  web.beforePost = async () => { web.beforePost = null; web.push({ s1_1: stage("s1_1", 22) }, "Publish map: s1_1"); };
+  ann.answer = conflicts => all(conflicts, "online");
+  await ann.publish(io, "s1_1");
+  assert.deepEqual(ann.asked, [["map:s1_1"]]);
+  assert.equal(groundX(web, "s1_1"), 22);
+});
+
+test("a publish of every stage still running makes the next person wait", async () => {
+  const web = server(), io = { ...web.io(), now: () => web.time + 5000 }, ann = browser();
+  await ann.open(io);
+  const newer = clone(SHARED); newer.monsters[0].size = 48;
+  web.push({ s1_1: stage("s1_1", 0, newer) }, "Publish map: s1_1");
+  await assert.rejects(ann.publish(io, "s1_2"), /有人正在發布/);
+  const later = await readOnline({ ...web.io() });
+  assert.equal(later.busy, false); assert.equal(later.shared.monsters[0].size, 48, "a cut-short publish continues from its newest settings");
+});
+
+test("a draft from before bases existed asks about every difference and sends nothing by itself", async () => {
+  const web = server(), io = web.io(), ann = browser();
+  ann.docs = clone(web.docs); ann.docs.s1_2.layout.platforms[0].x = 5; ann.shared = clone(SHARED); ann.shared.dishes.pop(); ann.shared.ingredients.push({ id: "material_x", name: "新原料" }, { id: "material_y", name: "新原料" });
+  ann.answer = conflicts => all(conflicts, "online");
+  await ann.open(io);
+  assert.deepEqual(ann.asked, [["map:s1_2", "ingredients:only-mine", "dishes:only-online"]]);
+  assert.deepEqual(ann.shared, SHARED);
+  assert.deepEqual((await ann.publish(io)).results, []);
+});
+
+test("deleting: unchanged online follows the delete, a dish still served elsewhere stays", async () => {
+  const web = server(), io = web.io(), ann = browser();
+  await ann.open(io);
+  ann.shared.monsters.pop(); ann.shared.dishes.pop();
+  web.push({ s1_1: stage("s1_1", 0, SHARED, { dish_jam: 2 }) }, "Publish map: s1_1");
+  await ann.publish(io);
+  const shared = sharedOnline(web);
+  assert.deepEqual(shared.monsters.map(m => m.id), ["mob_1elite"]);
+  assert.ok(shared.dishes.some(d => d.id === "dish_jam"));
+});
+
+test("an edit made while sending waits for the next publish", async () => {
+  const web = server(), io = web.io(), ann = browser();
+  await ann.open(io);
+  ann.docs.s1_1.layout.platforms[0].x = 11;
+  web.beforePost = async () => { web.beforePost = null; ann.docs.s1_1.layout.platforms[0].x = 12; };
+  await ann.publish(io, "s1_1");
+  assert.deepEqual([web.posts.length, groundX(web, "s1_1"), ann.docs.s1_1.layout.platforms[0].x], [1, 11, 12]);
+});
+
+test("a failed stage stays in the draft and goes out next time", async () => {
+  const web = server(), io = web.io(), ann = browser();
+  await ann.open(io);
+  ann.docs.s1_1.layout.platforms[0].x = 11; ann.docs.s1_2.layout.platforms[0].x = 12;
+  web.beforePost = async document => { if (document.mapId === "s1_2") throw Error("網路中斷"); };
+  const done = await ann.publish(io);
+  assert.deepEqual(done.results.map(r => [r.label, r.ok]), [["s1_1", true], ["s1_2", false]]);
+  web.beforePost = null; web.posts.length = 0;
+  await ann.publish(io);
+  assert.deepEqual(web.posts, ["s1_2"]); assert.equal(groundX(web, "s1_2"), 12);
+});
+
+test("a shared change keeps prices in step and drops menu entries for dishes that are gone", () => {
+  const shared = { ...clone(SHARED), dishes: [{ id: "roast_pork", name: "烤豬", deliveryValue: 65 }] };
+  const doc = stage("s1_1", 0, SHARED, { roast_pork: 2, dish_gone: 3, herb: 4 });
+  doc.stageConfig.deliveryValues = { roast_pork: 50, dish_gone: 70 }; doc.stageConfig.reserveGoals = { dish_gone: 1 };
+  const [item] = planPublish({ online: { docs: { s1_1: doc } }, mine: { maps: {}, shared }, scope: new Set() });
+  assert.equal(item.catalogOnly, true);
+  assert.deepEqual(item.document.stageConfig.goals, { roast_pork: 2, herb: 4 });
+  assert.deepEqual(item.document.stageConfig.deliveryValues, { roast_pork: 65 });
+  assert.deepEqual(item.document.stageConfig.reserveGoals, {});
+});
+
+test("field merge: both sides' different fields survive, order follows online", () => {
+  const mine = clone(SHARED), online = clone(SHARED);
+  mine.monsters[0].size = 40; online.monsters[0].color = "#fff"; online.monsters.reverse();
+  const { shared, conflicts } = mergeShared(SHARED, mine, online);
+  assert.deepEqual(conflicts, []);
+  assert.deepEqual(shared.monsters.map(m => [m.id, m.size, m.color]), [["mob_1boss", 32, undefined], ["mob_1elite", 40, "#fff"]]);
+});

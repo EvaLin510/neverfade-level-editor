@@ -30,6 +30,18 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 - Every collapsible section starts folded each time the editor opens; what you open stays open until you reload. A failed map in the publish check still opens by itself.
 - Two rows above the canvas, both inside the part that goes fullscreen. First row: the stage picker, **操作** (copy/paste a stage, new draft, load everything from online, clear), **儲存**, **載入線上**, **發布本關** and **發布全部** (each map is checked before it is sent). There is no local import or export.
 
+## Drafts, publishing and several people at once
+
+Several people edit and publish different stages at the same time (team setup, 2027-01-02). A browser draft used to be a full copy with no note of which online version it came from, so publishing from it put old maps and shared settings back over newer ones (2027-01-02, 05:37 and 11:46). `src/online-sync.mjs` now treats a draft as edits on top of its **base**, the online version it started from:
+
+- On entry, before publishing and after publishing, the newest online version is merged in. What only changed online is taken, what only changed here is kept, shared settings are compared item by item and field by field.
+- The same map, or the same field of a shared item, changed on both sides is never decided silently: a dialog asks **線上** or **我的**. Drafts saved before bases existed are backed up (`…-backup-no-base`) and ask about every difference once.
+- **發布本關** sends this map; **發布全部** sends only maps changed here. Other stages are sent only when a shared setting changed, with their online map untouched.
+- The newest version comes from GitHub's API plus raw files of that commit, because Pages serves copies up to ten minutes old. Without a sign-in GitHub allows 60 API requests an hour per network: about three per publish, one per visit. When they run out the editor says when to try again and does not publish.
+- After sending, every commit since the merge is checked. If someone else wrote the same file in between, both versions are merged and sent again, or asked about. The Lab build starts once, after that.
+- A dish that any stage still serves cannot be deleted.
+- Remaining gap: this runs in the browser, so two publishes within the same second or two are repaired afterwards, not prevented, and only if the tab stays open. Closing it needs the publishing service to accept the base commit and refuse a file that has changed since; its source is not in this repository.
+
 ## Processing stations
 
 Select a station and tick **只在四人時出現** in **選取** to show it only in four-player games. It is saved as `minPartySize: 4`; every stage needs at least one station without it.

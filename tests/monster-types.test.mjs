@@ -25,9 +25,6 @@ test("moving platforms never publish the same id twice", () => {
   const ids = exportMovingPlatforms([{ type: "movingPlatform", id: 9, publishedId: "editor_moving_platform_122" }, { type: "movingPlatform", id: 122 }]).map(p => p.id);
   assert.deepEqual(ids, ["editor_moving_platform_122", "editor_moving_platform_122_2"]);
 });
-test("publishing one stage also sends changed shared settings to the others", () => {
-  assert.match(html, /async function publishCurrentMap\(\)[\s\S]{0,400}stagesNeedingSharedSettings\(result\)[\s\S]{0,900}for\(const \[i,c\] of shared\.entries\(\)\)/);
-});
 
 test("using the published version everywhere backs the draft up before removing it", () => {
   const handler = html.split("$('fetchAllPublishedBtn').onclick=")[1].split("\n")[0];

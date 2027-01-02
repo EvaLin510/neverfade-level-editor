@@ -239,7 +239,8 @@ test("maps go online straight from the toolbar; no local upload or download path
   for(const label of ["儲存","載入線上","發布本關","發布全部"])assert.ok(online.includes(">"+label+"</button>"),label);
   assert.ok(!online.includes("<details"),"online buttons are not hidden in a menu");
   assert.doesNotMatch(html,/type="file"|\.download=|createObjectURL|importBtn|exportBtn|batchExport/i);
-  assert.match(html,/finally\{\s*activatePreset\(originalPreset\)/);
+  // Exporting other maps for the comparison always returns to the one being edited.
+  assert.match(html,/finally\{workingPresets=presets;put\(original\)/);
 });
 
 test("editor provides five independent object-layer visibility controls without changing map data",()=>{
@@ -570,7 +571,7 @@ test("batch export target derives from preset key, not desynced stageId dropdown
   // index.html must derive export/save ids from the preset key, not the dropdown,
   // so a desynced saved preset (stage:s1_1 carrying stage.id='camp') cannot break export
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const pub = html.slice(html.indexOf("function publishedMapDocument"), html.indexOf("async function publishCurrentMap"));
+  const pub = html.slice(html.indexOf("function publishedMapDocument"), html.indexOf("// Publish-time dish price conflict check"));
   assert.ok(pub.includes("resolvePublishedMapTarget(currentPreset"), "publishedMapDocument derives target from currentPreset");
   assert.ok(!pub.includes("$(\"stageId\")"), "publishedMapDocument must not trust stageId dropdown");
   const save = html.slice(html.indexOf("function saveCurrentPreset"), html.indexOf("function renderPresetSelector"));
@@ -606,22 +607,7 @@ test("all published map JSON files are valid JSON (no trailing literal \\n)",()=
   }
 });
 
-import { selectChangedMaps, summarizePublishResults, stableStringify } from "../src/editor-core.mjs";
-
-test("publish-all selects only maps differing from published content, camp first", () => {
-  const candidates = [
-    { path: "published/camp.json", label: "營地", document: { mapId: "camp", layout: { a: 1 } } },
-    { path: "published/stages/s1_1.json", label: "s1_1", document: { mapId: "s1_1", layout: { b: 2 } } },
-    { path: "published/stages/s1_2.json", label: "s1_2", document: { mapId: "s1_2", layout: { c: 3 } } },
-  ];
-  const published = {
-    "published/camp.json": { layout: { a: 1 }, mapId: "camp" },
-    "published/stages/s1_1.json": { mapId: "s1_1", layout: { b: 99 } },
-    // s1_2 missing on GitHub -> counts as changed
-  };
-  assert.deepEqual(selectChangedMaps(candidates, published).map(m => m.label), ["s1_1", "s1_2"]);
-  assert.equal(stableStringify({ b: 1, a: [2, { d: 4, c: 3 }] }), stableStringify({ a: [2, { c: 3, d: 4 }], b: 1 }));
-});
+import { summarizePublishResults } from "../src/editor-core.mjs";
 
 test("publish-all summary keeps going after a failure and reports each result", () => {
   const text = summarizePublishResults([
@@ -639,16 +625,6 @@ test("generated published JSON ends with a real newline, not a literal backslash
   assert.ok(!html.includes('+"\\\\n"'), "index.html must not append a literal \\n to JSON content");
 });
 
-import { documentHash, selectChangedByHash } from "../src/editor-core.mjs";
-test("publish-all hash tracking: unchanged hash skipped, missing hash included", () => {
-  const a = { label: "營地", document: { mapId: "camp", x: 1 } };
-  const b = { label: "s1_1", document: { mapId: "s1_1", x: 2 } };
-  const c = { label: "s1_2", document: { mapId: "s1_2", x: 3 } };
-  const hashes = { "營地": documentHash(a.document), "s1_1": "stale" };
-  assert.deepEqual(selectChangedByHash([a, b, c], hashes).map(m => m.label), ["s1_1", "s1_2"]);
-  assert.equal(documentHash({ b: 1, a: 2 }), documentHash({ a: 2, b: 1 }));
-});
-
 import { labDeployMessage, shouldTriggerLabDeploy } from "../src/editor-core.mjs";
 test("publish triggers Lab deploy exactly once: single publish, or publish-all with >=1 success", () => {
   assert.equal(shouldTriggerLabDeploy("single", []), true);
@@ -656,8 +632,8 @@ test("publish triggers Lab deploy exactly once: single publish, or publish-all w
   assert.equal(shouldTriggerLabDeploy("all", [{ ok: false }]), false);
   assert.equal(shouldTriggerLabDeploy("all", []), false);
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.ok(html.includes("deployLab:true"), "single publish asks Worker to deploy Lab");
-  assert.ok(html.includes('action:"deploy-lab"'), "publish-all triggers Lab once after the batch");
+  assert.ok(!html.includes("deployLab:true"), "no Lab build before the published result was read back");
+  assert.equal(html.split("action:'deploy-lab'").length, 2, "one Lab build after every publish");
   assert.ok(!html.includes("neverfade.eva5107911.workers.dev"), "editor must not auto-deploy production");
 });
 test("lab deploy message tells user Lab is deploying with link, or warns on failure", () => {

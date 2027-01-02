@@ -4,5 +4,6 @@
 - 使用者說「記下來」，是指寫進 repo 讓下一個 AI 照著做，不是存進你自己的記憶。
 - 只有 `main`，推送就更新線上編輯器。推送前先 fetch，遠端有新提交就接在後面。
 - 不得替使用者發布地圖，也不要直接改 `published/`，除非使用者明確要求。
+- 多人同時編輯和發布各自的關卡。任何載入、發布、還原的改動都要經過 `src/online-sync.mjs` 的合併，不可拿整份草稿蓋線上；規則見 README「Drafts, publishing and several people at once」。
 - 改 `src/` 的檔案時，同步更新 `index.html` 裡 import 網址的 `?v=`，否則瀏覽器會載到舊檔。
 - 推送前跑 `node --test tests/*.test.mjs tests/published/*.test.mjs`；改畫面要實際看桌機與約 390px 手機寬度。

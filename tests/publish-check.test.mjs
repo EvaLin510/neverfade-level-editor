@@ -28,11 +28,9 @@ test("a platform below the main ground cannot pass as the ground", () => {
 
 test("both publish buttons check before anything is sent", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const single = html.split("async function publishCurrentMap()")[1].split("async function postPublishDocument")[0];
-  const all = html.split("async function publishAllChangedMaps()")[1].split("\n")[0];
   const dialog = html.split("function confirmPublish(")[1].split("\n}")[0];
-  assert.ok(single.indexOf("await confirmPublish(") > 0 && single.indexOf("await confirmPublish(") < single.indexOf("fetch("));
-  assert.ok(all.indexOf("await confirmPublish(") > 0 && all.indexOf("await confirmPublish(") < all.indexOf("postPublishDocument("));
+  assert.ok(html.includes("publishMaps({io:onlineIo,editor:onlineEditor,label})"), "both buttons go through the one merge-then-publish path");
+  assert.ok(html.split("const onlineEditor={")[1].split("\n};")[0].includes("return confirmPublish("));
   for (const check of ["publishedMapProblems(", "checkStage("]) assert.ok(dialog.includes(check));
   assert.match(dialog, /go\.hidden=!!failed\.length/, "no publish button while anything fails");
   assert.match(summarizePublishResults([{ label: "s1_1", ok: true }, { label: "s1_3", ok: false, error: "未送出" }]), /失敗：s1_3（未送出）/);

@@ -40,7 +40,7 @@ main.hide-left{grid-template-columns:minmax(320px,1fr) 340px}main.hide-right{gri
 /* fingers, whatever the width: a phone held sideways is wider than 760px */
 @media(pointer:coarse){.btn,.stage-picker select,.online input{min-height:36px}.btn.icon{min-width:36px}.layer-toggle{min-height:36px}}
 .online{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.online input{width:84px;min-height:32px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;font-size:12px}.check-list{font-size:12px;line-height:1.5}.check-list table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.check-list th{font-weight:400;color:var(--dim);font-size:11px;text-align:left;padding:3px 0}.check-list td{padding:5px 0;border-top:1px solid var(--line);vertical-align:top}.check-list :is(th,td):nth-child(n+2){text-align:right;width:58px}.check-list .fix td{border:0;padding:0 0 7px;text-align:left;white-space:pre-line}.check-list tr:not(.fix) td.text{text-align:right;white-space:pre-line;width:auto}.check-list .mark{display:inline-block;width:1.4em;font-weight:700}
-#publishDialog{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text)}#publishDialog[open]{display:flex;flex-direction:column}#publishDialog::backdrop{background:#000a}#publishDialog h2{margin:0;padding:16px 18px 4px;font-size:16px}#publishVerdict{margin:0;padding:0 18px 12px;font-size:13px;line-height:1.5}#publishReports{overflow:auto;padding:0 18px;border-top:1px solid var(--line)}#publishReports h3{margin:12px 0 4px}#publishReports>details{border-bottom:1px solid var(--line)}#publishReports summary{display:flex;justify-content:space-between;padding:10px 0;cursor:pointer;font-weight:600}#publishReports .check-list{padding-bottom:12px}#publishReports .hint{margin:10px 0}#publishDialog footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}#publishDialog footer .btn{min-height:36px;padding:7px 16px;font-size:13px}
+#mergeText{margin:0;padding:0 18px 10px;color:var(--dim);font-size:13px}.seg-all{display:flex;gap:8px;padding:0 18px 12px}.seg-all .btn[hidden]{display:none}.merge-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--line)}.merge-row:last-child{border-bottom:0}.merge-row legend{float:left;flex:1;min-width:0;padding:0;font-size:13px;overflow-wrap:anywhere}.merge-row small{display:block;margin-top:2px;color:var(--dim);font-size:12px}.seg{display:flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg label{margin:0}.seg input{position:absolute;opacity:0;pointer-events:none}.seg span{display:flex;align-items:center;min-height:36px;padding:0 14px;font-size:13px;color:var(--text);cursor:pointer}.seg label+label span{border-left:1px solid var(--line)}.seg input:checked+span{background:var(--accent);color:var(--accent-ink);font-weight:600}.seg input:focus-visible+span{outline:2px solid var(--text);outline-offset:-4px;border-radius:8px}.sheet{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text)}.sheet[open]{display:flex;flex-direction:column}.sheet::backdrop{background:#000a}.sheet h2{margin:0;padding:16px 18px 4px;font-size:16px}#publishVerdict{margin:0;padding:0 18px 12px;font-size:13px;line-height:1.5}.sheet-body{overflow:auto;padding:0 18px;border-top:1px solid var(--line)}#publishReports h3{margin:12px 0 4px}#publishReports>details{border-bottom:1px solid var(--line)}#publishReports summary{display:flex;justify-content:space-between;padding:10px 0;cursor:pointer;font-weight:600}#publishReports .check-list{padding-bottom:12px}#publishReports .hint{margin:10px 0}.sheet footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}.sheet footer .btn{min-height:36px;padding:7px 16px;font-size:13px}
 .publish-status{flex-basis:100%;font-size:12px;color:var(--dim);white-space:pre-line}.publish-status:empty{display:none}
 </style>
 </head>
@@ -67,10 +67,11 @@ main.hide-left{grid-template-columns:minmax(320px,1fr) 340px}main.hide-right{gri
 <div data-pane="object" hidden><h3 class="sr">選取物件</h3><div id="inspector"></div></div>
 <div data-pane="stage" hidden><details class="section"><summary><h3>背景與操作鈕</h3></summary><div id="backgroundPicker" class="bg-grid" role="group" aria-label="背景圖"></div><h4 class="ctl-title" id="controlsTitle">操作鈕</h4><div id="controlsPicker" class="bg-grid ctl-grid" role="group" aria-labelledby="controlsTitle"></div></details><details class="section"><summary><h3>名稱與尺寸</h3></summary><div class="field" hidden><label>關卡 ID</label><select id="stageId" ><option value="camp">camp · 營地</option><option value="s1_1" selected>s1_1</option><option value="s1_2">s1_2</option><option value="s1_3">s1_3</option><option value="s1_4">s1_4</option><option value="s1_5">s1_5</option><option value="s2_1">s2_1</option><option value="s2_2">s2_2</option><option value="s2_3">s2_3</option><option value="s2_4">s2_4</option><option value="s2_5">s2_5</option><option value="s3_1">s3_1</option><option value="s3_2">s3_2</option><option value="s3_3">s3_3</option><option value="s3_4">s3_4</option><option value="s3_5">s3_5</option><option value="s4_1">s4_1</option><option value="s4_2">s4_2</option><option value="s4_3">s4_3</option><option value="s4_4">s4_4</option><option value="s4_5">s4_5</option></select></div><div class="field"><label for="stageName">名稱</label><input id="stageName" value="第一關"></div><div class="row three"><div class="field"><label for="mapW">寬 px</label><input id="mapW" type="number" min="320" max="2400" step="32" value="960"></div><div class="field"><label for="mapH">高 px</label><input id="mapH" type="number" min="240" max="1200" step="32" value="544"></div><div class="field"><label for="gridSize">網格 px</label><select id="gridSize"><option>16</option><option selected>32</option><option>64</option></select></div></div></details><div class="sr"><h3>本關生成與參數</h3></div><div id="stageMetaEditor" class="hint">讀取中…</div></div>
 <div data-pane="menu" hidden><div class="section"><h3>本關菜單</h3><div class="menu-head"><span>菜色</span><span>出現</span><span>備用</span></div><div id="menuList"></div><div class="stats"><div class="stat"><b id="totalTarget">0</b><span>出現</span></div><div class="stat"><b id="totalReserve">0</b><span>備用</span></div><div class="stat"><b id="totalRevenue">0</b><span>總售價</span></div></div></div><div class="section"><h3>星級門檻（2 人）</h3><div id="starThresholdEditor" class="hint"></div></div><div class="section"><h3>發布檢查</h3><div id="stageFeasibility"></div></div></div>
-</aside></main><dialog id="publishDialog" aria-labelledby="publishTitle" aria-describedby="publishVerdict"><h2 id="publishTitle"></h2><p id="publishVerdict"></p><div id="publishReports" tabindex="0" role="group" aria-label="檢查結果"></div><footer><button class="btn" id="publishCancel" type="button">取消</button><button class="btn primary" id="publishGo" type="button">發布</button></footer></dialog>
+</aside></main><dialog class="sheet" id="mergeDialog" aria-labelledby="mergeTitle" aria-describedby="mergeText"><h2 id="mergeTitle">線上有不同版本</h2><p id="mergeText"></p><div class="seg-all"><button class="btn" id="mergeAllOnline" type="button">全用線上</button><button class="btn" id="mergeAllMine" type="button">全用我的</button></div><div id="mergeRows" class="sheet-body"></div><footer><button class="btn" id="mergeCancel" type="button">取消</button><button class="btn primary" id="mergeGo" type="button">套用</button></footer></dialog><dialog class="sheet" id="publishDialog" aria-labelledby="publishTitle" aria-describedby="publishVerdict"><h2 id="publishTitle"></h2><p id="publishVerdict"></p><div id="publishReports" class="sheet-body" tabindex="0" role="group" aria-label="檢查結果"></div><footer><button class="btn" id="publishCancel" type="button">取消</button><button class="btn primary" id="publishGo" type="button">發布</button></footer></dialog>
 <script type="module">
-import {checkStage} from './src/stage-check.mjs?v=20270102b';
-import {MONSTER_RANKS,isBuiltInMonster,applyMonsterRank,createMonsterType,createNodeType,GAME_VIEW_HEIGHT,effectiveBackground,publishedBackground,backgroundChoices,CONTROL_STYLES,publishedControls,DEFAULT_INGREDIENTS,DEFAULT_DISHES,getDishRuntimeItemId as resolveDishRuntimeItemId,createStageMenuFromGoals,mergeMenuTargetsIntoGoals,calculateDeliveryStarThresholds,buildDeliveryMenuConfig,findDishPriceConflicts,formatDishPriceConflicts,unifyDishPrices,createStageClipboard,applyStageClipboard,DEFAULT_PLAYER_JUMP_HEIGHT,resolveJumpGuideHeight,getJumpGuideBaseY,getJumpGuideLines,getJumpDistanceLines,snapYToJumpGuide,snapMovingPlatformEnd,resolvePlatformTopSnap,findBelowPlatformTop,movingPlatformPathInfo,snapObjectToLand,normalizeObjectsToLand,anchorLadders,isLandObject,GROUND_LOCKED_Y,isGroundObject,lockGroundObjects,monsterDisplayName,presetKeyForStageId,stageIdForPresetKey,resolvePublishedMapTarget,describePublishFailure,selectChangedMaps,summarizePublishResults,mapContentChanged,documentHash,selectChangedByHash,labDeployMessage,shouldTriggerLabDeploy,buildCustomContent,catalogFromCustomContent,pickPublishedCustomContent,selectPublishAll,exportLadders,exportMovingPlatforms,exportEnemyRanges,publishedRangeObject,publishedMapObjects,publishedMapProblems,enemyCountForParty,storedEnemyCountFromDuo} from './src/editor-core.mjs?v=20270102b';
+import {checkStage} from './src/stage-check.mjs?v=20270102c';
+import {syncOnto,readOnline,publishMaps} from './src/online-sync.mjs?v=20270102c';
+import {MONSTER_RANKS,isBuiltInMonster,applyMonsterRank,createMonsterType,createNodeType,GAME_VIEW_HEIGHT,effectiveBackground,publishedBackground,backgroundChoices,CONTROL_STYLES,publishedControls,DEFAULT_INGREDIENTS,DEFAULT_DISHES,getDishRuntimeItemId as resolveDishRuntimeItemId,createStageMenuFromGoals,mergeMenuTargetsIntoGoals,calculateDeliveryStarThresholds,buildDeliveryMenuConfig,findDishPriceConflicts,formatDishPriceConflicts,unifyDishPrices,createStageClipboard,applyStageClipboard,DEFAULT_PLAYER_JUMP_HEIGHT,resolveJumpGuideHeight,getJumpGuideBaseY,getJumpGuideLines,getJumpDistanceLines,snapYToJumpGuide,snapMovingPlatformEnd,resolvePlatformTopSnap,findBelowPlatformTop,movingPlatformPathInfo,snapObjectToLand,normalizeObjectsToLand,anchorLadders,isLandObject,GROUND_LOCKED_Y,isGroundObject,lockGroundObjects,monsterDisplayName,presetKeyForStageId,stageIdForPresetKey,resolvePublishedMapTarget,describePublishFailure,summarizePublishResults,mapContentChanged,labDeployMessage,shouldTriggerLabDeploy,buildCustomContent,catalogFromCustomContent,exportLadders,exportMovingPlatforms,exportEnemyRanges,publishedRangeObject,publishedMapObjects,publishedMapProblems,enemyCountForParty,storedEnemyCountFromDuo} from './src/editor-core.mjs?v=20270102c';
 const $=id=>document.getElementById(id),stage=$('stage');
 const defs=[['platform','🟩','固定地面',160,24],['movingPlatform','↔️','移動地面',128,24],['ladder','🪜','梯子',32,128],['processing','⚙️','加工台',64,48],['delivery','📦','交付台',64,48],['longtable','🪵','長桌',128,48],['trash','🗑️','垃圾桶',48,48],['resource','🌲','資源點',48,48],['monster','👾','怪物出生點',32,32],['monsterRange','👾','怪物活動範圍',160,32],['spawn','🧍','玩家出生點',32,32],['bonfire','🔥','營火',132,66],['tent','⛺','帳篷',88,58],['mirror','🪞','魔鏡／關卡入口',64,74]];
 const LAYER_KEYS=['resource','monster','land','facility','spawn'];
@@ -168,7 +169,7 @@ function catalogChanged(){
 function duplicateTag(item,list){return list.filter(x=>x.name===item.name).length>1?'（'+item.id.slice(-3)+'）':''}
 function showNewCard(host,id){const card=host.querySelector('details[data-key="'+CSS.escape(id)+'"]');if(!card)return;card.open=true;card.scrollIntoView({block:'nearest'});card.querySelector('input')?.focus()}
 function addNodeType(){const c=defaultWorld.gameContent;c.collection=c.collection||{};const nodes=c.collection.nodeTypes=c.collection.nodeTypes||[],node=createNodeType(nodes,c.ingredients?.[0]?.id);nodes.push(node);catalogChanged();showNewCard($('nodeCatalog'),node.id)}
-function addMonsterType(){const c=defaultWorld.gameContent,monsters=c.monsters=c.monsters||[],monster=createMonsterType(monsters);monsters.push(monster);catalogChanged();showNewCard($('monsterCatalog'),monster.id);toast('已新增'+monster.name+'，到「設定」勾選才會出現在這一關')}
+function addMonsterType(){const c=defaultWorld.gameContent,monsters=c.monsters=c.monsters||[],monster=createMonsterType(monsters,gameMonsters);monsters.push(monster);catalogChanged();showNewCard($('monsterCatalog'),monster.id);toast('已新增'+monster.name+'，到「設定」勾選才會出現在這一關')}
 function ensureCatalogIngredient(){
  const c=defaultWorld.gameContent;
  const id='material_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,5);
@@ -221,8 +222,8 @@ function renderMonsterCatalog(){
  host.querySelectorAll('[data-monster-name]').forEach(x=>x.onchange=()=>{monsters[+x.dataset.monsterName].name=x.value.trim();catalogChanged()});
  host.querySelectorAll('[data-monster-color]').forEach(x=>x.onchange=()=>{monsters[+x.dataset.monsterColor].color=x.value;catalogChanged()});
  host.querySelectorAll('[data-monster-size]').forEach(x=>x.onchange=()=>{monsters[+x.dataset.monsterSize].size=Math.max(16,Math.min(128,Number(x.value)||32));catalogChanged()});
- host.querySelectorAll('[data-monster-tier]').forEach(x=>x.onchange=()=>{const m=monsters[+x.dataset.monsterTier];m.tier=Math.max(1,Number(x.value)||1);if(!isBuiltInMonster(m.id))applyMonsterRank(m,m.rank||'normal',monsters);catalogChanged()});
- host.querySelectorAll('[data-monster-rank]').forEach(x=>x.onchange=()=>{applyMonsterRank(monsters[+x.dataset.monsterRank],x.value,monsters);catalogChanged()});
+ host.querySelectorAll('[data-monster-tier]').forEach(x=>x.onchange=()=>{const m=monsters[+x.dataset.monsterTier];m.tier=Math.max(1,Number(x.value)||1);if(!isBuiltInMonster(m.id))applyMonsterRank(m,m.rank||'normal',gameMonsters);catalogChanged()});
+ host.querySelectorAll('[data-monster-rank]').forEach(x=>x.onchange=()=>{applyMonsterRank(monsters[+x.dataset.monsterRank],x.value,gameMonsters);catalogChanged()});
  host.querySelectorAll('[data-monster-drop-quantity]').forEach(x=>x.onchange=()=>{monsters[+x.dataset.monsterDropQuantity].drops[+x.dataset.dropIndex].quantity=Math.max(1,Math.min(20,Math.floor(Number(x.value)||1)));catalogChanged()});
  host.querySelectorAll('[data-monster-drop-item]').forEach(x=>x.onchange=()=>{monsters[+x.dataset.monsterDropItem].drops[+x.dataset.dropIndex].item=x.value;catalogChanged()});
  host.querySelectorAll('[data-monster-drop-rate]').forEach(x=>x.onchange=()=>{monsters[+x.dataset.monsterDropRate].drops[+x.dataset.dropIndex].rate=Math.max(0,Math.min(100,Number(x.value)||0))/100;catalogChanged()});
@@ -253,7 +254,8 @@ function syncGlobalDishesToMenus(){
  }
  if(defaultWorld)defaultWorld.gameContent=contentCatalog;
 }
-function renderGlobalDishes(){const host=$('globalDishList');if(!host)return;host.innerHTML='';globalDishCatalog().forEach((d,i)=>{let row=document.createElement('div');row.className='dish-row';row.innerHTML='<input aria-label="菜色名稱" value="'+esc(d.name)+'" data-k="name"><input aria-label="售價" type="number" min="0" value="'+(d.deliveryValue??d.price??0)+'" data-k="deliveryValue"><button title="刪除">×</button><div class="recipe-box"><div class="inline-row"><label>重量 <input type="number" min="0.1" step="0.1" class="w52" value="'+(d.weight??1)+'" data-k="weight" aria-label="成品重量"></label><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" data-k="smoke" '+(d.smoke!==false?'checked':'')+'> 冒煙</label></div><label>配方</label><div class="recipe-lines"></div><button class="btn addRecipe">＋ 食材</button></div>';row.querySelectorAll('input[data-k]').forEach(inp=>{inp.onchange=()=>{let k=inp.dataset.k;if(inp.type==='checkbox')d[k]=inp.checked;else d[k]=k==='name'?inp.value:k==='weight'?Math.max(.1,+inp.value||.1):Math.max(0,+inp.value||0);syncGlobalDishesToMenus();renderMenu()}});row.querySelector('button[title="刪除"]').onclick=()=>{const deletedId=resolveDishRuntimeItemId(d);globalDishCatalog().splice(i,1);const keep=x=>deletedId?resolveDishRuntimeItemId(x)!==deletedId:x.name!==d.name;dishes=dishes.filter(keep);Object.values(workingPresets||{}).forEach(p=>{if(Array.isArray(p.dishes))p.dishes=p.dishes.filter(keep)});syncGlobalDishesToMenus();renderGlobalDishes();renderMenu()};let lines=row.querySelector('.recipe-lines');d.recipe=d.recipe||[];d.recipe.forEach((r,j)=>{let line=document.createElement('div');line.className='ingredient-line';let options=ingredients.map(n=>'<option '+((n===r.ingredient||n===r.name)?'selected':'')+' value="'+esc(n)+'">'+esc(n)+'</option>').join('');line.innerHTML='<select>'+options+'</select><input type="number" min="1" value="'+r.qty+'"><button>×</button>';line.querySelector('select').onchange=e=>{r.ingredient=e.target.value;delete r.name;syncGlobalDishesToMenus();renderMenu()};line.querySelector('input').onchange=e=>{r.qty=Math.max(1,+e.target.value||1);syncGlobalDishesToMenus();renderMenu()};line.querySelector('button').onclick=()=>{d.recipe.splice(j,1);syncGlobalDishesToMenus();renderGlobalDishes();renderMenu()};lines.append(line)});row.querySelector('.addRecipe').onclick=()=>{if(!ingredients.length){toast('請先建立食材');return}d.recipe.push({ingredient:ingredients[0],qty:1});syncGlobalDishesToMenus();renderGlobalDishes();renderMenu()};host.append(row)})}
+function stagesServing(id){if(!id)return[];saveCurrentPreset();return Object.entries(workingPresets).filter(([key,p])=>!key.startsWith('camp')&&(Array.isArray(p.dishes)?p.dishes.some(x=>resolveDishRuntimeItemId(x)===id&&(+x.target||0)+(+x.reserve||0)>0):(+p.stage?.config?.goals?.[id]||0)+(+p.stage?.config?.reserveGoals?.[id]||0)>0)).map(([key])=>key.split(':')[1])}
+function renderGlobalDishes(){const host=$('globalDishList');if(!host)return;host.innerHTML='';globalDishCatalog().forEach((d,i)=>{let row=document.createElement('div');row.className='dish-row';row.innerHTML='<input aria-label="菜色名稱" value="'+esc(d.name)+'" data-k="name"><input aria-label="售價" type="number" min="0" value="'+(d.deliveryValue??d.price??0)+'" data-k="deliveryValue"><button title="刪除">×</button><div class="recipe-box"><div class="inline-row"><label>重量 <input type="number" min="0.1" step="0.1" class="w52" value="'+(d.weight??1)+'" data-k="weight" aria-label="成品重量"></label><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" data-k="smoke" '+(d.smoke!==false?'checked':'')+'> 冒煙</label></div><label>配方</label><div class="recipe-lines"></div><button class="btn addRecipe">＋ 食材</button></div>';row.querySelectorAll('input[data-k]').forEach(inp=>{inp.onchange=()=>{let k=inp.dataset.k;if(inp.type==='checkbox')d[k]=inp.checked;else d[k]=k==='name'?inp.value:k==='weight'?Math.max(.1,+inp.value||.1):Math.max(0,+inp.value||0);syncGlobalDishesToMenus();renderMenu()}});row.querySelector('button[title="刪除"]').onclick=()=>{const deletedId=resolveDishRuntimeItemId(d);const users=stagesServing(deletedId);if(users.length){alert('「'+d.name+'」還在 '+users.join('、')+' 的菜單，先把那幾關的數量改成 0。');return}globalDishCatalog().splice(i,1);const keep=x=>deletedId?resolveDishRuntimeItemId(x)!==deletedId:x.name!==d.name;dishes=dishes.filter(keep);Object.values(workingPresets||{}).forEach(p=>{if(Array.isArray(p.dishes))p.dishes=p.dishes.filter(keep)});syncGlobalDishesToMenus();renderGlobalDishes();renderMenu()};let lines=row.querySelector('.recipe-lines');d.recipe=d.recipe||[];d.recipe.forEach((r,j)=>{let line=document.createElement('div');line.className='ingredient-line';let options=ingredients.map(n=>'<option '+((n===r.ingredient||n===r.name)?'selected':'')+' value="'+esc(n)+'">'+esc(n)+'</option>').join('');line.innerHTML='<select>'+options+'</select><input type="number" min="1" value="'+r.qty+'"><button>×</button>';line.querySelector('select').onchange=e=>{r.ingredient=e.target.value;delete r.name;syncGlobalDishesToMenus();renderMenu()};line.querySelector('input').onchange=e=>{r.qty=Math.max(1,+e.target.value||1);syncGlobalDishesToMenus();renderMenu()};line.querySelector('button').onclick=()=>{d.recipe.splice(j,1);syncGlobalDishesToMenus();renderGlobalDishes();renderMenu()};lines.append(line)});row.querySelector('.addRecipe').onclick=()=>{if(!ingredients.length){toast('請先建立食材');return}d.recipe.push({ingredient:ingredients[0],qty:1});syncGlobalDishesToMenus();renderGlobalDishes();renderMenu()};host.append(row)})}
 function renderMenu(){syncGlobalDishesToMenus();renderGlobalDishes();$('menuList').innerHTML='';dishes.forEach(d=>{let row=document.createElement('div');row.className='menu-row';row.innerHTML='<span>'+esc(d.name)+'</span><input aria-label="出現道數" type="number" min="0" value="'+(d.target||0)+'" data-k="target"><input aria-label="備用道數" type="number" min="0" value="'+(d.reserve||0)+'" data-k="reserve">';row.querySelectorAll('input[data-k]').forEach(inp=>{inp.onchange=()=>{d[inp.dataset.k]=Math.max(0,+inp.value||0);updateMenuTotals()}});$('menuList').append(row)});updateMenuTotals()}
 function getDishRuntimeItemId(d){return resolveDishRuntimeItemId(d)}
 function calculateStarThresholds(){return calculateDeliveryStarThresholds(dishes,stageMeta?.deliveryStarThresholds)}
@@ -379,41 +381,126 @@ function resolveDishPriceConflicts(){
  }
  return true;
 }
-// The game refuses maps whose shared settings (monsters, dishes, ingredients) disagree, so a
-// change to them goes out to the other published stages too; their maps stay as published.
-async function stagesNeedingSharedSettings(result){
- const customContent=result.document.stageConfig?.customContent;if(!customContent)return [];
- const others=await Promise.all(defaultWorld.stages.filter(stage=>stage.id!==result.label).map(async stage=>{const path='published/stages/'+stage.id+'.json',r=await fetch(path+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('讀不到已發布的 '+stage.id+'，請稍後再試');return {path,label:stage.id,touched:false,document:{stageConfig:{customContent}},publishedDocument:await r.json()}}));
- return selectPublishAll(others).map(c=>({...c,catalogOnly:true}));
+// ---- Online versions ----
+// Several people publish at the same time. The draft is a set of edits on top of onlineBase, the
+// online version it started from; src/online-sync.mjs merges it onto the newest one on entry,
+// before publishing and again after. Pages keeps old copies for about ten minutes, so the newest
+// version is read from GitHub itself: one counted request for the commit, the files do not count.
+const ONLINE_REPO='EvaLin510/neverfade-level-editor',PUBLISHER_URL='https://neverfade-map-publisher.eva5107911.workers.dev';
+const DRAFT_KEY='neverfade-level-editor-v3';
+let onlineBase=null,publishing=false,gameMonsters=[];
+const mapLabels=()=>['camp',...defaultWorld.stages.map(stage=>stage.id)];
+const presetKeyOf=label=>label==='camp'?'camp:camp':'stage:'+label;
+const mapName=label=>label==='camp'?'營地':label+' '+(defaultWorld.stages.find(stage=>stage.id===label)?.name||'');
+const mapPath=label=>label==='camp'?'published/camp.json':'published/stages/'+label+'.json';
+async function githubApi(path){
+ const r=await fetch('https://api.github.com/repos/'+ONLINE_REPO+path,{cache:'no-store'}).catch(()=>null);
+ if(r?.ok)return r.json();
+ if(r&&[403,429].includes(r.status)){const reset=Number(r.headers?.get?.('x-ratelimit-reset'));throw Error('讀取線上版本的次數用完了，'+(reset?new Date(reset*1000).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false})+' 後':'一小時內')+'再試。')}
+ throw Error('讀不到線上版本，請檢查網路後再試。');
 }
-async function publishCurrentMap(){if(!resolveDishPriceConflicts())return;const result=publishedMapDocument();const patch=productionPatch();const shared=await stagesNeedingSharedSettings(result);if(!await confirmPublish([result,...shared],(patch.warnings||[]).join("\n")))return;const password=$("publishPassword").value.trim();if(!password)throw Error("請輸入發布密碼");const button=$("publishBtn");button.disabled=true;button.textContent="發布中…";try{for(const [i,c] of shared.entries()){button.textContent="同步 "+(i+1)+"/"+shared.length;await postPublishDocument(c.document,password);recordPublishedHash(c.label,c.document)}button.textContent="發布中…";let response;try{response=await fetch("https://neverfade-map-publisher.eva5107911.workers.dev",{method:"POST",headers:{"content-type":"application/json","x-publish-password":password},body:JSON.stringify({document:result.document,deployLab:true})});}catch(networkError){throw Error(describePublishFailure(0,null));}const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok){const detail=[];if(data.stage)detail.push("階段："+data.stage);if(data.path)detail.push("路徑："+data.path);if(data.github){if(data.github.status)detail.push("GitHub HTTP："+data.github.status);if(data.github.message)detail.push("GitHub 訊息："+data.github.message);if(data.github.acceptedPermissions)detail.push("API 權限要求："+data.github.acceptedPermissions);if(data.github.rateLimitRemaining!==undefined)detail.push("剩餘 API 配額："+data.github.rateLimitRemaining);if(data.github.rateLimitReset)detail.push("配額重置時間："+data.github.rateLimitReset);if(data.github.retryAfter)detail.push("Retry-After："+data.github.retryAfter);}throw Error(describePublishFailure(response.status,data)+(detail.length?"\\n"+detail.join("\\n"):""));}recordPublishedHash(result.label,result.document);$("publishPath").textContent="已發布 "+result.label+"。"+labDeployMessage(data.labDeploy);toast("已發布 "+result.label);}finally{button.disabled=false;button.textContent="發布本關"}}
-
-function publishedHashes(){try{return JSON.parse(localStorage.getItem("neverfade-published-hashes")||"{}")}catch{return {}}}
-function recordPublishedHash(label,document){const hashes=publishedHashes();hashes[label]=documentHash(document);try{localStorage.setItem("neverfade-published-hashes",JSON.stringify(hashes));localStorage.setItem('neverfade-level-editor-v3',JSON.stringify(data()))}catch{}}
-async function postPublishDocument(document,password,options={}){let response;try{response=await fetch("https://neverfade-map-publisher.eva5107911.workers.dev",{method:"POST",headers:{"content-type":"application/json","x-publish-password":password},body:JSON.stringify(options.deployLab?{document,deployLab:true}:{document})});}catch(networkError){throw Error(describePublishFailure(0,null));}const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok){const detail=[];if(data.stage)detail.push("階段："+data.stage);if(data.github&&data.github.message)detail.push("GitHub 訊息："+data.github.message);throw Error(describePublishFailure(response.status,data)+(detail.length?"\\n"+detail.join("\\n"):""));}return data;}
-async function publishAllChangedMaps(){if(!resolveDishPriceConflicts())return;const button=$("publishAllBtn");button.disabled=true;button.textContent="整理中…";try{const touchedBefore=new Set(Object.keys(workingPresets).map(k=>k==="camp:camp"?"營地":k.startsWith("stage:")?k.slice(6):null).filter(Boolean));const files=collectAllPublishedMaps().filter(f=>f.name.startsWith("published/")&&f.name.endsWith(".json")&&f.name!=="published/manifest.json");const candidates=files.map(f=>{const document=JSON.parse(f.content);return {path:f.name,label:document.kind==="camp"?"營地":document.mapId,document};});await Promise.all(candidates.map(async c=>{c.touched=touchedBefore.has(c.label);try{const r=await fetch(c.path+'?t='+Date.now(),{cache:'no-store'});c.publishedDocument=r.ok?await r.json():null}catch{c.publishedDocument=null}}));const changed=selectPublishAll(candidates).map(c=>({...c,catalogOnly:!!c.publishedDocument&&!mapContentChanged(c.document,c.publishedDocument)}));if(!changed.length){$("publishPath").textContent="沒有改過的地圖";toast("沒有需要發布的地圖");return;}if(!await confirmPublish(changed))return;const password=$("publishPassword").value.trim();if(!password)throw Error("請輸入發布密碼");const results=[];for(let i=0;i<changed.length;i++){const c=changed[i];button.textContent=(i+1)+"/"+changed.length;$("publishPath").textContent="發布中 "+(i+1)+"/"+changed.length+"："+c.label;try{await postPublishDocument(c.document,password);recordPublishedHash(c.label,c.document);results.push({label:c.label,ok:true});}catch(err){results.push({label:c.label,ok:false,error:err.message});}}let labNote="";if(shouldTriggerLabDeploy("all",results)){try{const r=await fetch("https://neverfade-map-publisher.eva5107911.workers.dev",{method:"POST",headers:{"content-type":"application/json","x-publish-password":password},body:JSON.stringify({action:"deploy-lab"})});const d=await r.json().catch(()=>({}));labNote=labDeployMessage(d.labDeploy||{triggered:false,error:"HTTP "+r.status});}catch(e){labNote=labDeployMessage({triggered:false,error:"網路錯誤"});}}const summary=summarizePublishResults(results)+(labNote?"\n"+labNote:"");$("publishPath").textContent=summary;toast(summary.split("\n")[0]);if(results.some(r=>!r.ok))alert(summary);}finally{button.disabled=false;button.textContent="發布全部"}}
-
-
-function collectAllPublishedMaps(){
- saveCurrentPreset();
- const originalPreset=currentPreset;
- const files=[];
- try{
-  activatePreset("camp:camp");
-  const camp=publishedMapDocument();
-  files.push({name:camp.path,content:JSON.stringify(camp.document,null,2)+"\n"});
-  for(const stage of defaultWorld.stages){
-   activatePreset("stage:"+stage.id);
-   const result=publishedMapDocument();
-   if(result.document.mapId!==stage.id)throw Error("地圖 ID 不一致："+stage.id);
-   files.push({name:result.path,content:JSON.stringify(result.document,null,2)+"\n"});
+const onlineFile=async(sha,label)=>{const r=await fetch('https://raw.githubusercontent.com/'+ONLINE_REPO+'/'+sha+'/'+mapPath(label)).catch(()=>null);if(!r?.ok)throw Error('讀不到線上的 '+mapName(label)+'，請稍後再試。');return r.json()};
+const allFiles=async read=>{const labels=mapLabels(),docs=await Promise.all(labels.map(read));return Object.fromEntries(labels.map((label,i)=>[label,docs[i]]))};
+const onlineIo={
+ head:async()=>(await githubApi('/git/ref/heads/main')).object.sha,
+ docs:sha=>allFiles(label=>onlineFile(sha,label)),
+ file:onlineFile,
+ log:async()=>(await githubApi('/commits?sha=main&per_page=100')).map(c=>({sha:c.sha,message:c.commit.message,at:c.commit.committer.date})),
+ post:document=>postPublishDocument(document,$('publishPassword').value.trim()),
+ wait:ms=>new Promise(resolve=>setTimeout(resolve,ms)),
+ now:()=>Date.now()
+};
+function presetFromPublished(label,doc){
+ if(label==='camp')return{stage:{id:'camp',name:'營地',width:doc.layout?.width||910,height:410,gridSize:defaultWorld.map.gridSize,background:doc.layout?.background||'',controls:doc.layout?.controls||'',config:null},objects:publishedMapObjects(doc)};
+ const{customContent:_c,deliveryValues:_d,...config}=doc.stageConfig||{};
+ return{stage:{id:label,name:defaultWorld.stages.find(stage=>stage.id===label).name,width:defaultWorld.map.width,height:410,gridSize:defaultWorld.map.gridSize,background:doc.layout?.background||'',controls:doc.layout?.controls||'',config:Object.keys(config).length?config:null},objects:publishedMapObjects(doc)};
+}
+// The draft keeps its base without the shared settings every stage repeats.
+const baseOf=online=>({sha:online.sha,shared:online.shared,docs:Object.fromEntries(Object.entries(online.docs).map(([label,doc])=>{if(!doc.stageConfig)return[label,doc];const{customContent:_c,...stageConfig}=doc.stageConfig;return[label,{...doc,stageConfig}]}))});
+// Export any preset through the normal publish path without touching what is being edited.
+function withPresetExports(run){
+ saveCurrentPreset();const original=currentPreset,shown=selected,number=nextId,presets=workingPresets;
+ const put=key=>{hasActivePreset=false;activatePreset(key)};
+ const exported=(label,preset)=>{const key=presetKeyOf(label);workingPresets={...presets,[key]:JSON.parse(JSON.stringify(preset))};put(key);try{return publishedMapDocument().document}catch{return null}};
+ try{return run(exported)}finally{workingPresets=presets;put(original);nextId=Math.max(number,nextId);if(objects.some(o=>o.id===shown))select(shown)}
+}
+const onlineEditor={
+ mapName,
+ base:()=>onlineBase,
+ mine(online){
+  const reference=(onlineBase||online).docs;
+  return withPresetExports(exported=>{const maps={};
+   for(const label of Object.keys(online.docs)){const preset=workingPresets[presetKeyOf(label)],start=reference[label]&&presetFromPublished(label,reference[label]);
+    if(!preset||start&&JSON.stringify(preset)===JSON.stringify(start))continue;
+    const mine=exported(label,preset);
+    // A map that cannot be exported yet (something floats) is unfinished work, never "unchanged".
+    if(!mine)maps[label]={unfinished:true,mapId:label,kind:label==='camp'?'camp':'stage',stageConfig:{}};
+    else if(!start||mapContentChanged(mine,exported(label,start)))maps[label]=mine;
+   }
+   return{shared:buildCustomContent(contentCatalog),maps};
+  });
+ },
+ choose:(conflicts,options)=>chooseVersions(conflicts,options),
+ adopt({take,shared,base,changed}){
+  if(changed){try{localStorage.setItem(DRAFT_KEY+'-backup-before-merge',JSON.stringify(data()))}catch{}}
+  saveCurrentPreset();for(const [label,doc] of Object.entries(take))workingPresets[presetKeyOf(label)]=presetFromPublished(label,doc);
+  contentCatalog={...contentCatalog,ingredients:shared.ingredients,monsters:shared.monsters,dishes:shared.dishes,collection:{...(contentCatalog.collection||{}),nodeTypes:shared.nodeTypes}};defaultWorld.gameContent=contentCatalog;
+  onlineBase=baseOf(base);
+  if(changed){
+   // Undo would bring the old online version back as if it were my edit.
+   undoStack.length=redoStack.length=0;updateHistoryButtons();
+   hasActivePreset=false;activatePreset(currentPreset);
+   syncGlobalDishesToMenus();renderPresetSelector();renderIngredientCatalog();renderNodeCatalog();renderMonsterCatalog();renderGlobalDishes();renderMenu();renderStageMeta();render();saveCurrentPreset();
   }
- }finally{
-  activatePreset(originalPreset);
- }
- if(files.length!==defaultWorld.stages.length+1)throw Error("地圖數量檢查失敗：預期 "+(defaultWorld.stages.length+1)+" 張，實際 "+files.length+" 張。");
- return files;
+  saveDraft();
+ },
+ confirm(plan,{sharedNames,again}){
+  const maps=plan.map(x=>({...x,label:x.label==='camp'?'營地':x.label})),unfinished=plan.filter(x=>x.document.unfinished).map(x=>mapName(x.label));
+  if(unfinished.length)throw Error(unfinished.join('、')+' 有物件懸空，先修好再發布。');
+  if(again)toast('剛剛有人發布，已併入，請再確認');
+  return confirmPublish(maps,sharedNames.length?'共用設定改動：'+sharedNames.join('、'):'').then(ok=>{if(ok&&!$('publishPassword').value.trim())throw Error('請輸入發布密碼');return ok});
+ },
+ progress(i,total,label){$('publishPath').textContent=total?'發布中 '+i+'/'+total+'：'+(label==='camp'?'營地':label):'讀回線上版本確認中…'}
+};
+function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(data()))}catch{$('draftStatus').textContent='⚠ 草稿存不進這台電腦'}}
+function chooseVersions(conflicts,{oldDraft,mustChoose}){
+ const dialog=$('mergeDialog'),go=$('mergeGo'),rows=$('mergeRows');
+ $('mergeText').textContent=oldDraft?'這台電腦的舊草稿和線上不同，選要留哪個。':'你和別人改了同樣的地方，選要留哪個。';
+ rows.innerHTML=conflicts.map((c,i)=>'<fieldset class="merge-row"><legend><b>'+esc(c.label)+'</b><small>'+esc(c.detail)+'</small></legend><div class="seg"><label><input type="radio" name="merge'+i+'" value="online"><span>線上</span></label><label><input type="radio" name="merge'+i+'" value="mine"><span>我的</span></label></div></fieldset>').join('');
+ const picked=i=>rows.querySelector('[name="merge'+i+'"]:checked')?.value,refresh=()=>{const left=conflicts.filter((_,i)=>!picked(i)).length;go.disabled=!!left;go.textContent=left?'還有 '+left+' 項':'套用'};
+ rows.onchange=refresh;
+ for(const [id,value] of [['mergeAllOnline','online'],['mergeAllMine','mine']]){$(id).hidden=conflicts.length<2;$(id).onclick=()=>{rows.querySelectorAll('input[value="'+value+'"]').forEach(x=>x.checked=true);refresh()}}
+ $('mergeCancel').hidden=!!mustChoose;refresh();
+ return new Promise(resolve=>{let result=null;go.onclick=()=>{result=Object.fromEntries(conflicts.map((c,i)=>[c.id,picked(i)]));dialog.close()};$('mergeCancel').onclick=()=>dialog.close();dialog.oncancel=e=>{if(mustChoose)e.preventDefault()};dialog.onclose=()=>resolve(result);dialog.showModal();rows.querySelector('input')?.focus()});
 }
+async function runPublish(all){
+ if(publishing)return;
+ if(!all)resolvePublishedMapTarget(currentPreset,defaultWorld.stages.map(stage=>stage.id));
+ if(!resolveDishPriceConflicts())return;
+ publishing=true;const label=all?null:currentPreset.replace(/^(stage|camp):/,''),button=$(all?'publishAllBtn':'publishBtn'),idle=button.textContent;
+ $('publishBtn').disabled=$('publishAllBtn').disabled=true;button.textContent='發布中…';$('publishPath').textContent='讀取線上版本中…';
+ try{
+  const done=await publishMaps({io:onlineIo,editor:onlineEditor,label});
+  if(!done){$('publishPath').textContent='';return}
+  const results=done.results.map(r=>({...r,label:r.label==='camp'?'營地':r.label}));
+  if(!results.length){$('publishPath').textContent='沒有改過的地圖';toast('沒有需要發布的地圖');return}
+  let labNote='';
+  if(shouldTriggerLabDeploy('all',results))labNote=await deployLab();
+  const summary=summarizePublishResults(results)+(done.verified?'':'\n已送出，但還沒從線上讀回確認；重新整理後再看一次。')+(labNote?'\n'+labNote:'');
+  $('publishPath').textContent=summary;toast(summary.split('\n')[0]);if(results.some(r=>!r.ok))alert(summary);
+ }catch(error){$('publishPath').textContent='';throw error}
+ finally{publishing=false;$('publishBtn').disabled=$('publishAllBtn').disabled=false;button.textContent=idle;scheduleDraftSave()}
+}
+async function deployLab(){try{const r=await fetch(PUBLISHER_URL,{method:'POST',headers:{'content-type':'application/json','x-publish-password':$('publishPassword').value.trim()},body:JSON.stringify({action:'deploy-lab'})}),d=await r.json().catch(()=>({}));return labDeployMessage(d.labDeploy||{triggered:false,error:'HTTP '+r.status})}catch{return labDeployMessage({triggered:false,error:'網路錯誤'})}}
+async function postPublishDocument(document,password,attempt=0){
+ let response;try{response=await fetch(PUBLISHER_URL,{method:"POST",headers:{"content-type":"application/json","x-publish-password":password},body:JSON.stringify({document})})}catch{throw Error(describePublishFailure(0,null))}
+ const data=await response.json().catch(()=>({}));if(response.ok&&data.ok)return data;
+ // 409: someone else's publish reached GitHub in the same moment.
+ if(attempt<3&&(response.status===409||data.github?.status===409)){await onlineIo.wait(1000*(attempt+1));return postPublishDocument(document,password,attempt+1)}
+ const g=data.github||{},detail=[data.stage&&"階段："+data.stage,data.path&&"路徑："+data.path,g.status&&"GitHub HTTP："+g.status,g.message&&"GitHub 訊息："+g.message,g.acceptedPermissions&&"API 權限要求："+g.acceptedPermissions].filter(Boolean);
+ throw Error(describePublishFailure(response.status,data)+(detail.length?"\n"+detail.join("\n"):""));
+}
+
 function gameIngredientNames(){return defaultWorld?.gameContent?.ingredients?.map(item=>item.name)||DEFAULT_INGREDIENTS.slice()}
 function gameDishTemplates(){const catalog=defaultWorld?.gameContent?.dishes;if(!Array.isArray(catalog))return DEFAULT_DISHES;return catalog.map(item=>({id:item.id,name:item.name,price:item.deliveryValue,target:4,reserve:0,weight:item.weight||1,smoke:item.smoke!==false,recipe:(item.recipe||[]).map(row=>({ingredient:row.name||row.ingredient,qty:row.qty}))}))}
 function isLegacyMenu(ingredientList,dishList){const legacyNames=['生雞肉','烤雞','生豬肉','烤豬','生牛肉','烤牛'];if((ingredientList||[]).some(name=>legacyNames.includes(name)))return true;return (dishList||[]).some(d=>['烤雞','烤豬','烤牛'].includes(d.name)&&(d.recipe||[]).length===1&&d.recipe[0].ingredient===d.name)}
@@ -451,7 +538,7 @@ function readStageClipboard(){try{const raw=localStorage.getItem(STAGE_CLIPBOARD
 function updateStageClipboardButtons(){const clip=readStageClipboard();const camp=currentPreset==='camp:camp';$('copyStageBtn').disabled=camp;$('pasteStageBtn').disabled=camp||!clip;$('pasteStageBtn').title=clip?('貼上「'+clip.sourceStageId+' · '+clip.sourceStageName+'」的整關設定，覆蓋本關全部設定'):'貼上整關設定，覆蓋本關全部設定（剪貼簿是空的，請先複製）'}
 function copyCurrentStageSettings(){if(currentPreset==='camp:camp'){toast('營地不能複製');return;}saveCurrentPreset();const source=workingPresets[currentPreset];if(!source){toast('目前關卡資料尚未儲存，無法複製');return;}try{const clip=createStageClipboard(source);localStorage.setItem(STAGE_CLIPBOARD_KEY,JSON.stringify(clip));updateStageClipboardButtons();toast('已複製 '+clip.sourceStageName+'，切到目標關再貼上')}catch(err){toast(err.message)}}
 function pasteStageSettings(){if(currentPreset==='camp:camp'){toast('營地不能貼上');return;}const clip=readStageClipboard();if(!clip){toast('還沒有複製過關卡');return;}saveCurrentPreset();const target=workingPresets[currentPreset];if(!target){toast('目前關卡資料尚未儲存，無法貼上');return;}const targetLabel=(stageIdForPresetKey(currentPreset)||$('stageId').value)+' · '+$('stageName').value;if(!confirm('把「'+clip.sourceStageId+' · '+clip.sourceStageName+'」的整關設定貼到「'+targetLabel+'」？\n\n會覆蓋本關全部設定（地圖物件、地圖尺寸、本關設定、菜單與備用選擇），只保留本關的關卡 ID 與名稱。貼上後可用 Ctrl+Z 復原。'))return;const before=historySnapshot();let pasted;try{pasted=applyStageClipboard(clip,target)}catch(err){toast(err.message);return;}migratePresetCatalog(pasted,currentPreset);workingPresets[currentPreset]=pasted;$('stageName').value=pasted.stage.name;$('mapW').value=pasted.stage.width;$('mapH').value=pasted.stage.height;$('gridSize').value=pasted.stage.gridSize;mapBackground=pasted.stage.background||'';mapControls=pasted.stage.controls||'';stageMeta=pasted.stage.config?JSON.parse(JSON.stringify(pasted.stage.config)):null;contentCatalog=defaultWorld.gameContent;objects=pasted.objects.map(o=>({...o,id:nextId++}));ingredients=JSON.parse(JSON.stringify(pasted.ingredients));dishes=JSON.parse(JSON.stringify(pasted.dishes));selected=null;hasActivePreset=true;preview=false;$('previewBtn').textContent='預覽';saveCurrentPreset();renderPresetSelector();renderStageMeta();renderIngredientCatalog();renderNodeCatalog();renderMonsterCatalog();render();historyCommit(before);scheduleDraftSave();toast('已貼上 '+clip.sourceStageName+' 的設定')}
-function data(){saveCurrentPreset();return {schemaVersion:3,mapShift20:true,game:'Neverfade',editorGuides:{jumpHeight:jumpGuideHeight,enabled:jumpGuidesEnabled},activePreset:currentPreset,presets:JSON.parse(JSON.stringify(workingPresets)),gameContent:JSON.parse(JSON.stringify(defaultWorld?.gameContent||{})),stage:{id:$('stageId').value,name:$('stageName').value,width:+$('mapW').value,height:+$('mapH').value,gridSize:+$('gridSize').value,background:mapBackground,controls:mapControls,config:stageMeta?JSON.parse(JSON.stringify(stageMeta)):null},objects:objects.map(o=>{let x={...o};if(x.type==='movingPlatform'){x.objectKind='ground';x.supportSurface=true;x.path={start:{x:x.x,y:x.y},end:{x:x.endX,y:x.endY},speed:x.speed,dwellSeconds:x.dwell,mode:x.moveMode||'pingpong'}}return x}),ingredients:ingredients.slice(),menu:dishes.map(d=>({...d,recipe:d.recipe.map(r=>({...r}))})),summary:{target:dishes.reduce((s,d)=>s+(+d.target||0),0),reserve:dishes.reduce((s,d)=>s+(+d.reserve||0),0),targetRevenue:dishes.reduce((s,d)=>s+(+d.target||0)*(+d.price||0),0)}}}
+function data(){saveCurrentPreset();return {schemaVersion:3,base:onlineBase,mapShift20:true,game:'Neverfade',editorGuides:{jumpHeight:jumpGuideHeight,enabled:jumpGuidesEnabled},activePreset:currentPreset,presets:JSON.parse(JSON.stringify(workingPresets)),gameContent:JSON.parse(JSON.stringify(defaultWorld?.gameContent||{})),stage:{id:$('stageId').value,name:$('stageName').value,width:+$('mapW').value,height:+$('mapH').value,gridSize:+$('gridSize').value,background:mapBackground,controls:mapControls,config:stageMeta?JSON.parse(JSON.stringify(stageMeta)):null},objects:objects.map(o=>{let x={...o};if(x.type==='movingPlatform'){x.objectKind='ground';x.supportSurface=true;x.path={start:{x:x.x,y:x.y},end:{x:x.endX,y:x.endY},speed:x.speed,dwellSeconds:x.dwell,mode:x.moveMode||'pingpong'}}return x}),ingredients:ingredients.slice(),menu:dishes.map(d=>({...d,recipe:d.recipe.map(r=>({...r}))})),summary:{target:dishes.reduce((s,d)=>s+(+d.target||0),0),reserve:dishes.reduce((s,d)=>s+(+d.reserve||0),0),targetRevenue:dishes.reduce((s,d)=>s+(+d.target||0)*(+d.price||0),0)}}}
 function loadData(v){if(!v||!v.stage||!Array.isArray(v.objects))throw Error('JSON 格式不正確');jumpGuideHeight=resolveJumpGuideHeight(v.editorGuides?.jumpHeight);jumpGuidesEnabled=v.editorGuides?.enabled!==false;$('jumpHeightInput').value=jumpGuideHeight;$('jumpGuidesToggle').setAttribute('aria-pressed',jumpGuidesEnabled);hasActivePreset=true;if(v.presets)workingPresets=JSON.parse(JSON.stringify(v.presets));Object.entries(workingPresets).forEach(([key,preset])=>migratePresetCatalog(preset,key));currentPreset=v.activePreset||('stage:'+(v.stage.id||'s1_1'));$('stageId').value=stageIdForPresetKey(currentPreset)||v.stage.id||'s1_1';$('stageName').value=v.stage.name||'未命名關卡';$('mapW').value=v.stage.width||1200;$('mapH').value=v.stage.height||544;$('gridSize').value=v.stage.gridSize||32;mapBackground=v.stage.background||'';mapControls=v.stage.controls||'';stageMeta=v.stage.config||null;if(v.gameContent){contentCatalog=JSON.parse(JSON.stringify(v.gameContent));defaultWorld.gameContent=contentCatalog;}objects=v.objects.map(o=>{let n={...o,id:nextId++};if(n.type==='movingPlatform'&&n.path){n.endX=n.path.end.x;n.endY=n.path.end.y;n.speed=n.path.speed;n.dwell=n.path.dwellSeconds;n.moveMode=n.path.mode}return n});ingredients=Array.isArray(v.ingredients)?v.ingredients:DEFAULT_INGREDIENTS.slice();dishes=Array.isArray(v.menu)?v.menu.map(d=>({...d,recipe:Array.isArray(d.recipe)?d.recipe:[]})):[];const activeMigration={stage:{config:stageMeta},ingredients,dishes};migratePresetCatalog(activeMigration,currentPreset);ingredients=activeMigration.ingredients||gameIngredientNames();dishes=activeMigration.dishes||[];selected=null;const grounded=normalizeObjectsToLand(objects);objects=grounded.objects;renderPresetSelector();renderStageMeta();renderIngredientCatalog();renderNodeCatalog();renderMonsterCatalog();render();if(grounded.invalid.length)toast('有 '+grounded.invalid.length+' 個物件找不到土地支撐，請檢查地圖');saveCurrentPreset()}
 function saveCurrentPreset(){if(!currentPreset||!hasActivePreset)return;workingPresets[currentPreset]={stage:{id:stageIdForPresetKey(currentPreset)||$('stageId').value,name:$('stageName').value,width:+$('mapW').value,height:+$('mapH').value,gridSize:+$('gridSize').value,background:mapBackground,controls:mapControls,config:stageMeta?JSON.parse(JSON.stringify(stageMeta)):null},objects:JSON.parse(JSON.stringify(objects)),ingredients:JSON.parse(JSON.stringify(ingredients)),dishes:JSON.parse(JSON.stringify(dishes))};}
 function renderPresetSelector(){const sel=$('presetSelect');if(!sel||!defaultWorld)return;updateStageClipboardButtons();const drafts=Object.keys(workingPresets).filter(key=>key.startsWith('draft:')).sort();sel.innerHTML='<option value="camp:camp">營地配置</option><optgroup label="正式關卡">'+defaultWorld.stages.map(s=>'<option value="stage:'+s.id+'">'+s.id+' · '+s.name+'</option>').join('')+'</optgroup>'+(drafts.length?'<optgroup label="未發布草稿">'+drafts.map(key=>'<option value="'+esc(key)+'">'+esc(key.slice(6))+' · 草稿</option>').join('')+'</optgroup>':'');sel.value=currentPreset;const idSel=$('stageId');if(idSel){const curId=stageIdForPresetKey(currentPreset)||$('stageId').value;idSel.innerHTML='<option value="camp">camp · 營地</option><optgroup label="正式關卡">'+defaultWorld.stages.map(s=>'<option value="'+s.id+'">'+s.id+' · '+esc(s.name)+'</option>').join('')+'</optgroup>'+(drafts.length?'<optgroup label="未發布草稿">'+drafts.map(key=>'<option value="'+esc(key.slice(6))+'">'+esc(key.slice(6))+' · 草稿</option>').join('')+'</optgroup>':'');idSel.value=[...idSel.options].some(o=>o.value===curId)?curId:'s1_1';}const lbl=$('currentStageLabel');if(lbl)lbl.textContent=($('stageId').value||'')+' · '+($('stageName').value||'');renderPalette();}
@@ -490,6 +577,14 @@ host.querySelectorAll('[data-monster-count]').forEach(input=>input.onchange=()=>
 }
 function activatePreset(key){if(!defaultWorld)return;saveCurrentPreset();currentPreset=key;let preset=workingPresets[key];if(!preset){if(key==='camp:camp'){preset={stage:{id:'camp',name:'營地',width:defaultWorld.camp.width||910,height:410,gridSize:defaultWorld.map.gridSize,config:null},objects:defaultWorld.camp.objects};}else{const source=defaultWorld.stages.find(s=>s.id===key.slice(6));if(!source)return;preset={stage:{id:source.id,name:source.name,width:defaultWorld.map.width,height:defaultWorld.map.height,gridSize:defaultWorld.map.gridSize,config:{timeSec:source.timeSec,enemyWaveIntervalSec:source.enemyWaveIntervalSec,nodeRespawnSec:source.nodeRespawnSec,goals:source.goals,reserveGoals:source.reserveGoals||{},nodes:source.nodes,enemies:source.enemies,processingStations:source.processingStations,deliveryBox:source.deliveryBox,deliveryStarThresholds:source.deliveryStarThresholds,starThresholdMode:'auto'}},objects:source.objects};}workingPresets[key]=JSON.parse(JSON.stringify(preset));}const st=preset.stage||{};$('stageId').value=stageIdForPresetKey(key)||st.id||'camp';$('stageName').value=st.name||st.id||'未命名';$('mapW').value=st.width||1200;$('mapH').value=st.height||544;$('gridSize').value=st.gridSize||32;mapBackground=st.background||'';mapControls=st.controls||'';stageMeta=st.config?JSON.parse(JSON.stringify(st.config)):null;contentCatalog=contentCatalog||defaultWorld.gameContent;defaultWorld.gameContent=contentCatalog;migratePresetCatalog(preset,key);ingredients=[...new Set([...gameIngredientNames(),...(Array.isArray(preset.ingredients)?JSON.parse(JSON.stringify(preset.ingredients)):[])])];dishes=Array.isArray(preset.dishes)?JSON.parse(JSON.stringify(preset.dishes)):key==='camp:camp'?[]:createStageMenuFromGoals(stageMeta?.goals,gameDishTemplates(),stageMeta?.reserveGoals);objects=(preset.objects||[]).map(o=>({...o,id:nextId++}));const grounded=normalizeObjectsToLand(objects);objects=grounded.objects;selected=null;preview=false;hasActivePreset=true;saveCurrentPreset();$('previewBtn').textContent='預覽';renderPresetSelector();renderStageMeta();renderIngredientCatalog();renderNodeCatalog();renderMonsterCatalog();render();if(grounded.invalid.length)toast('有 '+grounded.invalid.length+' 個物件找不到土地支撐，請檢查地圖');}
 $('stageId').onchange=()=>{activatePreset(presetKeyForStageId($('stageId').value,(defaultWorld?.stages||[]).map(s=>s.id)))};$('presetSelect').onchange=()=>{if($('presetSelect').value==='__retry'){initializeEditor();return;}activatePreset($('presetSelect').value)};$('copyStageBtn').onclick=copyCurrentStageSettings;$('pasteStageBtn').onclick=pasteStageSettings;updateStageClipboardButtons();
+function readDraft(){
+ const saved=localStorage.getItem(DRAFT_KEY);if(!saved)return null;
+ let v=null;try{v=JSON.parse(saved)}catch{}
+ if(v?.mapShift20&&v.stage&&Array.isArray(v.objects))return v;
+ localStorage.setItem(DRAFT_KEY+'-backup-pre-shift20',saved);localStorage.removeItem(DRAFT_KEY);
+ toast('地圖已更新成新版，舊草稿已備份');return null;
+}
+function mergeNote(merged){const parts=[...merged.moved.map(label=>label==='camp'?'營地':label),...(merged.sharedMoved?['共用設定']:[])];if(parts.length)toast('已併入線上更新：'+(parts.length>4?parts.slice(0,3).join('、')+' 等 '+parts.length+' 項':parts.join('、')))}
 async function initializeEditor(){
  const sel=$('presetSelect');
  if(sel){sel.disabled=true;sel.innerHTML='<option value="">讀取中…</option>';}
@@ -505,36 +600,26 @@ async function initializeEditor(){
   defaultWorld=world;
   // A missing picture list only hides the choices; saved choices stay in the maps.
   backgroundCatalog=await fetch(new URL('./published/backgrounds/index.json',import.meta.url),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>v?.backgrounds||[]).catch(()=>[]);
-  contentCatalog=catalog;defaultWorld.gameContent=contentCatalog;
-  // Global catalog (drop rates, node types, ingredients) is published inside
-  // every stage document; restore the author's saved values so reopening the
-  // editor does not reset them to the seeded defaults. A local draft loaded
-  // below still wins over the published catalog.
-  try{
-   const stageDocs=await Promise.all(world.stages.map(stage=>fetch(new URL('./published/stages/'+stage.id+'.json',import.meta.url),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)));
-   const picked=pickPublishedCustomContent(stageDocs);
-   if(picked.custom){contentCatalog=catalogFromCustomContent(contentCatalog,picked.custom);defaultWorld.gameContent=contentCatalog;}
-   if(picked.conflict)toast('已發布關卡的全域設定不一致，已先載入第一關的版本；確認後按「發布全部」統一');
-  }catch(e){console.warn('[Neverfade editor] published catalog restore failed:',e);}
-  // Auto-load the shifted published maps (2026-12-29: all maps down 20px,
-  // ground y360) so opening the editor shows them ready to check/publish.
-  try{
-   const campDoc=await fetch(new URL('./published/camp.json',import.meta.url),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-   const stageDocs2=await Promise.all(world.stages.map(stage=>fetch(new URL('./published/stages/'+stage.id+'.json',import.meta.url),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)));
-   const toObjects=publishedMapObjects;
-   if(campDoc)workingPresets['camp:camp']={stage:{id:'camp',name:'營地',width:campDoc.layout?.width||910,height:410,gridSize:world.map.gridSize,background:campDoc.layout?.background||'',controls:campDoc.layout?.controls||'',config:null},objects:toObjects(campDoc)};
-   world.stages.forEach((stage,i)=>{const doc=stageDocs2[i];if(!doc)return;const{customContent:_c,deliveryValues:_d,...cfg}=doc.stageConfig||{};
-    workingPresets['stage:'+stage.id]={stage:{id:stage.id,name:stage.name,width:world.map.width,height:410,gridSize:world.map.gridSize,background:doc.layout?.background||'',controls:doc.layout?.controls||'',config:Object.keys(cfg).length?cfg:null},objects:toObjects(doc)};});
-  }catch(e){console.warn('[Neverfade editor] published maps auto-load failed:',e);}
+  contentCatalog=catalog;defaultWorld.gameContent=contentCatalog;gameMonsters=JSON.parse(JSON.stringify(catalog.monsters||[]));
+  // Start from the newest online version, then put this browser's own edits back on top.
+  const saved=readDraft();
+  let online=null,offline='';
+  try{online=await readOnline(onlineIo)}catch(e){offline=e.message;
+   const docs=await allFiles(label=>fetch(new URL('./'+mapPath(label),import.meta.url),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)),found=Object.fromEntries(Object.entries(docs).filter(([,doc])=>doc));
+   online={sha:'',docs:found,shared:Object.values(found).map(doc=>doc.stageConfig?.customContent).find(Boolean)||null};
+  }
+  for(const [label,doc] of Object.entries(online.docs))workingPresets[presetKeyOf(label)]=presetFromPublished(label,doc);
+  if(online.shared)contentCatalog=defaultWorld.gameContent=catalogFromCustomContent(contentCatalog,online.shared);
+  else online.shared=buildCustomContent(contentCatalog);
   renderPresetSelector();
   activatePreset('stage:s1_1');
-  const saved=localStorage.getItem('neverfade-level-editor-v3');
   if(saved){
-   const v=JSON.parse(saved);
-   if(v&&v.mapShift20&&v.stage&&Array.isArray(v.objects))loadData(v);
-   else if(v){localStorage.setItem('neverfade-level-editor-v3-backup-pre-shift20',saved);localStorage.removeItem('neverfade-level-editor-v3');
-    toast('地圖已更新成新版，舊草稿已備份');}
-  }
+   loadData(saved);onlineBase=saved.base?.docs?saved.base:null;
+   if(!onlineBase)localStorage.setItem(DRAFT_KEY+'-backup-no-base',JSON.stringify(saved));
+   // Without the newest version the draft stays on the base it has; publishing reads again first.
+   if(!offline||!onlineBase){const merged=await syncOnto(onlineEditor,online,{mustChoose:true});mergeNote(merged)}
+  }else onlineBase=baseOf(online);
+  if(offline)toast(offline);
   if(sel){sel.disabled=false;sel.title='正式關卡與營地配置已載入';}editorReady=true;
  }catch(e){
   console.error('[Neverfade editor] preset initialization failed:',e);
@@ -559,7 +644,7 @@ $('clearBtn').onclick=()=>{if(confirm('確定清空目前畫布？')){objects=[]
 $('previewBtn').onclick=togglePreview;
 ['mapW','mapH','gridSize','stageName'].forEach(id=>$(id).onchange=()=>{stageSize();if(id==='mapW'||id==='mapH')render()});
 $('saveBtn').onclick=()=>{localStorage.setItem('neverfade-level-editor-v3',JSON.stringify(data()));draftSaved();toast('已儲存')};
-try{localStorage.removeItem('neverfade-publish-password')}catch{}$('publishBtn').onclick=async()=>{try{await publishCurrentMap()}catch(err){alert('發布失敗：'+err.message)}};$('publishAllBtn').onclick=async()=>{try{await publishAllChangedMaps()}catch(err){alert('發布全部失敗：'+err.message)}};
+try{localStorage.removeItem('neverfade-publish-password')}catch{}$('publishBtn').onclick=async()=>{try{await runPublish(false)}catch(err){alert('發布失敗：'+err.message)}};$('publishAllBtn').onclick=async()=>{try{await runPublish(true)}catch(err){alert('發布全部失敗：'+err.message)}};
 $('newBtn').onclick=()=>{if(!confirm('建立新關卡草稿？會以第一關地圖作為起始版型。草稿尚未加入遊戲正式關卡清單，不能直接發布。'))return;let n=1;while(workingPresets['draft:custom_'+n])n++;const draftId='custom_'+n;currentPreset='draft:'+draftId;$('stageId').value=draftId;$('stageName').value='新關卡草稿 '+n;$('mapW').value=defaultWorld?.map?.width||1200;$('mapH').value=defaultWorld?.map?.height||544;$('gridSize').value=defaultWorld?.map?.gridSize||32;mapBackground='';mapControls='';stageMeta={timeSec:480,enemyWaveIntervalSec:90,nodeRespawnSec:55,goals:{},nodes:{},enemies:[],processingStations:[]};ingredients=gameIngredientNames();dishes=[];const base=defaultWorld?.stages?.find(stage=>stage.id==='s1_1')||defaultWorld?.stages?.[0];objects=(base?.objects||[]).map(o=>({...o,id:nextId++}));selected=null;preview=false;hasActivePreset=true;saveCurrentPreset();renderPresetSelector();renderStageMeta();$('previewBtn').textContent='預覽';render()};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='d'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();duplicateSelectedObject();return}if((e.key==='Delete'||e.key==='Backspace')&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&selected!==null){objects=objects.filter(o=>o.id!==selected);selected=null;render()}});
 
@@ -603,9 +688,8 @@ ws.addEventListener('touchend',()=>{pinch=null;pan=null;});
 // A browser draft wins over the published maps, so changes published elsewhere stay invisible
 // here and the next publish would undo them. This drops the draft after backing it up.
 $('fetchAllPublishedBtn').onclick=()=>{if(!confirm('把營地、全部關卡和共用設定都換成線上版本？\n\n這台電腦上還沒發布的修改會從畫面上消失（會先備份一份）。'))return;try{const key='neverfade-level-editor-v3',draft=JSON.stringify(data());localStorage.setItem(key+'-backup-before-online',draft);editorReady=false;clearTimeout(draftSaveTimer);localStorage.removeItem(key);location.reload()}catch(e){editorReady=true;alert('無法備份草稿，沒有更動任何內容：'+e.message)}};
-$('fetchPublishedBtn').onclick=async()=>{const before=historySnapshot();try{const target=resolvePublishedMapTarget(currentPreset,defaultWorld.stages.map(stage=>stage.id));const path=target.kind==='camp'?'published/camp.json':'published/stages/'+target.mapId+'.json';const res=await fetch(path+'?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('抓不到 '+path+'（HTTP '+res.status+'）');const doc=await res.json();const objs=publishedMapObjects(doc);const nid=objs.length+1;
-if(!objs.length)throw Error('已發布地圖沒有物件');
-objects=objs;nextId=nid;selected=null;mapBackground=doc.layout?.background||'';mapControls=doc.layout?.controls||'';if(doc.stageConfig){const{customContent:publishedCustom,deliveryValues:publishedDeliveryValues,...publishedStageConfig}=doc.stageConfig;stageMeta=publishedStageConfig;if(publishedCustom){contentCatalog=catalogFromCustomContent(contentCatalog,publishedCustom);defaultWorld.gameContent=contentCatalog;}if(target.kind!=='camp')dishes=createStageMenuFromGoals(stageMeta?.goals,gameDishTemplates(),stageMeta?.reserveGoals);}saveCurrentPreset();renderPresetSelector();renderStageMeta();renderIngredientCatalog();renderNodeCatalog();renderMonsterCatalog();render();historyCommit(before);toast('已載入目前已發布地圖：'+target.mapId);}catch(e){toast('自動抓地圖失敗：'+e.message);}};
+$('fetchPublishedBtn').onclick=async()=>{if(publishing)return;try{const{mapId:label}=resolvePublishedMapTarget(currentPreset,defaultWorld.stages.map(stage=>stage.id));const online=await readOnline(onlineIo);if(!await syncOnto(onlineEditor,online))return;
+const before=historySnapshot(),doc=online.docs[label];objects=publishedMapObjects(doc);nextId=objects.length+1;selected=null;mapBackground=doc.layout?.background||'';mapControls=doc.layout?.controls||'';if(label!=='camp'){const{customContent:_c,deliveryValues:_d,...publishedStageConfig}=doc.stageConfig||{};stageMeta=publishedStageConfig;dishes=createStageMenuFromGoals(stageMeta?.goals,gameDishTemplates(),stageMeta?.reserveGoals)}saveCurrentPreset();renderPresetSelector();renderStageMeta();render();historyCommit(before);toast('已載入線上的 '+mapName(label))}catch(e){toast(e.message)}};
 (function(){const ws=document.querySelector('.workspace');let moved=[];
 function togglePanel(sel,side){if(!document.fullscreenElement){document.querySelector('main').classList.toggle('hide-'+side);return}const panel=document.querySelector(sel);if(!panel)return;if(panel.classList.contains('fs-panel')){panel.classList.remove('fs-panel');panel.style.left='';panel.style.right='';const home=moved.find(m=>m.panel===panel);if(home){home.parent.insertBefore(panel,home.next);moved=moved.filter(m=>m!==home);}}else{moved.push({panel,parent:panel.parentNode,next:panel.nextSibling});panel.classList.add('fs-panel');panel.style[side]='0';ws.appendChild(panel);}}
 // The panel's name stays put; only the sign changes: − folds it, ＋ opens it.
