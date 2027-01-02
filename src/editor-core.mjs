@@ -854,6 +854,12 @@ export function backgroundChoices(catalog, isCamp) {
   return isCamp ? [...(catalog || [])] : [{ id: "", name: "原本夜空" }, ...(catalog || [])];
 }
 
+// ---- Touch key look (layout.controls) ----
+// "" = today's look, for dark scenes, and is left out of the published map;
+// "bright" = the same glass with dark-outlined labels. One choice per map.
+export const CONTROL_STYLES = [{ id: "", name: "暗背景版（預設）" }, { id: "bright", name: "亮背景版" }];
+export function publishedControls(id) { return id === "bright" ? { controls: id } : {}; }
+
 // Published enemy counts keep the game's own unit (solo baseline; the game
 // spawns ceil(count * (1 + 0.5 * (party - 1)))). The editor shows and accepts
 // what a two-player party really meets, so these two convert at the input only.

@@ -49,6 +49,8 @@ Respawn multipliers and jump physics are copies of the game's; change them toget
 
 **本關設定 → 背景** chooses the picture behind the camp or the selected stage. It is saved as `layout.background` in the published map; an empty choice means the game default (forest in camp, plain night sky in a stage). Terrain and objects are unaffected.
 
+Under the pictures, **操作鈕** picks the look of the touch keys on that one map, previewed on the chosen background: **暗背景版** (default, nothing published) or **亮背景版** (labels and arrows outlined; published as `layout.controls: "bright"`). It is never shared between stages; copying a whole stage carries it.
+
 Pictures live beside the maps in `published/backgrounds/`: one PNG per entry of `index.json` (`id` = file name, `name` = label in the editor). To add one, drop in a low-resolution pixel-art PNG (about 160×68 to 320×136, a few flat colours, under 12 KB) and list it in `index.json`. The game build imports the whole folder.
 
 ## Map object layers

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { effectiveBackground, backgroundChoices, publishedBackground, createStageClipboard, applyStageClipboard } from "../src/editor-core.mjs";
+import { effectiveBackground, backgroundChoices, publishedBackground, publishedControls, CONTROL_STYLES, createStageClipboard, applyStageClipboard } from "../src/editor-core.mjs";
 
 const read = file => fs.readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const catalog = JSON.parse(read("published/backgrounds/index.json")).backgrounds;
@@ -50,4 +50,16 @@ test("the choice is saved, restored and published everywhere the map size is", (
   assert.equal(restored, 8);
   assert.equal(html.split("...publishedBackground(mapBackground,backgroundCatalog)").length - 1, 2, "camp and stage export");
   assert.equal(html.split("layout?.background||''").length - 1, 3, "camp, stages and the online load button");
+});
+
+test("the touch key look is one map's own choice: saved, restored, copied and published with it (2027-01-02)", () => {
+  assert.deepEqual(CONTROL_STYLES.map(c => c.id), ["", "bright"]);
+  assert.deepEqual(publishedControls(""), {}, "no choice publishes nothing");
+  assert.deepEqual(publishedControls("bright"), { controls: "bright" });
+  assert.deepEqual(publishedControls("gone"), {});
+  const source = { stage: { id: "s1_1", name: "a", controls: "bright" }, objects: [] };
+  assert.equal(applyStageClipboard(createStageClipboard(source), { stage: { id: "s1_2", name: "b" } }).stage.controls, "bright");
+  for (const [text, count] of [["background:mapBackground,controls:mapControls", 3], ["...publishedControls(mapControls)", 2], ["layout?.controls||''", 3]]) assert.equal(html.split(text).length - 1, count, text);
+  // declaration, undo, paste, draft, preset switch, new draft, online load, picker
+  assert.equal(html.match(/mapControls=(?!=)/g).length, 8);
 });
