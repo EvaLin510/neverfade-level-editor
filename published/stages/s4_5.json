@@ -967,6 +967,18 @@
             }
           ]
         }
+      ],
+      "backgrounds": [
+        {
+          "id": "oldstreet",
+          "name": "台灣老街",
+          "controls": "bright"
+        },
+        {
+          "id": "market",
+          "name": "台灣菜市場",
+          "controls": "bright"
+        }
       ]
     }
   }

@@ -5,7 +5,6 @@
   "kind": "stage",
   "layout": {
     "background": "market",
-    "controls": "bright",
     "platforms": [
       {
         "id": "ground",
@@ -1028,6 +1027,18 @@
               "qty": 1
             }
           ]
+        }
+      ],
+      "backgrounds": [
+        {
+          "id": "oldstreet",
+          "name": "台灣老街",
+          "controls": "bright"
+        },
+        {
+          "id": "market",
+          "name": "台灣菜市場",
+          "controls": "bright"
         }
       ]
     }
