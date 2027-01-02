@@ -91,7 +91,7 @@
         "x": 37,
         "y": 240,
         "w": 46,
-        "h": 24,
+        "h": 14,
         "endX": 191,
         "endY": 240,
         "speed": 80,
@@ -104,7 +104,7 @@
         "x": 220,
         "y": 240,
         "w": 120,
-        "h": 24,
+        "h": 14,
         "endX": 385,
         "endY": 240,
         "speed": 80,
@@ -210,6 +210,27 @@
         "maxX": 1060,
         "y": 360,
         "platformId": "ground",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 834,
+        "maxX": 974,
+        "y": 268,
+        "platformId": "editor_platform_86",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 497,
+        "maxX": 637,
+        "y": 270,
+        "platformId": "editor_platform_83",
+        "monsterTypeId": "__random__"
+      },
+      {
+        "minX": 925,
+        "maxX": 1075,
+        "y": 148,
+        "platformId": "editor_platform_89",
         "monsterTypeId": "__random__"
       }
     ],
