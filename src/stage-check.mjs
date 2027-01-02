@@ -1,6 +1,6 @@
 // Pre-publish stage check. One report feeds both the side panel and the publish
 // dialog, and a stage that fails any line cannot be published.
-import { enemyCountForParty } from "./editor-core.mjs?v=20270102g";
+import { enemyCountForParty } from "./editor-core.mjs?v=20270102h";
 
 // Must match the game (docs/spec.md section 10, balance config.partyScaling).
 const PARTY_RESPAWN = { 2: 1, 3: 0.6667, 4: 0.5 };
@@ -70,29 +70,27 @@ function checkSupply(document) {
         const monster = monsters.find(item => item.id === entry.id);
         return sum + enemyCountForParty(entry.count, party, monster?.rank) * perKill(monster);
       }, 0);
-      // Gathering must cover both menus in one line. Drops must cover the normal menu;
-      // a second line says whether the reserve dishes fit too, as a reminder only.
-      const gathers = gathered > 0 || type && !dropped, none = !gathered && !dropped;
-      const base = normal[id] || 0, extra = reserve[id] || 0, have = Math.floor(gathered + dropped);
+      // Gathering must cover both menus. Drops must cover the normal menu only;
+      // being short for the reserve dishes as well is a reminder.
+      const gathers = gathered > 0 || type && !dropped, none = !gathered && !dropped, have = Math.floor(gathered + dropped);
+      const [need, total] = [normal[id] || 0, (normal[id] || 0) + (reserve[id] || 0)].map(wanted => Math.ceil(wanted / SUPPLY_LOAD - 1e-9));
+      if (!total) continue;
       const unit = gathers ? (dropped ? "份採集＋掉落" : "份採集") : dropped || monsters.some(perKill) ? "份掉落" : "份";
-      const menus = gathers ? [["", base + extra]] : [["基本菜單", base], [base ? "加上備用" : "備用菜單", extra && base + extra]];
-      for (const [menu, wanted] of menus) {
-        if (!wanted) continue;
-        const key = id + "/" + menu, worst = rows.get(key), need = Math.ceil(wanted / SUPPLY_LOAD - 1e-9), bonus = !gathers && menu !== "基本菜單";
-        const nodes = Math.max(gathers && need > have ? Math.ceil((need - have) / perNode(type)) : 0, worst?.nodes || 0);
-        if (!worst || need - have > worst.need - worst.have) rows.set(key, { name, menu, bonus, type: gathers ? type : null, unit, party, have, need, none, nodes }); else worst.nodes = nodes;
-      }
+      // One line per ingredient, for the party that is worst off; what blocks publishing comes first.
+      const short = Math.max(0, (gathers ? total : need) - have), rank = short ? 1e6 + short : total - have, worst = rows.get(id);
+      const nodes = Math.max(gathers && short ? Math.ceil(short / perNode(type)) : 0, worst?.nodes || 0);
+      if (!worst || rank > worst.rank) rows.set(id, { name, type: gathers ? type : null, unit, party, need, total, have, short, rank, none, nodes }); else worst.nodes = nodes;
     }
   }
   const spare = spots.filter(spot => spot.resourceTypeId === "__disabled__").length;
-  return [...rows.values()].map(({ name, menu, bonus, type, unit, party, have, need, none, nodes }) => {
-    const short = need - have, warn = bonus && short > 0, missing = none ? "這關沒有來源，" : "";
-    const fix = short <= 0 ? ""
-      : bonus ? missing + "少 " + short + " 份；不影響發布"
+  return [...rows.values()].map(({ name, type, unit, party, need, total, have, short, none, nodes }) => {
+    const warn = !short && have < total, missing = none ? "這關沒有來源，" : "";
+    const fix = warn ? missing + "備用少 " + (total - have) + " 份；不影響發布"
+      : !short ? ""
       : missing + "少 " + short + " 份：" + (!type ? (none ? "加入會掉「" + name + "」的怪物" : "增加每波怪物") + "，或減少菜單道數"
         : !Number.isFinite(nodes) ? "關卡時間太短，採不到一次"
         : "再放 " + nodes + " 個「" + (type.name || name) + "」" + (spare ? "，或改用停用的點（有 " + spare + " 個）" : ""));
-    return { ok: bonus || short <= 0, warn, label: name, menu, have, need, unit, party, text: fix };
+    return { ok: !short, warn, label: name, need, total, have, unit, party, text: fix };
   });
 }
 
@@ -131,7 +129,7 @@ export function unreachablePlatforms(layout = {}) {
   });
 }
 
-// { ok, supply: [{ok,warn,label,menu,have,need,unit,party,text}], lines: [{ok,label,text}] }
+// { ok, supply: [{ok,warn,label,need,total,have,unit,party,text}], lines: [{ok,label,text}] }
 export function checkStage(document = {}) {
   const config = document.stageConfig || {}, supply = checkSupply(document), blocked = unreachablePlatforms(document.layout);
   const four = (document.processingStations || []).filter(station => Number(station.minPartySize) === 4).length;

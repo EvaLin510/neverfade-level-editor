@@ -24,7 +24,7 @@ const herbRow = document => checkStage(document).supply.find(x => x.label === "�
 // 420s with 28s respawn (four players) gives 13 harvests a point; the menu uses 20 herbs, 65% of 31.
 test("gathering is compared in portions, like monster drops; too little is refused with the points to add", () => {
   const row = herbRow(stage({ herbs: 2 }));
-  assert.deepEqual([row.ok, row.have, row.need, row.unit, row.party], [false, 26, 31, "份採集", 4]);
+  assert.deepEqual([row.ok, row.have, row.total, row.unit, row.party], [false, 26, 31, "份採集", 4]);
   assert.equal(row.text, "少 5 份：再放 1 個「草藥」");
   const layout = { nodeSpots: [{ resourceTypeId: "herb" }, { resourceTypeId: "herb" }, { resourceTypeId: "__disabled__" }] };
   assert.match(herbRow(stage({ herbs: 2, layout })).text, /或改用停用的點（有 1 個）/);
@@ -39,8 +39,8 @@ const only = (goals, custom = {}, config = {}) => {
 test("exactly enough portions passes, one more serving does not", () => {
   const nodeTypes = [{ id: "herb", harvestsPerNode: 4, outputs: [{ ingredient: "herb", qty: 5 }] }];
   const row = (servings, herbs) => herbRow({ ...only({ herb: servings }, { nodeTypes }), layout: { platforms: [ground], nodeSpots: Array.from({ length: herbs }, () => ({ resourceTypeId: "herb" })) } });
-  assert.deepEqual([row(13, 2).have, row(13, 2).need, row(13, 2).ok], [40, 40, true]);
-  assert.deepEqual([row(14, 2).have, row(14, 2).need, row(14, 2).ok], [40, 44, false]);
+  assert.deepEqual([row(13, 2).have, row(13, 2).total, row(13, 2).ok], [40, 40, true]);
+  assert.deepEqual([row(14, 2).have, row(14, 2).total, row(14, 2).ok], [40, 44, false]);
 });
 
 test("every source of an ingredient adds up: several kinds of point and monster drops", () => {
@@ -61,7 +61,7 @@ test("an ingredient without any source is named: refused on the menu, a reminder
   assert.match(nowhere(refused).text, /^這關沒有來源，少 \d+ 份/);
   const reminded = checkStage(only({ herb: 1 }, { ingredients }, { reserveGoals: { ore: 2 } }));
   assert.deepEqual([reminded.ok, nowhere(reminded).ok, nowhere(reminded).warn], [true, true, true]);
-  assert.match(nowhere(reminded).text, /^這關沒有來源，少 \d+ 份；不影響發布$/);
+  assert.match(nowhere(reminded).text, /^這關沒有來源，備用少 \d+ 份；不影響發布$/);
   const unplaced = herbRow(stage({ herbs: 0 }));
   assert.match(unplaced.text, /^這關沒有來源，少 31 份：再放 3 個/);
 });
@@ -70,13 +70,16 @@ test("too few monsters for the meat on the menu is refused", () => {
   assert.equal(checkStage(stage({ wolves: 1 })).supply.find(x => x.label === "獸肉").ok, false);
 });
 
-test("drops are shown against the normal menu and, as a reminder, with the reserve dishes added", () => {
-  const meat = document => checkStage(document).supply.filter(x => x.label === "獸肉").map(x => [x.menu, x.ok, x.warn, x.have >= x.need]);
-  assert.deepEqual(meat(stage({ wolves: 2 })), [["基本菜單", true, false, true], ["加上備用", true, true, false]]);
-  assert.deepEqual(meat(stage({ wolves: 4 })), [["基本菜單", true, false, true], ["加上備用", true, false, true]]);
-  assert.deepEqual(meat(stage({ wolves: 1 })), [["基本菜單", false, false, false], ["加上備用", true, true, false]]);
-  assert.equal(checkStage(stage({ wolves: 2 })).ok, true);
-  assert.match(checkStage(stage({ wolves: 2 })).supply.find(x => x.warn).text, /^少 \d+ 份；不影響發布$/);
+test("one line per ingredient: normal menu, with the reserve dishes added, and what the map gives", () => {
+  const row = (document, label) => { const found = checkStage(document).supply.filter(x => x.label === label); assert.equal(found.length, 1); return found[0]; };
+  const meat = wolves => { const x = row(stage({ wolves }), "獸肉"); return [x.ok, x.warn, x.have >= x.need, x.have >= x.total]; };
+  assert.deepEqual(meat(1), [false, false, false, false]);
+  assert.deepEqual(meat(2), [true, true, true, false]);
+  assert.deepEqual(meat(4), [true, false, true, true]);
+  assert.match(row(stage({ wolves: 2 }), "獸肉").text, /^備用少 \d+ 份；不影響發布$/);
+  // Gathering has to cover the reserve dishes too: 12 servings are 19, with reserve 31.
+  const herb = row(stage({ herbs: 2 }), "草藥");
+  assert.deepEqual([herb.need, herb.total, herb.have, herb.ok], [19, 31, 26, false]);
 });
 
 test("a stage without a four-player station is refused", () => {
