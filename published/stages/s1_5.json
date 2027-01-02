@@ -206,45 +206,10 @@
     ],
     "enemyRanges": [
       {
-        "minX": 494,
-        "maxX": 634,
-        "y": 270,
-        "platformId": "editor_platform_88",
-        "monsterTypeId": "__random__"
-      },
-      {
-        "minX": 823,
-        "maxX": 978,
-        "y": 268,
-        "platformId": "editor_platform_91",
-        "monsterTypeId": "__random__"
-      },
-      {
-        "minX": 918,
-        "maxX": 1078,
-        "y": 148,
-        "platformId": "editor_platform_94",
-        "monsterTypeId": "__random__"
-      },
-      {
         "minX": 160,
         "maxX": 1060,
         "y": 360,
         "platformId": "ground",
-        "monsterTypeId": "__random__"
-      },
-      {
-        "minX": 18,
-        "maxX": 178,
-        "y": 300,
-        "platformId": "editor_platform_89",
-        "monsterTypeId": "__random__"
-      },
-      {
-        "minX": 74,
-        "maxX": 266,
-        "y": 180,
-        "platformId": "editor_platform_93",
         "monsterTypeId": "__random__"
       }
     ],
