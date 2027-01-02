@@ -63,7 +63,7 @@ export function createBackgroundPanel(env) {
   // ---- Upload dialog ----
   let chosen = null, kind = "picture", busy = false, preview = "";
   const say = (text, bad = false) => { $("uploadStatus").textContent = text; $("uploadStatus").classList.toggle("bad", bad); };
-  const ready = () => { $("uploadGo").disabled = busy || !chosen || !cleanName($("uploadName").value) || !$("uploadPassword").value.trim(); };
+  const ready = () => { for (const id of ["uploadFile", "uploadName", "uploadPassword", "uploadCancel"]) $(id).disabled = busy; $("uploadGo").disabled = busy || !chosen || !cleanName($("uploadName").value) || !$("uploadPassword").value.trim(); };
   function reset() { chosen = null; $("uploadFile").value = ""; $("uploadName").value = ""; $("uploadPreview").hidden = true; $("uploadSound").hidden = true; $("uploadSound").removeAttribute("src"); if (preview) URL.revokeObjectURL(preview); preview = ""; $("uploadBar").hidden = true; say(""); ready(); }
   function open(which) {
     kind = which; const music = kind === "music";
@@ -89,15 +89,16 @@ export function createBackgroundPanel(env) {
     };
     $("uploadCancel").onclick = () => $("uploadDialog").close();
     $("uploadDialog").oncancel = e => { if (busy) e.preventDefault(); };
-    $("uploadDialog").onclose = () => $("uploadSound").pause();
+    // Chrome lets a second Esc through whatever oncancel says, so a running upload opens its dialog again.
+    $("uploadDialog").onclose = () => { $("uploadSound").pause(); if (busy) $("uploadDialog").showModal(); };
     $("uploadGo").onclick = async () => {
-      busy = true; ready(); $("uploadCancel").disabled = true; env.setPassword($("uploadPassword").value.trim()); const bar = $("uploadBar"); bar.hidden = false; bar.value = 0;
+      busy = true; ready(); env.setPassword($("uploadPassword").value.trim()); const bar = $("uploadBar"); bar.hidden = false; bar.value = 0;
       const name = cleanName($("uploadName").value), which = kind; say("上傳中，請不要關閉這一頁…");
       try {
         await env.upload(which, { ...chosen, name }, (i, of) => { bar.max = of; bar.value = i; if (i === of) { bar.removeAttribute("value"); say("已送出，線上整理中，約 1 分鐘…"); } });
-        $("uploadDialog").close(); env.toast("「" + name + "」可以用了"); render();
+        busy = false; $("uploadDialog").close(); env.toast("「" + name + "」可以用了"); render();
       } catch (error) { bar.hidden = true; say(error.message, true); }
-      busy = false; $("uploadCancel").disabled = false; ready();
+      busy = false; ready();
     };
   }
   function render() { renderBackgrounds(); renderTunes(); }

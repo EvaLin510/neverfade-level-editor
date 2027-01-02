@@ -11,13 +11,16 @@ import { resolveShared, staleMap } from "../src/online-sync.mjs";
 import { CARRIER, FOLDERS } from "../src/media.mjs";
 import { settleUploads } from "./settle-uploads.mjs";
 
+// The comparison overlooks what only travels in a map file, so that has to be asked for by itself.
+export const needsWriting = (before, after) => !sameDocument(before, after) || ["upload", "controls"].some(key => before.layout && key in before.layout);
+
 // docs: { label: document }, oldest publish first. versions(label): newest first [{ message, document }].
 export function settle({ file, docs, versions }) {
   const { shared, revision } = resolveShared(file, docs), next = {}, putBack = [];
   for (const [label, document] of Object.entries(docs)) {
     const good = staleMap(versions(label));
     if (good) putBack.push(label);
-    const { upload: _arrived, ...layout } = (good || document).layout || {};
+    const { upload: _arrived, controls: _old, ...layout } = (good || document).layout || {};
     next[label] = withGlobalCatalog({ ...(good || document), layout }, shared);
   }
   return { file: { schemaVersion: 1, revision, customContent: shared }, docs: next, putBack };
@@ -50,7 +53,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const file of uploads.removed) fs.rmSync("published/" + file, { force: true });
   for (const note of uploads.notes) console.log(note);
   const write = (path, value) => fs.writeFileSync(path, JSON.stringify(value, null, 2) + "\n");
-  for (const label of labels) if (!sameDocument(result.docs[label], before[label])) { write(paths[label], result.docs[label]); console.log("settled " + label + (result.putBack.includes(label) ? " (older map put back)" : "")); }
+  for (const label of labels) if (needsWriting(before[label], result.docs[label])) { write(paths[label], result.docs[label]); console.log("settled " + label + (result.putBack.includes(label) ? " (older map put back)" : "")); }
   for (const [kind, { dir }] of Object.entries(FOLDERS)) if (!sameDocument(uploads.lists[kind], lists[kind])) write("published/" + dir + "/index.json", uploads.lists[kind]);
   if (!sameDocument(result.file, read("published/shared.json"))) { write("published/shared.json", result.file); console.log("shared settings now revision " + result.file.revision); }
 }

@@ -5,7 +5,7 @@
 import { CONTROL_STYLES } from "./editor-core.mjs?v=20270102k";
 
 // Stages without a picture show the plain night sky; they have a choice of their own.
-export const NO_PICTURE = { id: "default", name: "夜空（沒選背景）" };
+export const NO_PICTURE = { id: "default", name: "原本夜空" };
 export const FIRST_TUNE = "hearth";
 
 export const linkOf = (links, id) => { const entry = (links || []).find(x => x.id === (id || NO_PICTURE.id)); return { music: entry?.music || "", controls: entry?.controls === "bright" ? "bright" : "" }; };

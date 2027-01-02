@@ -5,7 +5,7 @@ import { mapContentChanged } from "../src/editor-core.mjs";
 import { LIMITS, cleanName, gainFor, mediaType, newUploadId, problemWith, removeDocument, toBase64, uploadDocuments } from "../src/media.mjs";
 import { uploadMedia, removeMedia } from "../src/uploader.mjs";
 import { settleUploads } from "../scripts/settle-uploads.mjs";
-import { settle } from "../scripts/settle-published.mjs";
+import { needsWriting, settle } from "../scripts/settle-published.mjs";
 
 const bytes = (head, size) => { const data = new Uint8Array(size).map((_, i) => i * 7 % 251); data.set(head); return data; };
 const MP3 = size => bytes([0x49, 0x44, 0x33], size), PNG = bytes([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10], 900);
@@ -49,6 +49,7 @@ test("settling takes the piece out of the stage file", () => {
   const shared = { ingredients: [], nodeTypes: [], monsters: [], dishes: [] }, [doc] = uploadDocuments(carrier(), { id: "up_abc125", kind: "picture", name: "x", bytes: PNG });
   const result = settle({ file: { schemaVersion: 1, revision: 3, customContent: shared }, docs: { s4_5: doc }, versions: () => [] });
   assert.equal("upload" in result.docs.s4_5.layout, false); assert.equal(result.file.revision, 3);
+  assert.equal(needsWriting(doc, result.docs.s4_5), true, "the file without the piece is really written"); assert.equal(needsWriting(result.docs.s4_5, result.docs.s4_5), false);
 });
 
 test("uploading from the editor: progress, a stranger's publish in between, then the finished list", async () => {

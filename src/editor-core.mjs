@@ -689,7 +689,10 @@ function contentHash(document) {
       return [key, seen.get(child)];
     }));
   };
-  return documentHash(rename(JSON.parse(stableStringify(document))));
+  const copy = JSON.parse(stableStringify(document));
+  // Until 2027-01-02 a map chose its own touch keys; that choice now belongs to its background.
+  if (copy?.layout) delete copy.layout.controls;
+  return documentHash(rename(copy));
 }
 
 // False when a stage only picks up shared definitions (dishes, monsters,

@@ -22,7 +22,7 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 ## Layout
 
 - Blue = affects only the selected stage; orange = shared by every stage.
-- Left panel: data shared by every stage only (dishes, monsters, gathering points, ingredients).
+- Left panel: data shared by every stage only (dishes, monsters, gathering points, ingredients, backgrounds, music).
 - Right panel: **放置** (stays open while you place several objects), **選取** and **菜單與設定** (this stage: menu, spawning, publish check, star thresholds, then looks and size; the camp shows only the last two).
 - **全域資訊欄** and **關卡資訊欄** above the canvas fold the left and right panels: **−** means open, **＋** means folded. Between 761 and 1000px wide both start folded and only one opens at a time.
 - Second row: panel toggles, undo/redo, **複製**, **鎖定**, **預覽**, **圖層** (layer visibility, names, grid, guide lines), zoom (tap the percentage to fit the width) and **全螢幕**.
@@ -50,7 +50,7 @@ Shared settings used to live as a copy in all 20 stage files. On 2027-01-02 at 1
 - `published/shared.json` (`revision`, `customContent`) is the only source the editor and the game importer trust. The copies in the stage files are kept equal to it for the production importer, which still reads them.
 - The publishing service can only write map files, so a change travels inside one stage file, stamped `layout.sharedRevision` = revision + 1. A newer stamp counts at once; the **Settle shared settings** workflow (`scripts/settle-published.mjs`, GitHub Actions, free for a public repository) then moves it into `shared.json` and every stage file.
 - A publish without a stamp comes from a tab opened before this version. Its shared settings are ignored and repaired. Its map is kept when it is new, and put back when it is one that had already been replaced.
-- `data/editor-version.json` holds the oldest version that may publish. Raise `minimum` when the publishing rules change: older tabs then reload themselves, keeping the draft. Tabs from before `20270102e` do not know this check.
+- `data/editor-version.json` holds the oldest version that may publish. Raise `minimum` when the publishing rules change: older tabs then reload themselves, keeping the draft. Tabs from before `20270102e` do not know this check. It is `20270102k` since backgrounds carry the key look: older tabs would still save that per map.
 - Drafts moved to the `neverfade-level-editor-v4` key, so an old tab cannot overwrite a new draft. If an old tab edited afterwards, the editor asks which draft to use.
 - To change shared settings by hand, edit `shared.json` and raise its `revision`; the workflow updates the stages.
 
@@ -75,11 +75,23 @@ Respawn multipliers and jump physics are copies of the game's; change them toget
 
 ## Backgrounds
 
-**菜單與設定 → 背景與操作鈕** chooses the picture behind the camp or the selected stage. It is saved as `layout.background` in the published map; an empty choice means the game default (forest in camp, plain night sky in a stage). Terrain and objects are unaffected.
+**菜單與設定 → 背景** chooses the picture behind the camp or the selected stage, and nothing else. It is saved as `layout.background` in the published map; an empty choice means the game default (forest in camp, plain night sky in a stage). Terrain and objects are unaffected.
 
-Under the pictures, **操作鈕** picks the look of the touch keys on that one map, previewed on the chosen background: **暗背景版** (default, nothing published) or **亮背景版** (labels and arrows outlined; published as `layout.controls: "bright"`). It is never shared between stages; copying a whole stage carries it.
+Music and the look of the touch keys belong to the background, for every stage that uses it (user decision, 2027-01-02). **全部關卡共用 → 背景** sets both: **音樂**, with a button to listen first, and **操作鈕**, **暗背景版** (default) or **亮背景版** (labels and arrows outlined). They are kept as the shared list `customContent.backgrounds` `[{ id, name, music, controls }]` and are merged and published like dishes and monsters. Only backgrounds set differently from the default (`hearth`, dark) have an entry; `default` is the night sky of a stage without a picture. Maps published before this carried `layout.controls`; it is ignored and removed when settling.
 
-Pictures live beside the maps in `published/backgrounds/`: one PNG per entry of `index.json` (`id` = file name, `name` = label in the editor). To add one, drop in a low-resolution pixel-art PNG (about 160×68 to 320×136, a few flat colours, under 12 KB) and list it in `index.json`. The game build imports the whole folder.
+**全部關卡共用 → 背景音樂** lists every tune. The 16 made for the game must not be removed. The editor plays them with the game's own code: `src/game-audio.mjs` is a generated copy of `sound-bank.js` and `music-score.js`. After either changes in the game repository run `node scripts/copy-game-audio.mjs <game repo>`; add `--check` to only compare.
+
+**No human sound of any kind, in uploaded music too** (user decision, 2027-01-02): no singing, humming, choir, clapping or whistling. Nothing can check this automatically, so the upload dialog says it.
+
+### Uploading
+
+- Pictures: PNG, JPG or WebP, at least 1.6 times as wide as high (960×410 fits best). Small pixel art (up to 480px wide and 60 KB) is kept as it is; anything else is scaled and packed to at most 300 KB. Music: MP3 or M4A, at most 3 MB and 3 minutes, looped and turned to the loudness of the game's tunes.
+- The limits stand in `src/media.mjs` and in the game's `scripts/media-files.mjs`; change both together.
+- The publishing service can only write map files. A file therefore travels in pieces as `layout.upload` inside `s4_5`, one publish per piece, and the **Settle shared settings** workflow puts it together in `published/backgrounds/` or `published/music/`, adds it to that folder's `index.json` and takes the piece out of the map (`scripts/settle-uploads.mjs`). It takes about a minute. Files are judged by their bytes, not their name.
+- Only uploaded files (`up_…`) can be deleted, and only when no stage or background uses them.
+- This repository is public, so every uploaded file is too, and stays in its history after it is deleted.
+
+To add pixel art by hand, put a PNG of about 160×68 to 320×136 and under 12 KB in `published/backgrounds/` and list it in `index.json` (`id` = file name, `name` = label). The game build imports the whole folder.
 
 ## Map object layers
 

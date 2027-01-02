@@ -3,9 +3,9 @@
 const level = db => 10 ** (db / 20);
 
 export function createTunePlayer({ loadScores, fileUrl, onChange = () => {} }) {
-  let ctx = null, now = null, turn = 0;
+  let ctx = null, now = null, turn = 0, waiting = null; // waiting: the tune still being made or fetched
   const bands = new Map();
-  const stop = () => { turn++; if (now) { const { out, timer } = now; clearInterval(timer); out.gain.setTargetAtTime(0, ctx.currentTime, .06); setTimeout(() => out.disconnect(), 500); } now = null; onChange(null); };
+  const stop = () => { turn++; waiting = null; if (now) { const { out, timer } = now; clearInterval(timer); out.gain.setTargetAtTime(0, ctx.currentTime, .06); setTimeout(() => out.disconnect(), 500); } now = null; onChange(null); };
 
   async function band(audio, id, mine) {
     if (bands.has(id)) return bands.get(id);
@@ -24,7 +24,7 @@ export function createTunePlayer({ loadScores, fileUrl, onChange = () => {} }) {
   }
 
   async function play(tune) {
-    stop(); const mine = ++turn;
+    stop(); const mine = ++turn; waiting = tune.id;
     ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
     onChange(tune.id, "loading");
     try {
@@ -42,8 +42,8 @@ export function createTunePlayer({ loadScores, fileUrl, onChange = () => {} }) {
           note(made.get(n.voice + ":" + key), { at, rate: key ? 2 ** ((n.midi - key) / 12) : 1, db: n.db, pan: n.pan, end: voice.hold ? at + n.len * beat * voice.hold : 0 }, out); } next += sec; bar++; } };
         ahead(); timer = setInterval(ahead, 250);
       }
-      now = { id: tune.id, out, timer }; onChange(tune.id, "playing");
+      waiting = null; now = { id: tune.id, out, timer }; onChange(tune.id, "playing");
     } catch (error) { if (mine === turn) { stop(); throw error; } }
   }
-  return { toggle: tune => now?.id === tune.id ? stop() : play(tune), stop, get playing() { return now?.id || null; } };
+  return { toggle: tune => now?.id === tune.id || waiting === tune.id ? stop() : play(tune), stop, get playing() { return now?.id || null; } };
 }

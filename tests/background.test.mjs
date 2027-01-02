@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { effectiveBackground, backgroundChoices, publishedBackground, CONTROL_STYLES, createStageClipboard, applyStageClipboard } from "../src/editor-core.mjs";
+import { effectiveBackground, backgroundChoices, publishedBackground, CONTROL_STYLES, createStageClipboard, applyStageClipboard, mapContentChanged, sameDocument } from "../src/editor-core.mjs";
 import { linkOf, setLink, takeOldControls, tuneName, NO_PICTURE } from "../src/backgrounds.mjs";
 import { mergeShared, resolveShared } from "../src/online-sync.mjs";
 import { mediaType } from "../src/media.mjs";
+import { settle } from "../scripts/settle-published.mjs";
 
 const read = file => fs.readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const catalog = JSON.parse(read("published/backgrounds/index.json")).backgrounds;
@@ -76,6 +77,14 @@ test("an old draft's per-map key look moves to its background instead of vanishi
   assert.deepEqual(links.map(x => [x.id, x.controls]), [["market", "bright"], ["forest", "bright"]]); assert.deepEqual(moved, ["台灣菜市場", "森林"]);
   assert.ok(Object.values(presets).every(p => !("controls" in p.stage)));
   assert.deepEqual(takeOldControls({ a: { stage: { background: "market", controls: "bright" } } }, links, catalog).moved, [], "already so online");
+});
+
+test("the key look a published map still carries from before does not count as an edit", () => {
+  const map = controls => ({ mapId: "s1_5", kind: "stage", layout: { background: "market", ...controls }, stageConfig: {} });
+  assert.equal(mapContentChanged(map({}), map({ controls: "bright" })), false);
+  assert.equal(sameDocument({ stageConfig: { customContent: { backgrounds: [{ id: "market", controls: "bright" }] } } }, { stageConfig: { customContent: { backgrounds: [{ id: "market" }] } } }), false, "but a background's own does");
+  const result = settle({ file: { schemaVersion: 1, revision: 1, customContent: {} }, docs: { s1_5: map({ controls: "bright" }) }, versions: () => [] });
+  assert.equal("controls" in result.docs.s1_5.layout, false);
 });
 
 test("two people linking different backgrounds, or different fields of one, both keep their change", () => {
