@@ -768,18 +768,20 @@ export function stageMonsterIds(enemies=[]) {
   return new Set((enemies||[]).filter(e=>Number(e?.count)>0).map(e=>String(e.id)));
 }
 
-// Choices for a range's 種類 select. A range saved earlier with a monster that
-// is now off keeps showing it, marked and not selectable, so opening an old
-// stage never changes its data on its own.
+// Choices for a range's 種類 select: a monster that is off is never listed.
 export function rangeMonsterChoices(monsters=[], enemies=[], current="__random__") {
-  const on=stageMonsterIds(enemies),value=String(current||"__random__");
+  const on=stageMonsterIds(enemies);
   const choices=[{value:"__random__",label:"隨機"},{value:"__disabled__",label:"關閉"},
     ...(monsters||[]).filter(m=>on.has(String(m.id))).map(m=>({value:String(m.id),label:monsterDisplayName(m,monsters)}))];
-  if(!choices.some(c=>c.value===value)){
-    const known=(monsters||[]).find(m=>String(m.id)===value);
-    choices.push({value,label:(known?monsterDisplayName(known,monsters):value)+"（未開啟）",unavailable:true});
-  }
-  return choices.map(c=>({...c,selected:c.value===value}));
+  const selected=choices.some(c=>c.value===current)?current:"__random__";
+  return choices.map(c=>({...c,selected:c.value===selected}));
+}
+
+// Maps saved before that rule can still name a monster that is off. Loading
+// turns such a range into 隨機, so the menu, the draft and the export agree.
+export function settleMonsterRanges(objects=[], enemies=[]) {
+  const on=stageMonsterIds(enemies);
+  return (objects||[]).map(o=>o.type!=="monsterRange"||o.id==="boss_range"||!o.monsterTypeId||["__random__","__disabled__"].includes(o.monsterTypeId)||on.has(String(o.monsterTypeId))?o:{...o,monsterTypeId:"__random__"});
 }
 
 // Switching a monster off hands its ranges back to 隨機. Returns how many changed.
@@ -824,7 +826,7 @@ export function publishedMapObjects(doc) {
   if (L.deliveryBox) add({ type: 'delivery', x: L.deliveryBox.x - 32, y: L.deliveryBox.y - 48, w: 64, h: 48, label: '交付台' });
   if (L.playerSpawn) add({ type: 'spawn', x: L.playerSpawn.x - 16, y: L.playerSpawn.y - 32, w: 32, h: 32, label: '玩家出生點' });
   (L.objects || []).forEach(o => add({ ...o }));
-  return objs;
+  return doc?.stageConfig ? settleMonsterRanges(objs, doc.stageConfig.enemies) : objs;
 }
 
 // ---- Scene backgrounds (layout.background) ----
