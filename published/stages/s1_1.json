@@ -14,56 +14,56 @@
         "h": 50
       },
       {
-        "id": "editor_platform_45",
+        "id": "editor_platform_214",
         "x": 1032,
         "y": 330,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_51",
+        "id": "editor_platform_215",
         "x": 580,
         "y": 300,
         "w": 33,
         "h": 14
       },
       {
-        "id": "editor_platform_46",
+        "id": "editor_platform_216",
         "x": 533,
         "y": 270,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_47",
+        "id": "editor_platform_217",
         "x": 86,
         "y": 270,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_48",
+        "id": "editor_platform_218",
         "x": 824,
         "y": 270,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_49",
+        "id": "editor_platform_219",
         "x": 300,
         "y": 210,
         "w": 190,
         "h": 14
       },
       {
-        "id": "editor_platform_50",
+        "id": "editor_platform_220",
         "x": 1000,
         "y": 210,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_52",
+        "id": "editor_platform_221",
         "x": 567,
         "y": 150,
         "w": 101,
@@ -129,7 +129,7 @@
     ],
     "props": [
       {
-        "id": "long_table_81",
+        "id": "long_table_250",
         "type": "table",
         "x": 753,
         "y": 360,
@@ -139,7 +139,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_82",
+        "id": "trash_can_251",
         "type": "trash",
         "x": 963,
         "y": 360,
@@ -165,7 +165,7 @@
         "minX": 300,
         "maxX": 492,
         "y": 210,
-        "platformId": "editor_platform_49",
+        "platformId": "editor_platform_219",
         "monsterTypeId": "__random__"
       },
       {
@@ -186,21 +186,21 @@
         "minX": 533,
         "maxX": 673,
         "y": 270,
-        "platformId": "editor_platform_46",
+        "platformId": "editor_platform_216",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 822,
         "maxX": 977,
         "y": 270,
-        "platformId": "editor_platform_48",
+        "platformId": "editor_platform_218",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 999,
         "maxX": 1103,
         "y": 210,
-        "platformId": "editor_platform_50",
+        "platformId": "editor_platform_220",
         "monsterTypeId": "__random__"
       },
       {
@@ -214,14 +214,14 @@
         "minX": 90,
         "maxX": 250,
         "y": 270,
-        "platformId": "editor_platform_47",
+        "platformId": "editor_platform_217",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 566,
         "maxX": 670,
         "y": 150,
-        "platformId": "editor_platform_52",
+        "platformId": "editor_platform_221",
         "monsterTypeId": "__random__"
       },
       {
@@ -234,35 +234,35 @@
     ],
     "ladders": [
       {
-        "id": "53",
+        "id": "222",
         "x": 98,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "54",
+        "id": "223",
         "x": 346,
         "y": 210,
         "w": 28,
         "h": 98
       },
       {
-        "id": "55",
+        "id": "224",
         "x": 907,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "56",
+        "id": "225",
         "x": 632,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "57",
+        "id": "226",
         "x": 1035,
         "y": 330,
         "w": 28,
@@ -270,14 +270,15 @@
       }
     ],
     "deliveryBox": {
-      "x": 1080,
+      "x": 1050,
       "y": 330,
       "interactionRadius": 58
     },
     "playerSpawn": {
       "x": 235,
       "y": 360
-    }
+    },
+    "sharedRevision": 4
   },
   "processingStations": [
     {
