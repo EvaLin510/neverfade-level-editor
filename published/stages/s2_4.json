@@ -497,7 +497,7 @@
               "item": "meat",
               "itemName": "獸肉",
               "rate": 1,
-              "quantity": 8
+              "quantity": 12
             }
           ],
           "color": "#7b6ab1",
@@ -873,6 +873,18 @@
           "size": 32
         }
       ],
+      "backgrounds": [
+        {
+          "id": "oldstreet",
+          "name": "台灣老街",
+          "controls": "bright"
+        },
+        {
+          "id": "market",
+          "name": "台灣菜市場",
+          "controls": "bright"
+        }
+      ],
       "dishes": [
         {
           "id": "stewed_chicken",
@@ -969,18 +981,6 @@
               "qty": 1
             }
           ]
-        }
-      ],
-      "backgrounds": [
-        {
-          "id": "oldstreet",
-          "name": "台灣老街",
-          "controls": "bright"
-        },
-        {
-          "id": "market",
-          "name": "台灣菜市場",
-          "controls": "bright"
         }
       ]
     }
