@@ -4,7 +4,8 @@ name: Settle shared settings
 on:
   push:
     branches: [main]
-    paths: ["published/camp.json", "published/stages/**", "published/shared.json"]
+    paths: ["published/camp.json", "published/stages/**", "published/shared.json", "scripts/settle-published.mjs", ".github/workflows/settle.yml"]
+  workflow_dispatch:
 
 permissions:
   contents: write

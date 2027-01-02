@@ -125,6 +125,7 @@ export function resolveShared(file, docs) {
 // An old tab can also send a map it only had lying around. versions: newest first [{ message, document }].
 // Returns the version to put back when the newest one is an unstamped publish of something already replaced.
 export function staleMap(versions) {
+  if (!versions.length) return null;
   const at = versions.findIndex(v => mapContentChanged(v.document, versions[0].document));
   // Anything stamped, or put there by hand since, confirms the map as it is now.
   if (at < 1 || versions.slice(0, at).some(v => !publishedLabel(v.message) || stampOf(v.document))) return null;
