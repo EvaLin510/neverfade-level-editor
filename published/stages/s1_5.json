@@ -14,70 +14,70 @@
         "h": 50
       },
       {
-        "id": "editor_platform_3657",
+        "id": "editor_platform_3607",
         "x": 1032,
         "y": 328,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_3658",
+        "id": "editor_platform_3608",
         "x": 30,
         "y": 300,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_3659",
+        "id": "editor_platform_3609",
         "x": 496,
         "y": 270,
         "w": 180,
         "h": 14
       },
       {
-        "id": "editor_platform_3660",
+        "id": "editor_platform_3610",
         "x": 1070,
         "y": 268,
         "w": 120,
         "h": 14
       },
       {
-        "id": "editor_platform_3661",
+        "id": "editor_platform_3611",
         "x": 825,
         "y": 268,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_3662",
+        "id": "editor_platform_3612",
         "x": 1013,
         "y": 208,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_3663",
+        "id": "editor_platform_3613",
         "x": 75,
         "y": 180,
         "w": 191,
         "h": 14
       },
       {
-        "id": "editor_platform_3664",
+        "id": "editor_platform_3614",
         "x": 917,
         "y": 148,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_3665",
+        "id": "editor_platform_3615",
         "x": 1,
         "y": 120,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_3666",
+        "id": "editor_platform_3616",
         "x": 1040,
         "y": 90,
         "w": 160,
@@ -166,7 +166,7 @@
     ],
     "props": [
       {
-        "id": "long_table_3688",
+        "id": "long_table_3638",
         "type": "table",
         "x": 697,
         "y": 360,
@@ -176,14 +176,14 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_3689",
+        "id": "trash_can_3639",
         "type": "trash",
         "x": 963,
         "y": 360,
         "interactionRadius": 36
       },
       {
-        "id": "long_table_3690",
+        "id": "long_table_3640",
         "type": "table",
         "x": 556,
         "y": 270,
@@ -193,7 +193,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "long_table_3691",
+        "id": "long_table_3641",
         "type": "table",
         "x": 504,
         "y": 360,
@@ -215,55 +215,55 @@
         "minX": 833,
         "maxX": 973,
         "y": 268,
-        "platformId": "editor_platform_3661",
+        "platformId": "editor_platform_3611",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 497,
         "maxX": 637,
         "y": 270,
-        "platformId": "editor_platform_3659",
+        "platformId": "editor_platform_3609",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 923,
         "maxX": 1073,
         "y": 148,
-        "platformId": "editor_platform_3664",
+        "platformId": "editor_platform_3614",
         "monsterTypeId": "__random__"
       }
     ],
     "ladders": [
       {
-        "id": "3669",
+        "id": "3619",
         "x": 98,
         "y": 300,
         "w": 28,
         "h": 60
       },
       {
-        "id": "3670",
+        "id": "3620",
         "x": 907,
         "y": 268,
         "w": 28,
         "h": 92
       },
       {
-        "id": "3671",
+        "id": "3621",
         "x": 595,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "3672",
+        "id": "3622",
         "x": 1035,
         "y": 328,
         "w": 28,
         "h": 32
       },
       {
-        "id": "3673",
+        "id": "3623",
         "x": 953,
         "y": 148,
         "w": 32,
@@ -279,7 +279,7 @@
       "x": 235,
       "y": 360
     },
-    "sharedRevision": 2
+    "sharedRevision": 3
   },
   "processingStations": [
     {
@@ -297,12 +297,12 @@
     }
   ],
   "stageConfig": {
-    "timeSec": 480,
-    "enemyWaveIntervalSec": 75,
+    "timeSec": 420,
+    "enemyWaveIntervalSec": 85,
     "nodeRespawnSec": 55,
     "goals": {
-      "stewed_chicken": 2,
-      "roast_pork": 2,
+      "stewed_chicken": 1,
+      "roast_pork": 1,
       "roast_beef": 1
     },
     "reserveGoals": {
@@ -337,9 +337,9 @@
       }
     ],
     "deliveryStarThresholds": [
-      135,
-      192,
-      248
+      90,
+      128,
+      165
     ],
     "deliveryValues": {
       "stewed_chicken": 25,
@@ -931,6 +931,18 @@
           "size": 32
         }
       ],
+      "backgrounds": [
+        {
+          "id": "oldstreet",
+          "name": "台灣老街",
+          "controls": "bright"
+        },
+        {
+          "id": "market",
+          "name": "台灣菜市場",
+          "controls": "bright"
+        }
+      ],
       "dishes": [
         {
           "id": "stewed_chicken",
@@ -1027,18 +1039,6 @@
               "qty": 1
             }
           ]
-        }
-      ],
-      "backgrounds": [
-        {
-          "id": "oldstreet",
-          "name": "台灣老街",
-          "controls": "bright"
-        },
-        {
-          "id": "market",
-          "name": "台灣菜市場",
-          "controls": "bright"
         }
       ]
     }
