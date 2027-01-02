@@ -4,12 +4,10 @@
 //   - what only I changed,
 //   - what only changed online,
 //   - and asks when both changed the same thing.
-import { mapContentChanged, sameDocument, stableStringify, withGlobalCatalog } from "./editor-core.mjs?v=20270102d";
+import { mapContentChanged, sameDocument, stableStringify, withGlobalCatalog } from "./editor-core.mjs?v=20270102e";
 
 const SHARED_LISTS = { ingredients: "原料", nodeTypes: "採集點", monsters: "怪物", dishes: "菜色" };
 const FIELD_NAMES = { name: "名稱", drops: "掉落", size: "大小", color: "顏色", deliveryValue: "售價", recipe: "配方", weight: "重量", smoke: "冒煙", outputs: "產出", hp: "生命", atk: "攻擊", def: "防禦", speed: "速度", exp: "經驗" };
-// A publish of every stage takes about a minute; stages that disagree within this time mean one is still running.
-const PUBLISH_IN_PROGRESS_MS = 90_000;
 const MAX_ROUNDS = 3;
 
 const same = (a, b) => stableStringify(a ?? null) === stableStringify(b ?? null);
@@ -101,48 +99,76 @@ export async function syncOnto(editor, online, { mustChoose = false, base: nextB
   return { moved, sharedMoved, restored: restored.map(dish => dish.name) };
 }
 
+// ---- One source for the shared settings ----
+// published/shared.json { revision, customContent } is the only source the game and the editor
+// trust. The publishing service can only write map files, so a change travels inside one stage
+// file, stamped layout.sharedRevision = revision + 1; scripts/settle-published.mjs then moves it
+// into shared.json. A stage file without a stamp came from an editor tab opened before stamps
+// existed: whatever shared settings it carries are ignored.
+
+const sharedOf = document => document?.stageConfig?.customContent || null;
+const stampOf = document => Number(document?.layout?.sharedRevision) || 0;
+const stamp = (document, revision) => ({ ...document, layout: { ...document.layout, sharedRevision: revision } });
+
+// docs in the order they were published, oldest first, so that the later of two equal stamps wins.
+export function resolveShared(file, docs) {
+  if (!file) return { shared: Object.values(docs).map(sharedOf).find(Boolean) || null, revision: 0 };
+  let { revision, customContent: shared } = file, before = shared;
+  const newer = Object.values(docs).filter(doc => sharedOf(doc) && stampOf(doc) > file.revision).sort((a, b) => stampOf(a) - stampOf(b));
+  for (const doc of newer) {
+    if (stampOf(doc) > revision) { before = shared; shared = sharedOf(doc); revision = stampOf(doc); }
+    else shared = mergeShared(before, shared, sharedOf(doc)).shared; // two people changed them at the same moment
+  }
+  return { shared, revision };
+}
+
+// An old tab can also send a map it only had lying around. versions: newest first [{ message, document }].
+// Returns the version to put back when the newest one is an unstamped publish of something already replaced.
+export function staleMap(versions) {
+  const at = versions.findIndex(v => mapContentChanged(v.document, versions[0].document));
+  // Anything stamped, or put there by hand since, confirms the map as it is now.
+  if (at < 1 || versions.slice(0, at).some(v => !publishedLabel(v.message) || stampOf(v.document))) return null;
+  return versions.slice(at).some(v => !mapContentChanged(v.document, versions[0].document)) ? versions[at].document : null;
+}
+
 // ---- Read the newest online version ----
-// io.head() sha · io.docs(sha) { label: document } · io.file(sha, label) document
-// io.log() newest first [{ sha, message, at }] · io.post(document) · io.wait(ms) · io.now()
+// io.head() sha · io.docs(sha) { label: document } · io.shared(sha) shared.json or null · io.file(sha, label) document
+// io.log() newest first [{ sha, message }] · io.post(document, last) · io.wait(ms) · io.outdated(sha)
 
 const publishedLabel = message => /^Publish map: (\S+)/.exec(message || "")?.[1] || null;
-const sharedOf = document => document?.stageConfig?.customContent || null;
 
-async function withShared(io, sha, docs, log) {
-  const versions = Object.values(docs).map(sharedOf).filter(Boolean);
-  if (versions.every(v => same(v, versions[0]))) return { sha, docs, shared: versions[0] || null, busy: false };
-  // Stages disagree: a publish of every stage is running or was cut short. The last published stage has the newest settings.
-  const last = (log || await io.log()).find(entry => sharedOf(docs[publishedLabel(entry.message)]));
-  return { sha, docs, shared: last ? sharedOf(docs[publishedLabel(last.message)]) : versions[0], busy: !!last && Math.abs(io.now() - Date.parse(last.at)) < PUBLISH_IN_PROGRESS_MS };
+async function readAt(io, sha) {
+  const [docs, file] = await Promise.all([io.docs(sha), io.shared(sha)]);
+  return { sha, docs, ...resolveShared(file, docs) };
 }
 
 export async function readOnline(io, known = null) {
   const sha = await io.head();
-  if (known?.sha === sha && !known.busy) return known;
-  return withShared(io, sha, await io.docs(sha));
+  return known?.sha === sha ? known : readAt(io, sha);
 }
 
 // ---- Publish ----
 
-// What has to be sent so that online becomes what I see. Maps outside `scope`, and maps
-// I did not change, go out as they are online; they only follow the shared settings.
-export function planPublish({ online, mine, scope, always = null }) {
-  const plan = [];
-  for (const label of Object.keys(online.docs)) {
-    const own = scope.has(label) && !!mine.maps[label];
-    const document = withGlobalCatalog(own ? mine.maps[label] : online.docs[label], mine.shared);
-    if (label !== always && sameDocument(document, online.docs[label])) continue;
-    plan.push({ label, document, catalogOnly: !own && label !== always });
+// What has to be sent so that online becomes what I see: the maps I changed within `scope`, and
+// one stage file to carry changed shared settings when none of those maps can.
+// crossed: two stamps of the same number are out there, so the agreed result needs a higher one.
+export function planPublish({ online, mine, scope, always = null, crossed = false }) {
+  const sharedMoved = crossed || !same(mine.shared, online.shared), revision = (online.revision || 0) + (sharedMoved ? 1 : 0);
+  const labels = Object.keys(online.docs).filter(label => label === always || scope.has(label) && mine.maps[label]);
+  const plan = labels.map(label => ({ label, document: mine.maps[label] || online.docs[label], catalogOnly: false }));
+  if (sharedMoved && !plan.some(item => item.document.kind === "stage")) {
+    const label = Object.keys(online.docs).find(key => online.docs[key].kind === "stage");
+    plan.push({ label, document: online.docs[label], catalogOnly: true });
   }
-  return plan.sort((a, b) => (a.label === always) - (b.label === always));
+  return plan.map(item => ({ ...item, document: stamp(withGlobalCatalog(item.document, mine.shared), revision) }));
 }
 
 const signature = plan => stableStringify(plan.filter(x => !x.catalogOnly).map(x => x.document));
 
-// After sending, look at every commit since the version I merged onto: when someone else wrote
-// one of the same files in between, one of us overwrote the other without seeing it.
+// After sending, look at every commit since the version I merged onto: when someone else wrote one
+// of the same files, or other shared settings, in between, neither of us had seen the other's change.
 async function readBack(io, online, sent) {
-  const labels = Object.keys(sent);
+  const labels = Object.keys(sent), sentShared = labels.map(label => sharedOf(sent[label])).find(Boolean) || null;
   let log, since;
   for (let attempt = 0; ; attempt++) {
     log = await io.log();
@@ -152,32 +178,29 @@ async function readBack(io, online, sent) {
     if (attempt === 4) return null;
     await io.wait(1500);
   }
-  const sha = log[0].sha, docs = await io.docs(sha), theirs = {};
+  since ||= [];
+  const after = await readAt(io, log[0].sha), theirs = {};
+  const times = label => since.filter(entry => publishedLabel(entry.message) === label).length;
   let shared = null;
-  for (const entry of since || []) {
+  for (const entry of since) {
     const label = publishedLabel(entry.message);
-    const targets = label ? [label] : labels;
-    for (const target of targets) {
-      if (!sent[target] || theirs[target]) continue;
-      if (label && since.filter(e => publishedLabel(e.message) === label).length === 1) continue; // only mine
-      const document = await io.file(entry.sha, target);
-      if (sameDocument(document, sent[target]) || sameDocument(document, online.docs[target])) continue;
-      theirs[target] = document;
-      shared ||= sharedOf(document);
+    if (label && sent[label] && times(label) === 1) continue; // only mine
+    for (const target of label ? [label] : labels) {
+      const document = await io.file(entry.sha, target), other = sharedOf(document);
+      if (sent[target] && !theirs[target] && mapContentChanged(document, sent[target]) && mapContentChanged(document, online.docs[target])) theirs[target] = document;
+      if (label && !shared && other && stampOf(document) && !same(other, online.shared) && !same(other, sentShared)) shared = other;
     }
   }
-  const crossed = labels.filter(label => (since || []).filter(e => publishedLabel(e.message) === label).length > 1);
-  const lost = new Set([...Object.keys(theirs), ...crossed.filter(label => !sameDocument(docs[label], sent[label]))]);
-  const after = await withShared(io, sha, docs, log);
-  return { after, lost, view: { ...after, docs: { ...docs, ...theirs }, shared: shared || after.shared } };
+  const lost = new Set([...Object.keys(theirs), ...labels.filter(label => times(label) > 1 && mapContentChanged(after.docs[label], sent[label]))]);
+  return { after, lost, sharedCrossed: !!shared, view: { ...after, docs: { ...after.docs, ...theirs }, shared: shared || after.shared } };
 }
 
 // label = publish this map; null = every map I changed. Resolves null when the person cancels.
 export async function publishMaps({ io, editor, label = null }) {
   const everything = () => new Set(label ? [label] : Object.keys(online.docs));
   let online = await readOnline(io), plan, merged, confirmed = null;
+  if (await io.outdated?.(online.sha)) throw Object.assign(Error("編輯器有新版，請重新整理後再發布，草稿會保留。"), { outdated: true });
   for (;;) {
-    if (online.busy) throw Error("有人正在發布，約一分鐘後再試。");
     merged = await syncOnto(editor, online);
     if (!merged) return null;
     const mine = editor.mine(online);
@@ -196,9 +219,10 @@ export async function publishMaps({ io, editor, label = null }) {
   let verified = false;
   for (let round = 0; round < MAX_ROUNDS && plan.length; round++) {
     const sent = {};
+    editor.sending?.(plan.map(item => item.label));
     for (const [i, item] of plan.entries()) {
       editor.progress?.(i + 1, plan.length, item.label);
-      try { await io.post(item.document); sent[item.label] = item.document; results.set(item.label, { label: item.label, ok: true }); }
+      try { await io.post(item.document, i === plan.length - 1); sent[item.label] = item.document; results.set(item.label, { label: item.label, ok: true }); }
       catch (error) { results.set(item.label, { label: item.label, ok: false, error: error.message }); }
     }
     if (!Object.keys(sent).length) break;
@@ -209,9 +233,10 @@ export async function publishMaps({ io, editor, label = null }) {
     await syncOnto(editor, back.view, { mustChoose: true, base: back.after });
     // Only an overlap is sent again without asking. What the publisher refused, or was edited
     // while sending, stays in the draft for the next publish.
-    plan = back.lost.size ? planPublish({ online: back.after, mine: editor.mine(back.after), scope: back.lost }) : [];
+    plan = back.lost.size || back.sharedCrossed ? planPublish({ online: back.after, mine: editor.mine(back.after), scope: back.lost, crossed: back.sharedCrossed }) : [];
     online = back.after;
     verified = !plan.length;
   }
+  if (![...results.values()].some(r => !r.ok)) editor.sending?.(null);
   return { results: [...results.values()], merged, verified };
 }

@@ -69,9 +69,9 @@ main.hide-left{grid-template-columns:minmax(320px,1fr) 340px}main.hide-right{gri
 <div data-pane="menu" hidden><div class="section"><h3>本關菜單</h3><div class="menu-head"><span>菜色</span><span>出現</span><span>備用</span></div><div id="menuList"></div><div class="stats"><div class="stat"><b id="totalTarget">0</b><span>出現</span></div><div class="stat"><b id="totalReserve">0</b><span>備用</span></div><div class="stat"><b id="totalRevenue">0</b><span>總售價</span></div></div></div><div class="section"><h3>星級門檻（2 人）</h3><div id="starThresholdEditor" class="hint"></div></div><div class="section"><h3>發布檢查</h3><div id="stageFeasibility"></div></div></div>
 </aside></main><dialog class="sheet" id="mergeDialog" aria-labelledby="mergeTitle" aria-describedby="mergeText"><h2 id="mergeTitle" tabindex="-1">線上有不同版本</h2><p id="mergeText"></p><div class="seg-all"><button class="btn" id="mergeAllOnline" type="button">全用線上</button><button class="btn" id="mergeAllMine" type="button">全用我的</button></div><div id="mergeRows" class="sheet-body"></div><footer><button class="btn" id="mergeCancel" type="button">取消</button><button class="btn primary" id="mergeGo" type="button">套用</button></footer></dialog><dialog class="sheet" id="publishDialog" aria-labelledby="publishTitle" aria-describedby="publishVerdict"><h2 id="publishTitle"></h2><p id="publishVerdict"></p><div id="publishReports" class="sheet-body" tabindex="0" role="group" aria-label="檢查結果"></div><footer><button class="btn" id="publishCancel" type="button">取消</button><button class="btn primary" id="publishGo" type="button">發布</button></footer></dialog>
 <script type="module">
-import {checkStage} from './src/stage-check.mjs?v=20270102d';
-import {syncOnto,readOnline,publishMaps} from './src/online-sync.mjs?v=20270102d';
-import {MONSTER_RANKS,isBuiltInMonster,applyMonsterRank,createMonsterType,createNodeType,GAME_VIEW_HEIGHT,effectiveBackground,publishedBackground,backgroundChoices,CONTROL_STYLES,publishedControls,DEFAULT_INGREDIENTS,DEFAULT_DISHES,getDishRuntimeItemId as resolveDishRuntimeItemId,createStageMenuFromGoals,mergeMenuTargetsIntoGoals,calculateDeliveryStarThresholds,buildDeliveryMenuConfig,findDishPriceConflicts,formatDishPriceConflicts,unifyDishPrices,createStageClipboard,applyStageClipboard,DEFAULT_PLAYER_JUMP_HEIGHT,resolveJumpGuideHeight,getJumpGuideBaseY,getJumpGuideLines,getJumpDistanceLines,snapYToJumpGuide,snapMovingPlatformEnd,resolvePlatformTopSnap,findBelowPlatformTop,movingPlatformPathInfo,snapObjectToLand,normalizeObjectsToLand,anchorLadders,isLandObject,GROUND_LOCKED_Y,isGroundObject,lockGroundObjects,monsterDisplayName,presetKeyForStageId,stageIdForPresetKey,resolvePublishedMapTarget,describePublishFailure,summarizePublishResults,mapContentChanged,labDeployMessage,shouldTriggerLabDeploy,buildCustomContent,catalogFromCustomContent,exportLadders,exportMovingPlatforms,exportEnemyRanges,publishedRangeObject,publishedMapObjects,publishedMapProblems,enemyCountForParty,storedEnemyCountFromDuo} from './src/editor-core.mjs?v=20270102d';
+import {checkStage} from './src/stage-check.mjs?v=20270102e';
+import {syncOnto,readOnline,publishMaps,resolveShared,sharedChanges} from './src/online-sync.mjs?v=20270102e';
+import {MONSTER_RANKS,isBuiltInMonster,applyMonsterRank,createMonsterType,createNodeType,GAME_VIEW_HEIGHT,effectiveBackground,publishedBackground,backgroundChoices,CONTROL_STYLES,publishedControls,DEFAULT_INGREDIENTS,DEFAULT_DISHES,getDishRuntimeItemId as resolveDishRuntimeItemId,createStageMenuFromGoals,mergeMenuTargetsIntoGoals,calculateDeliveryStarThresholds,buildDeliveryMenuConfig,findDishPriceConflicts,formatDishPriceConflicts,unifyDishPrices,createStageClipboard,applyStageClipboard,DEFAULT_PLAYER_JUMP_HEIGHT,resolveJumpGuideHeight,getJumpGuideBaseY,getJumpGuideLines,getJumpDistanceLines,snapYToJumpGuide,snapMovingPlatformEnd,resolvePlatformTopSnap,findBelowPlatformTop,movingPlatformPathInfo,snapObjectToLand,normalizeObjectsToLand,anchorLadders,isLandObject,GROUND_LOCKED_Y,isGroundObject,lockGroundObjects,monsterDisplayName,presetKeyForStageId,stageIdForPresetKey,resolvePublishedMapTarget,describePublishFailure,summarizePublishResults,mapContentChanged,labDeployMessage,shouldTriggerLabDeploy,buildCustomContent,catalogFromCustomContent,exportLadders,exportMovingPlatforms,exportEnemyRanges,publishedRangeObject,publishedMapObjects,publishedMapProblems,enemyCountForParty,storedEnemyCountFromDuo} from './src/editor-core.mjs?v=20270102e';
 const $=id=>document.getElementById(id),stage=$('stage');
 const defs=[['platform','🟩','固定地面',160,24],['movingPlatform','↔️','移動地面',128,24],['ladder','🪜','梯子',32,128],['processing','⚙️','加工台',64,48],['delivery','📦','交付台',64,48],['longtable','🪵','長桌',128,48],['trash','🗑️','垃圾桶',48,48],['resource','🌲','資源點',48,48],['monster','👾','怪物出生點',32,32],['monsterRange','👾','怪物活動範圍',160,32],['spawn','🧍','玩家出生點',32,32],['bonfire','🔥','營火',132,66],['tent','⛺','帳篷',88,58],['mirror','🪞','魔鏡／關卡入口',64,74]];
 const LAYER_KEYS=['resource','monster','land','facility','spawn'];
@@ -82,7 +82,7 @@ let stageMeta=null,canvasScale=1,mapBackground='',mapControls='',backgroundCatal
 const undoStack=[],redoStack=[];let pointerUndoSnapshot=null,historyRestoring=false,historyEpoch=0;
 function historySnapshot(){return JSON.stringify({objects,ingredients,dishes,stageMeta,contentCatalog,workingPresets,currentPreset,hasActivePreset,nextId,jumpGuideHeight,jumpGuidesEnabled,stage:{id:$('stageId').value,name:$('stageName').value,w:$('mapW').value,h:$('mapH').value,grid:$('gridSize').value,background:mapBackground,controls:mapControls}})}
 let editorReady=false,draftSaveTimer=null;
-function scheduleDraftSave(){if(!editorReady)return;clearTimeout(draftSaveTimer);draftSaveTimer=setTimeout(()=>{try{localStorage.setItem('neverfade-level-editor-v3',JSON.stringify(data()));draftSaved()}catch(e){$('draftStatus').textContent='⚠ 草稿存不進這台電腦'}},400)}
+function scheduleDraftSave(){if(!editorReady)return;clearTimeout(draftSaveTimer);draftSaveTimer=setTimeout(()=>{try{localStorage.setItem(DRAFT_KEY,JSON.stringify(data()));draftSaved()}catch(e){$('draftStatus').textContent='⚠ 草稿存不進這台電腦'}},400)}
 function historyCommit(before){if(!before||historyRestoring)return;const after=historySnapshot();if(before===after)return;undoStack.push(before);if(undoStack.length>100)undoStack.shift();redoStack.length=0;updateHistoryButtons();scheduleDraftSave();renderStageFeasibility()}
 function updateHistoryButtons(){$('undoBtn').disabled=!undoStack.length;$('redoBtn').disabled=!redoStack.length}
 function restoreHistory(raw){const v=JSON.parse(raw);historyRestoring=true;objects=v.objects||[];ingredients=v.ingredients||[];dishes=v.dishes||[];stageMeta=v.stageMeta||null;contentCatalog=v.contentCatalog||contentCatalog; if(contentCatalog&&defaultWorld)defaultWorld.gameContent=contentCatalog;workingPresets=v.workingPresets||{};currentPreset=v.currentPreset||'stage:s1_1';hasActivePreset=!!v.hasActivePreset;nextId=v.nextId||1;jumpGuideHeight=resolveJumpGuideHeight(v.jumpGuideHeight);jumpGuidesEnabled=v.jumpGuidesEnabled!==false;$('jumpHeightInput').value=jumpGuideHeight;$('jumpGuidesToggle').setAttribute('aria-pressed',jumpGuidesEnabled);$('stageId').value=v.stage.id;$('stageName').value=v.stage.name;$('mapW').value=v.stage.w;$('mapH').value=v.stage.h;$('gridSize').value=v.stage.grid;mapBackground=v.stage.background||'';mapControls=v.stage.controls||'';selected=null;saveCurrentPreset();renderPresetSelector();renderStageMeta();renderIngredientCatalog();renderNodeCatalog();renderMonsterCatalog();render();historyRestoring=false;updateHistoryButtons();scheduleDraftSave()}
@@ -285,11 +285,11 @@ function confirmPublish(maps,note=''){
   return{label:map.label,catalogOnly:map.catalogOnly,...report,ok:[...report.supply,...report.lines].every(x=>x.ok)};
  }),failed=reports.filter(x=>!x.ok),shown=reports.filter(x=>x.supply.length+x.lines.length),plain=reports.filter(x=>x.ok&&!x.catalogOnly&&!shown.includes(x)),shared=reports.filter(x=>x.ok&&x.catalogOnly);
  const dialog=$('publishDialog'),go=$('publishGo'),single=maps.length===1;
- $('publishTitle').textContent='發布 '+(single?maps[0].label:maps.length+' 張地圖');
+ const own=maps.filter(map=>!map.catalogOnly);$('publishTitle').textContent='發布 '+(!own.length?'共用設定':own.length===1?own[0].label:own.length+' 張地圖');
  $('publishVerdict').className=failed.length?'bad':'good';
  $('publishVerdict').textContent=failed.length?(single?'檢查沒過，不能發布。':failed.length+' 張沒過，這次全部不發布：'+failed.map(x=>x.label).join('、')):'檢查通過，可以發布。';
  $('publishReports').innerHTML=(single&&shown.length?checkListHtml(shown[0]):[...shown].sort((a,b)=>a.ok-b.ok).map(x=>'<details'+(x.ok?'':' open')+'><summary><span>'+esc(x.label)+'</span><span class="'+(x.ok?'good':'bad')+'">'+(x.ok?'通過':'沒過')+'</span></summary>'+checkListHtml(x)+'</details>').join(''))+
-  (plain.length&&!single?'<p class="hint">'+esc(plain.map(x=>x.label).join('、'))+'：通過</p>':'')+(shared.length?'<p class="hint">只更新共用設定：'+esc(shared.map(x=>x.label).join('、'))+'</p>':'')+(note?'<p class="hint warn">'+esc(note)+'</p>':'');
+  (plain.length&&!single?'<p class="hint">'+esc(plain.map(x=>x.label).join('、'))+'：通過</p>':'')+(shared.length?'<p class="hint">共用設定隨 '+esc(shared.map(x=>x.label).join('、'))+' 送出，地圖不變</p>':'')+(note?'<p class="hint warn">'+esc(note)+'</p>':'');
  go.hidden=!!failed.length;$('publishCancel').textContent=failed.length?'回去修改':'取消';
  return new Promise(resolve=>{let confirmed=false;go.onclick=()=>{confirmed=true;dialog.close()};$('publishCancel').onclick=()=>dialog.close();dialog.onclose=()=>resolve(confirmed);dialog.showModal();(failed.length?$('publishCancel'):go).focus()});
 }
@@ -387,8 +387,10 @@ function resolveDishPriceConflicts(){
 // before publishing and again after. Pages keeps old copies for about ten minutes, so the newest
 // version is read from GitHub itself: one counted request for the commit, the files do not count.
 const ONLINE_REPO='EvaLin510/neverfade-level-editor',PUBLISHER_URL='https://neverfade-map-publisher.eva5107911.workers.dev';
-const DRAFT_KEY='neverfade-level-editor-v3';
-let onlineBase=null,publishing=false,gameMonsters=[];
+const EDITOR_VERSION='20270102e';
+// Tabs opened before 20270102e keep autosaving into the old key; they must not overwrite this draft.
+const DRAFT_KEY='neverfade-level-editor-v4',OLD_DRAFT_KEY='neverfade-level-editor-v3',PENDING_KEY='neverfade-publish-pending';
+let onlineBase=null,publishing=false,gameMonsters=[],labAnswer=null;
 const mapLabels=()=>['camp',...defaultWorld.stages.map(stage=>stage.id)];
 const presetKeyOf=label=>label==='camp'?'camp:camp':'stage:'+label;
 const mapName=label=>label==='camp'?'營地':label+' '+(defaultWorld.stages.find(stage=>stage.id===label)?.name||'');
@@ -399,16 +401,21 @@ async function githubApi(path){
  if(r&&[403,429].includes(r.status)){const reset=Number(r.headers?.get?.('x-ratelimit-reset'));throw Error('讀取線上版本的次數用完了，'+(reset?new Date(reset*1000).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false})+' 後':'一小時內')+'再試。')}
  throw Error('讀不到線上版本，請檢查網路後再試。');
 }
-const onlineFile=async(sha,label)=>{const r=await fetch('https://raw.githubusercontent.com/'+ONLINE_REPO+'/'+sha+'/'+mapPath(label)).catch(()=>null);if(!r?.ok)throw Error('讀不到線上的 '+mapName(label)+'，請稍後再試。');return r.json()};
+const rawUrl=(sha,path)=>'https://raw.githubusercontent.com/'+ONLINE_REPO+'/'+sha+'/'+path;
+// Publishing rules can change while a tab stays open; such a tab has to reload before it may publish.
+const newerVersion=minimum=>minimum>EDITOR_VERSION?minimum:'';
+const reloadAs=version=>{saveDraft();location.replace(location.pathname+'?v='+version)};
+const onlineFile=async(sha,label)=>{const r=await fetch(rawUrl(sha,mapPath(label))).catch(()=>null);if(!r?.ok)throw Error('讀不到線上的 '+mapName(label)+'，請稍後再試。');return r.json()};
 const allFiles=async read=>{const labels=mapLabels(),docs=await Promise.all(labels.map(read));return Object.fromEntries(labels.map((label,i)=>[label,docs[i]]))};
 const onlineIo={
  head:async()=>(await githubApi('/git/ref/heads/main')).object.sha,
  docs:sha=>allFiles(label=>onlineFile(sha,label)),
  file:onlineFile,
- log:async()=>(await githubApi('/commits?sha=main&per_page=100')).map(c=>({sha:c.sha,message:c.commit.message,at:c.commit.committer.date})),
- post:document=>postPublishDocument(document,$('publishPassword').value.trim()),
- wait:ms=>new Promise(resolve=>setTimeout(resolve,ms)),
- now:()=>Date.now()
+ shared:async sha=>{const r=await fetch(rawUrl(sha,'published/shared.json')).catch(()=>null);if(r?.status===404)return null;if(!r?.ok)throw Error('讀不到線上的共用設定，請稍後再試。');return r.json()},
+ outdated:async sha=>{const r=await fetch(rawUrl(sha,'data/editor-version.json')).catch(()=>null);return r?.ok?newerVersion((await r.json()).minimum):''},
+ log:async()=>(await githubApi('/commits?sha=main&per_page=100')).map(c=>({sha:c.sha,message:c.commit.message})),
+ post:async(document,last)=>{const answer=await postPublishDocument(document,$('publishPassword').value.trim(),last);if(last)labAnswer=answer.labDeploy||null;return answer},
+ wait:ms=>new Promise(resolve=>setTimeout(resolve,ms))
 };
 function presetFromPublished(label,doc){
  if(label==='camp')return{stage:{id:'camp',name:'營地',width:doc.layout?.width||910,height:410,gridSize:defaultWorld.map.gridSize,background:doc.layout?.background||'',controls:doc.layout?.controls||'',config:null},objects:publishedMapObjects(doc)};
@@ -416,7 +423,7 @@ function presetFromPublished(label,doc){
  return{stage:{id:label,name:defaultWorld.stages.find(stage=>stage.id===label).name,width:defaultWorld.map.width,height:410,gridSize:defaultWorld.map.gridSize,background:doc.layout?.background||'',controls:doc.layout?.controls||'',config:Object.keys(config).length?config:null},objects:publishedMapObjects(doc)};
 }
 // The draft keeps its base without the shared settings every stage repeats.
-const baseOf=online=>({sha:online.sha,shared:online.shared,docs:Object.fromEntries(Object.entries(online.docs).map(([label,doc])=>{if(!doc.stageConfig)return[label,doc];const{customContent:_c,...stageConfig}=doc.stageConfig;return[label,{...doc,stageConfig}]}))});
+const baseOf=online=>({sha:online.sha,shared:online.shared,revision:online.revision||0,docs:Object.fromEntries(Object.entries(online.docs).map(([label,doc])=>{if(!doc.stageConfig)return[label,doc];const{customContent:_c,...stageConfig}=doc.stageConfig;return[label,{...doc,stageConfig}]}))});
 // Export any preset through the normal publish path without touching what is being edited.
 function withPresetExports(run){
  saveCurrentPreset();const original=currentPreset,shown=selected,number=nextId,presets=workingPresets;
@@ -460,6 +467,8 @@ const onlineEditor={
   if(again)toast('剛剛有人發布，已併入，請再確認');
   return confirmPublish(maps,sharedNames.length?'共用設定改動：'+sharedNames.join('、'):'').then(ok=>{if(ok&&!$('publishPassword').value.trim())throw Error('請輸入發布密碼');return ok});
  },
+ // A phone can stop the tab halfway; what was being sent is remembered until all of it is online.
+ sending(labels){if(labels)localStorage.setItem(PENDING_KEY,JSON.stringify(labels));else localStorage.removeItem(PENDING_KEY)},
  progress(i,total,label){$('publishPath').textContent=total?'發布中 '+i+'/'+total+'：'+(label==='camp'?'營地':label):'讀回線上版本確認中…'}
 };
 function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(data()))}catch{$('draftStatus').textContent='⚠ 草稿存不進這台電腦'}}
@@ -478,25 +487,25 @@ async function runPublish(all){
  if(!all)resolvePublishedMapTarget(currentPreset,defaultWorld.stages.map(stage=>stage.id));
  if(!resolveDishPriceConflicts())return;
  publishing=true;const label=all?null:currentPreset.replace(/^(stage|camp):/,''),button=$(all?'publishAllBtn':'publishBtn'),idle=button.textContent;
- $('publishBtn').disabled=$('publishAllBtn').disabled=true;button.textContent='發布中…';$('publishPath').textContent='讀取線上版本中…';
+ $('publishBtn').disabled=$('publishAllBtn').disabled=true;button.textContent='發布中…';$('publishPath').textContent='讀取線上版本中…';labAnswer=null;
  try{
   const done=await publishMaps({io:onlineIo,editor:onlineEditor,label});
   if(!done){$('publishPath').textContent='';return}
   const results=done.results.map(r=>({...r,label:r.label==='camp'?'營地':r.label}));
   if(!results.length){$('publishPath').textContent='沒有改過的地圖';toast('沒有需要發布的地圖');return}
   let labNote='';
-  if(shouldTriggerLabDeploy('all',results))labNote=await deployLab();
+  if(shouldTriggerLabDeploy('all',results))labNote=labAnswer?labDeployMessage(labAnswer):await deployLab();
   const summary=summarizePublishResults(results)+(done.verified?'':'\n已送出，但還沒從線上讀回確認；重新整理後再看一次。')+(labNote?'\n'+labNote:'');
   $('publishPath').textContent=summary;toast(summary.split('\n')[0]);if(results.some(r=>!r.ok))alert(summary);
- }catch(error){$('publishPath').textContent='';throw error}
+ }catch(error){$('publishPath').textContent='';if(error.outdated){alert(error.message);reloadAs(await onlineIo.outdated('main')||Date.now());return}throw error}
  finally{publishing=false;$('publishBtn').disabled=$('publishAllBtn').disabled=false;button.textContent=idle;scheduleDraftSave()}
 }
 async function deployLab(){try{const r=await fetch(PUBLISHER_URL,{method:'POST',headers:{'content-type':'application/json','x-publish-password':$('publishPassword').value.trim()},body:JSON.stringify({action:'deploy-lab'})}),d=await r.json().catch(()=>({}));return labDeployMessage(d.labDeploy||{triggered:false,error:'HTTP '+r.status})}catch{return labDeployMessage({triggered:false,error:'網路錯誤'})}}
-async function postPublishDocument(document,password,attempt=0){
- let response;try{response=await fetch(PUBLISHER_URL,{method:"POST",headers:{"content-type":"application/json","x-publish-password":password},body:JSON.stringify({document})})}catch{throw Error(describePublishFailure(0,null))}
+async function postPublishDocument(document,password,deploy=false,attempt=0){
+ let response;try{response=await fetch(PUBLISHER_URL,{method:"POST",headers:{"content-type":"application/json","x-publish-password":password},body:JSON.stringify(deploy?{document,deployLab:true}:{document})})}catch{throw Error(describePublishFailure(0,null))}
  const data=await response.json().catch(()=>({}));if(response.ok&&data.ok)return data;
  // 409: someone else's publish reached GitHub in the same moment.
- if(attempt<3&&(response.status===409||data.github?.status===409)){await onlineIo.wait(1000*(attempt+1));return postPublishDocument(document,password,attempt+1)}
+ if(attempt<3&&(response.status===409||data.github?.status===409)){await onlineIo.wait(1000*(attempt+1));return postPublishDocument(document,password,deploy,attempt+1)}
  const g=data.github||{},detail=[data.stage&&"階段："+data.stage,data.path&&"路徑："+data.path,g.status&&"GitHub HTTP："+g.status,g.message&&"GitHub 訊息："+g.message,g.acceptedPermissions&&"API 權限要求："+g.acceptedPermissions].filter(Boolean);
  throw Error(describePublishFailure(response.status,data)+(detail.length?"\n"+detail.join("\n"):""));
 }
@@ -578,11 +587,26 @@ host.querySelectorAll('[data-monster-count]').forEach(input=>input.onchange=()=>
 function activatePreset(key){if(!defaultWorld)return;saveCurrentPreset();currentPreset=key;let preset=workingPresets[key];if(!preset){if(key==='camp:camp'){preset={stage:{id:'camp',name:'營地',width:defaultWorld.camp.width||910,height:410,gridSize:defaultWorld.map.gridSize,config:null},objects:defaultWorld.camp.objects};}else{const source=defaultWorld.stages.find(s=>s.id===key.slice(6));if(!source)return;preset={stage:{id:source.id,name:source.name,width:defaultWorld.map.width,height:defaultWorld.map.height,gridSize:defaultWorld.map.gridSize,config:{timeSec:source.timeSec,enemyWaveIntervalSec:source.enemyWaveIntervalSec,nodeRespawnSec:source.nodeRespawnSec,goals:source.goals,reserveGoals:source.reserveGoals||{},nodes:source.nodes,enemies:source.enemies,processingStations:source.processingStations,deliveryBox:source.deliveryBox,deliveryStarThresholds:source.deliveryStarThresholds,starThresholdMode:'auto'}},objects:source.objects};}workingPresets[key]=JSON.parse(JSON.stringify(preset));}const st=preset.stage||{};$('stageId').value=stageIdForPresetKey(key)||st.id||'camp';$('stageName').value=st.name||st.id||'未命名';$('mapW').value=st.width||1200;$('mapH').value=st.height||544;$('gridSize').value=st.gridSize||32;mapBackground=st.background||'';mapControls=st.controls||'';stageMeta=st.config?JSON.parse(JSON.stringify(st.config)):null;contentCatalog=contentCatalog||defaultWorld.gameContent;defaultWorld.gameContent=contentCatalog;migratePresetCatalog(preset,key);ingredients=[...new Set([...gameIngredientNames(),...(Array.isArray(preset.ingredients)?JSON.parse(JSON.stringify(preset.ingredients)):[])])];dishes=Array.isArray(preset.dishes)?JSON.parse(JSON.stringify(preset.dishes)):key==='camp:camp'?[]:createStageMenuFromGoals(stageMeta?.goals,gameDishTemplates(),stageMeta?.reserveGoals);objects=(preset.objects||[]).map(o=>({...o,id:nextId++}));const grounded=normalizeObjectsToLand(objects);objects=grounded.objects;selected=null;preview=false;hasActivePreset=true;saveCurrentPreset();$('previewBtn').textContent='預覽';renderPresetSelector();renderStageMeta();renderIngredientCatalog();renderNodeCatalog();renderMonsterCatalog();render();if(grounded.invalid.length)toast('有 '+grounded.invalid.length+' 個物件找不到土地支撐，請檢查地圖');}
 $('stageId').onchange=()=>{activatePreset(presetKeyForStageId($('stageId').value,(defaultWorld?.stages||[]).map(s=>s.id)))};$('presetSelect').onchange=()=>{if($('presetSelect').value==='__retry'){initializeEditor();return;}activatePreset($('presetSelect').value)};$('copyStageBtn').onclick=copyCurrentStageSettings;$('pasteStageBtn').onclick=pasteStageSettings;updateStageClipboardButtons();
 function readDraft(){
- const saved=localStorage.getItem(DRAFT_KEY);if(!saved)return null;
+ const own=localStorage.getItem(DRAFT_KEY),old=localStorage.getItem(OLD_DRAFT_KEY),seenKey=OLD_DRAFT_KEY+'-seen',mark=old?old.length+':'+old.slice(-400):'';
+ const fresh=old&&localStorage.getItem(seenKey)!==mark;
+ try{if(old)localStorage.setItem(seenKey,mark)}catch{}
+ // An old tab went on editing after this draft was made: only the person knows which one counts.
+ const useOld=fresh&&(own===null||(JSON.parse(old||'{}').base?false:confirm('舊的編輯器分頁還有另一份草稿。\n\n按「確定」改用那一份，按「取消」留用目前這份。')));
+ if(useOld&&own)localStorage.setItem(DRAFT_KEY+'-backup-before-old-tab',own);
+ const saved=useOld?old:own;if(!saved)return null;
  let v=null;try{v=JSON.parse(saved)}catch{}
  if(v?.mapShift20&&v.stage&&Array.isArray(v.objects))return v;
  localStorage.setItem(DRAFT_KEY+'-backup-pre-shift20',saved);localStorage.removeItem(DRAFT_KEY);
  toast('地圖已更新成新版，舊草稿已備份');return null;
+}
+// A publish that was cut short shows what is still only here, and "publish all" sends the rest.
+function pendingNote(){
+ let labels=null;try{labels=JSON.parse(localStorage.getItem(PENDING_KEY))}catch{}
+ if(!Array.isArray(labels))return;
+ const mine=onlineEditor.mine({docs:onlineBase.docs}),left=labels.filter(label=>mine.maps[label]).map(label=>label==='camp'?'營地':label);
+ if(JSON.stringify(sharedChanges(onlineBase.shared,mine.shared))!=='[]')left.push('共用設定');
+ if(!left.length){localStorage.removeItem(PENDING_KEY);return}
+ $('publishPath').textContent='上次發布中斷，還沒送出：'+left.join('、')+'。按「發布全部」接著送。';
 }
 function mergeNote(merged){const parts=[...merged.moved.map(label=>label==='camp'?'營地':label),...(merged.sharedMoved?['共用設定']:[])];if(parts.length)toast('已併入線上更新：'+(parts.length>4?parts.slice(0,3).join('、')+' 等 '+parts.length+' 項':parts.join('、')))}
 async function initializeEditor(){
@@ -604,9 +628,10 @@ async function initializeEditor(){
   // Start from the newest online version, then put this browser's own edits back on top.
   const saved=readDraft();
   let online=null,offline='';
-  try{online=await readOnline(onlineIo)}catch(e){offline=e.message;
+  try{online=await readOnline(onlineIo);const newer=await onlineIo.outdated(online.sha);if(newer&&!location.search.includes(newer)){location.replace(location.pathname+'?v='+newer);return}}catch(e){offline=e.message;
    const docs=await allFiles(label=>fetch(new URL('./'+mapPath(label),import.meta.url),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)),found=Object.fromEntries(Object.entries(docs).filter(([,doc])=>doc));
-   online={sha:'',docs:found,shared:Object.values(found).map(doc=>doc.stageConfig?.customContent).find(Boolean)||null};
+   const file=await fetch(new URL('./published/shared.json',import.meta.url),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+   online={sha:'',docs:found,...resolveShared(file,found)};
   }
   for(const [label,doc] of Object.entries(online.docs))workingPresets[presetKeyOf(label)]=presetFromPublished(label,doc);
   if(online.shared)contentCatalog=defaultWorld.gameContent=catalogFromCustomContent(contentCatalog,online.shared);
@@ -619,7 +644,7 @@ async function initializeEditor(){
    // Without the newest version the draft stays on the base it has; publishing reads again first.
    if(!offline||!onlineBase){const merged=await syncOnto(onlineEditor,online,{mustChoose:true});mergeNote(merged)}
   }else onlineBase=baseOf(online);
-  if(offline)toast(offline);
+  if(offline)toast(offline);else pendingNote();
   if(sel){sel.disabled=false;sel.title='正式關卡與營地配置已載入';}editorReady=true;
  }catch(e){
   console.error('[Neverfade editor] preset initialization failed:',e);
@@ -643,7 +668,7 @@ $('gridToggle').onclick=()=>{grid=!grid;$('gridToggle').setAttribute('aria-press
 $('clearBtn').onclick=()=>{if(confirm('確定清空目前畫布？')){objects=[];selected=null;render()}};
 $('previewBtn').onclick=togglePreview;
 ['mapW','mapH','gridSize','stageName'].forEach(id=>$(id).onchange=()=>{stageSize();if(id==='mapW'||id==='mapH')render()});
-$('saveBtn').onclick=()=>{localStorage.setItem('neverfade-level-editor-v3',JSON.stringify(data()));draftSaved();toast('已儲存')};
+$('saveBtn').onclick=()=>{localStorage.setItem(DRAFT_KEY,JSON.stringify(data()));draftSaved();toast('已儲存')};
 try{localStorage.removeItem('neverfade-publish-password')}catch{}$('publishBtn').onclick=async()=>{try{await runPublish(false)}catch(err){alert('發布失敗：'+err.message)}};$('publishAllBtn').onclick=async()=>{try{await runPublish(true)}catch(err){alert('發布全部失敗：'+err.message)}};
 $('newBtn').onclick=()=>{if(!confirm('建立新關卡草稿？會以第一關地圖作為起始版型。草稿尚未加入遊戲正式關卡清單，不能直接發布。'))return;let n=1;while(workingPresets['draft:custom_'+n])n++;const draftId='custom_'+n;currentPreset='draft:'+draftId;$('stageId').value=draftId;$('stageName').value='新關卡草稿 '+n;$('mapW').value=defaultWorld?.map?.width||1200;$('mapH').value=defaultWorld?.map?.height||544;$('gridSize').value=defaultWorld?.map?.gridSize||32;mapBackground='';mapControls='';stageMeta={timeSec:480,enemyWaveIntervalSec:90,nodeRespawnSec:55,goals:{},nodes:{},enemies:[],processingStations:[]};ingredients=gameIngredientNames();dishes=[];const base=defaultWorld?.stages?.find(stage=>stage.id==='s1_1')||defaultWorld?.stages?.[0];objects=(base?.objects||[]).map(o=>({...o,id:nextId++}));selected=null;preview=false;hasActivePreset=true;saveCurrentPreset();renderPresetSelector();renderStageMeta();$('previewBtn').textContent='預覽';render()};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='d'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();duplicateSelectedObject();return}if((e.key==='Delete'||e.key==='Backspace')&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)&&selected!==null){objects=objects.filter(o=>o.id!==selected);selected=null;render()}});
@@ -667,7 +692,7 @@ document.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();if(e.shiftKey)redo();else undo()}else if(k==='y'){e.preventDefault();redo()}
 });
 updateHistoryButtons();
-try{let saved=localStorage.getItem('neverfade-level-editor-v3');if(saved){let v=JSON.parse(saved);$('stageId').value=v.stage.id||'s1_1';$('stageName').value=v.stage.name;$('mapW').value=v.stage.width;$('mapH').value=v.stage.height;objects=(v.objects||[]).map(o=>({...o,id:nextId++}));ingredients=v.ingredients||ingredients;dishes=(v.menu||dishes).map(d=>({...d,recipe:Array.isArray(d.recipe)?d.recipe:[]}))}}catch(e){}
+try{let saved=(localStorage.getItem(DRAFT_KEY)||localStorage.getItem(OLD_DRAFT_KEY));if(saved){let v=JSON.parse(saved);$('stageId').value=v.stage.id||'s1_1';$('stageName').value=v.stage.name;$('mapW').value=v.stage.width;$('mapH').value=v.stage.height;objects=(v.objects||[]).map(o=>({...o,id:nextId++}));ingredients=v.ingredients||ingredients;dishes=(v.menu||dishes).map(d=>({...d,recipe:Array.isArray(d.recipe)?d.recipe:[]}))}}catch(e){}
 initLayerControls();renderPalette();render();
 document.querySelectorAll('.tabs').forEach(bar=>bar.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)showTab(bar.dataset.side,b.dataset.tab)}));
 $('tagsToggle').onclick=()=>$('tagsToggle').setAttribute('aria-pressed',stage.classList.toggle('all-tags'));
@@ -688,7 +713,7 @@ ws.addEventListener('touchend',()=>{pinch=null;pan=null;});
 })();
 // A browser draft wins over the published maps, so changes published elsewhere stay invisible
 // here and the next publish would undo them. This drops the draft after backing it up.
-$('fetchAllPublishedBtn').onclick=()=>{if(!confirm('把營地、全部關卡和共用設定都換成線上版本？\n\n這台電腦上還沒發布的修改會從畫面上消失（會先備份一份）。'))return;try{const key='neverfade-level-editor-v3',draft=JSON.stringify(data());localStorage.setItem(key+'-backup-before-online',draft);editorReady=false;clearTimeout(draftSaveTimer);localStorage.removeItem(key);location.reload()}catch(e){editorReady=true;alert('無法備份草稿，沒有更動任何內容：'+e.message)}};
+$('fetchAllPublishedBtn').onclick=()=>{if(!confirm('把營地、全部關卡和共用設定都換成線上版本？\n\n這台電腦上還沒發布的修改會從畫面上消失（會先備份一份）。'))return;try{const key=DRAFT_KEY,draft=JSON.stringify(data());localStorage.setItem(key+'-backup-before-online',draft);editorReady=false;clearTimeout(draftSaveTimer);localStorage.setItem(key,'');localStorage.removeItem(PENDING_KEY);location.reload()}catch(e){editorReady=true;alert('無法備份草稿，沒有更動任何內容：'+e.message)}};
 $('fetchPublishedBtn').onclick=async()=>{if(publishing)return;try{const{mapId:label}=resolvePublishedMapTarget(currentPreset,defaultWorld.stages.map(stage=>stage.id));const online=await readOnline(onlineIo);if(!await syncOnto(onlineEditor,online))return;
 const before=historySnapshot(),doc=online.docs[label];objects=publishedMapObjects(doc);nextId=objects.length+1;selected=null;mapBackground=doc.layout?.background||'';mapControls=doc.layout?.controls||'';if(label!=='camp'){const{customContent:_c,deliveryValues:_d,...publishedStageConfig}=doc.stageConfig||{};stageMeta=publishedStageConfig;dishes=createStageMenuFromGoals(stageMeta?.goals,gameDishTemplates(),stageMeta?.reserveGoals)}saveCurrentPreset();renderPresetSelector();renderStageMeta();render();historyCommit(before);toast('已載入線上的 '+mapName(label))}catch(e){toast(e.message)}};
 (function(){const ws=document.querySelector('.workspace');let moved=[];

@@ -36,11 +36,23 @@ Several people edit and publish different stages at the same time (team setup, 2
 
 - On entry, before publishing and after publishing, the newest online version is merged in. What only changed online is taken, what only changed here is kept, shared settings are compared item by item and field by field.
 - The same map, or the same field of a shared item, changed on both sides is never decided silently: a dialog asks **線上** or **我的**. Drafts saved before bases existed are backed up (`…-backup-no-base`) and ask about every difference once.
-- **發布本關** sends this map; **發布全部** sends only maps changed here. Other stages are sent only when a shared setting changed, with their online map untouched.
+- **發布本關** sends this map; **發布全部** sends only maps changed here. No other stage is ever sent, so a publish cannot stop halfway between people's stages. The last map asks for the Lab build in the same request.
+- What was being sent is remembered until all of it is online. Reopening after an interruption lists what is left, and **發布全部** continues with it.
 - The newest version comes from GitHub's API plus raw files of that commit, because Pages serves copies up to ten minutes old. Without a sign-in GitHub allows 60 API requests an hour per network: about three per publish, one per visit. When they run out the editor says when to try again and does not publish.
-- After sending, every commit since the merge is checked. If someone else wrote the same file in between, both versions are merged and sent again, or asked about. The Lab build starts once, after that.
+- After sending, every commit since the merge is checked. If someone else wrote the same file or other shared settings in between, both versions are merged and sent again, or asked about.
 - A dish that any stage still serves cannot be deleted.
 - Remaining gap: this runs in the browser, so two publishes within the same second or two are repaired afterwards, not prevented, and only if the tab stays open. Closing it needs the publishing service to accept the base commit and refuse a file that has changed since; its source is not in this repository.
+
+## One source for shared settings
+
+Shared settings used to live as a copy in all 20 stage files. On 2027-01-02 at 13:52 and 13:58 a tab still running the old editor wrote old copies over them, and one of those publishes stopped after 14 stages. Since then:
+
+- `published/shared.json` (`revision`, `customContent`) is the only source the editor and the game importer trust. The copies in the stage files are kept equal to it for the production importer, which still reads them.
+- The publishing service can only write map files, so a change travels inside one stage file, stamped `layout.sharedRevision` = revision + 1. A newer stamp counts at once; the **Settle shared settings** workflow (`scripts/settle-published.mjs`, GitHub Actions, free for a public repository) then moves it into `shared.json` and every stage file.
+- A publish without a stamp comes from a tab opened before this version. Its shared settings are ignored and repaired. Its map is kept when it is new, and put back when it is one that had already been replaced.
+- `data/editor-version.json` holds the oldest version that may publish. Raise `minimum` when the publishing rules change: older tabs then reload themselves, keeping the draft. Tabs from before `20270102e` do not know this check.
+- Drafts moved to the `neverfade-level-editor-v4` key, so an old tab cannot overwrite a new draft. If an old tab edited afterwards, the editor asks which draft to use.
+- To change shared settings by hand, edit `shared.json` and raise its `revision`; the workflow updates the stages.
 
 ## Processing stations
 

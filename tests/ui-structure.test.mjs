@@ -82,3 +82,9 @@ test("merging with online leaves no undo step that would bring the old version b
   assert.match(adopt, /undoStack\.length=redoStack\.length=0;historyEpoch\+\+/);
   assert.match(html, /if\(epoch===historyEpoch\)historyCommit\(before\)/);
 });
+
+test("the version check can only ask for a version that exists", () => {
+  const { minimum } = JSON.parse(fs.readFileSync(new URL("../data/editor-version.json", import.meta.url), "utf8"));
+  const current = html.match(/const EDITOR_VERSION='(\w+)'/)[1];
+  assert.ok(minimum <= current); assert.ok(html.includes("online-sync.mjs?v=" + current), "EDITOR_VERSION matches ?v=");
+});

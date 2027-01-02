@@ -678,7 +678,8 @@ function contentHash(document) {
   const rename = value => {
     if (Array.isArray(value)) return value.map(rename);
     if (!value || typeof value !== "object") return value;
-    return Object.fromEntries(Object.entries(value).map(([key, child]) => {
+    // The stamp says which shared settings a publish was based on; it is not part of the map.
+    return Object.fromEntries(Object.entries(value).filter(([key]) => key !== "sharedRevision").map(([key, child]) => {
       const serial = (key === "id" || key === "platformId") && /^(.*?)(\d+)$/.exec(String(child));
       if (!serial || !/^(editor_(moving_)?platform_|long_table_|trash_can_)?$/.test(serial[1])) return [key, rename(child)];
       if (!seen.has(child)) seen.set(child, serial[1] + "#" + seen.size);

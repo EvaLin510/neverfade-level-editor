@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mapContentChanged } from "../src/editor-core.mjs";
-import { mergeShared, planPublish, publishMaps, readOnline, syncOnto } from "../src/online-sync.mjs";
+import { mergeShared, planPublish, publishMaps, readOnline, resolveShared, staleMap, syncOnto } from "../src/online-sync.mjs";
+import { settle } from "../scripts/settle-published.mjs";
 
 const clone = value => JSON.parse(JSON.stringify(value));
 const STAGES = ["s1_1", "s1_2", "s3_3"];
@@ -17,19 +18,32 @@ const stage = (label, x, shared = SHARED, goals = {}) => ({ mapId: label, kind: 
 function server() {
   const commits = [];
   const api = {
-    push(changes, message) { commits.unshift({ sha: "c" + commits.length, message, at: new Date(api.time).toISOString(), docs: clone({ ...commits[0]?.docs, ...changes }) }); },
-    time: 1e12, posts: [], beforePost: null,
+    push(changes, message) { commits.unshift({ sha: "c" + commits.length, message, docs: clone({ ...commits[0]?.docs, ...changes }), file: commits[0]?.file }); },
+    posts: [], deploys: 0, beforePost: null,
+    // The repair step that runs after every push.
+    settle() {
+      const newest = label => commits.findIndex((c, i) => JSON.stringify(c.docs[label]) !== JSON.stringify(commits[i + 1]?.docs[label]));
+      const labels = Object.keys(api.docs).sort((a, b) => newest(b) - newest(a));
+      const result = settle({ file: commits[0].file, docs: Object.fromEntries(labels.map(l => [l, api.docs[l]])), versions: label => commits.filter((c, i) => JSON.stringify(c.docs[label]) !== JSON.stringify(commits[i + 1]?.docs[label])).map(c => ({ message: c.message, document: c.docs[label] })) });
+      api.push(result.docs, "Settle shared settings after a publish"); commits[0].file = clone(result.file);
+    },
+    // A change made in the repository itself: shared.json and every stage together.
+    manual(shared, changes = {}) {
+      const docs = Object.fromEntries(STAGES.map(label => { const doc = clone(changes[label] || api.docs[label]); doc.stageConfig.customContent = shared; return [label, doc]; }));
+      api.push(docs, "by hand"); commits[0].file = clone({ schemaVersion: 1, revision: commits[0].file.revision + 1, customContent: shared });
+    },
     get docs() { return commits[0].docs; },
     io() {
       const at = sha => commits.find(c => c.sha === sha).docs;
       return {
         head: async () => commits[0].sha, docs: async sha => clone(at(sha)), file: async (sha, label) => clone(at(sha)[label]),
-        log: async () => commits.map(({ sha, message, at }) => ({ sha, message, at })), wait: async () => {}, now: () => api.time + 1e9,
-        post: async document => { const hook = api.beforePost; if (hook) await hook(document); api.posts.push(document.mapId); api.push({ [document.mapId]: document }, "Publish map: " + document.mapId); }
+        shared: async sha => clone(commits.find(c => c.sha === sha).file), log: async () => commits.map(({ sha, message }) => ({ sha, message })), wait: async () => {},
+        post: async (document, last) => { if (last) api.deploys++; const hook = api.beforePost; if (hook) await hook(document); api.posts.push(document.mapId); api.push({ [document.mapId]: document }, "Publish map: " + document.mapId); }
       };
     }
   };
   api.push({ camp: { mapId: "camp", kind: "camp", layout: { platforms: [] } }, ...Object.fromEntries(STAGES.map((label, i) => [label, stage(label, i)])) }, "start");
+  commits[0].file = { schemaVersion: 1, revision: 1, customContent: clone(SHARED) };
   return api;
 }
 
@@ -51,14 +65,16 @@ function browser(name) {
   return own;
 }
 const all = (conflicts, value) => Object.fromEntries(conflicts.map(c => [c.id, value]));
-const sharedOnline = web => { const versions = STAGES.map(label => web.docs[label].stageConfig.customContent); versions.forEach(v => assert.deepEqual(v, versions[0], "every stage carries the same shared settings")); return versions[0]; };
+const sharedOnline = web => { web.settle(); const versions = STAGES.map(label => web.docs[label].stageConfig.customContent); versions.forEach(v => assert.deepEqual(v, versions[0], "every stage carries the same shared settings")); return versions[0]; };
+// What a tab opened before 20270102e sends: no stamp, its own old shared settings.
+const oldTab = (web, label, document) => web.push({ [label]: document }, "Publish map: " + label);
 const groundX = (web, label) => web.docs[label].layout.platforms[0].x;
 
 test("2027-01-02 05:37: publishing one stage from an old draft leaves newer shared settings alone", async () => {
   const web = server(), io = web.io(), ann = browser();
   await ann.open(io);
   const newer = clone(SHARED); newer.monsters[0].drops = [{ item: "scroll", rate: 1 }];
-  web.push(Object.fromEntries(STAGES.map((label, i) => [label, stage(label, i, newer)])), "someone's new drops");
+  web.manual(newer);
   ann.docs.s3_3.layout.platforms[0].x = 33;
   await ann.publish(io, "s3_3");
   assert.equal(groundX(web, "s3_3"), 33);
@@ -70,9 +86,9 @@ test("2027-01-02 05:37: publishing one stage from an old draft leaves newer shar
 test("2027-01-02 11:46: publish-all from an old draft sends only what was edited", async () => {
   const web = server(), io = web.io(), ann = browser(), before = clone(SHARED);
   before.dishes.pop();
-  web.push(Object.fromEntries(STAGES.map((label, i) => [label, stage(label, i, before)])), "before the new dish");
+  web.manual(before);
   await ann.open(io);
-  web.push({ ...Object.fromEntries(STAGES.map((label, i) => [label, stage(label, i)])), s1_1: stage("s1_1", 99, SHARED, { dish_jam: 3 }) }, "new dish, served in s1_1");
+  web.manual(SHARED, { s1_1: stage("s1_1", 99, SHARED, { dish_jam: 3 }) });
   ann.docs.s1_2.layout.platforms[0].x = 12;
   await ann.publish(io);
   assert.deepEqual(web.posts, ["s1_2"]);
@@ -129,13 +145,13 @@ test("someone publishing while the publish dialog is open is merged before sendi
 test("two publishes crossing each other halfway repair themselves", async () => {
   const web = server(), io = web.io(), ann = browser(), bo = browser();
   await ann.open(io); await bo.open(io);
-  ann.shared.monsters[0].size = 48;                      // goes into every stage
+  ann.shared.monsters[0].size = 48; ann.docs.s1_1.layout.platforms[0].x = 11;
   bo.docs.s3_3.layout.platforms[0].x = 77; bo.shared.dishes[0].deliveryValue = 60;
   let sent = 0;
-  web.beforePost = async () => { if (++sent === 2) { web.beforePost = null; await bo.publish({ ...io, now: () => web.time + 1e9 }, "s3_3"); } };
+  web.beforePost = async () => { if (++sent === 1) { web.beforePost = null; await bo.publish(io, "s3_3"); } };
   const done = await ann.publish(io);
   const shared = sharedOnline(web);
-  assert.equal(groundX(web, "s3_3"), 77, "the other person's map survived being sent over");
+  assert.equal(groundX(web, "s3_3"), 77, "the other person's map survived");
   assert.deepEqual([shared.monsters[0].size, shared.dishes[0].deliveryValue], [48, 60]);
   assert.equal(done.verified, true);
 });
@@ -151,14 +167,84 @@ test("a map overwritten in the gap by another map edit is asked about, not lost"
   assert.equal(groundX(web, "s1_1"), 22);
 });
 
-test("a publish of every stage still running makes the next person wait", async () => {
-  const web = server(), io = { ...web.io(), now: () => web.time + 5000 }, ann = browser();
+test("2027-01-02 13:52: an old tab stopped halfway changes nothing the game or the editor reads", async () => {
+  const web = server(), io = web.io(), stale = clone(SHARED);
+  stale.dishes.pop(); stale.monsters[0].drops = [{ item: "meat", rate: 1 }];
+  oldTab(web, "s1_1", stage("s1_1", 0, stale)); oldTab(web, "s1_2", stage("s1_2", 1, stale));
+  assert.deepEqual((await readOnline(io)).shared, SHARED, "ignored at once, before any repair");
+  assert.deepEqual(sharedOnline(web), SHARED);
+});
+
+test("an old tab's new map is kept, a map it only had lying around is not", () => {
+  const web = server();
+  oldTab(web, "s1_1", stage("s1_1", 50)); web.settle();
+  assert.equal(groundX(web, "s1_1"), 50);
+  oldTab(web, "s1_1", stage("s1_1", 0)); web.settle();
+  assert.equal(groundX(web, "s1_1"), 50, "the version from before 50 does not come back");
+  const at = (x, message, stamp) => ({ message, document: { ...stage("s1_1", x), layout: { ...stage("s1_1", x).layout, ...(stamp ? { sharedRevision: stamp } : {}) } } });
+  assert.equal(staleMap([at(1, "Publish map: s1_1", 3), at(2, "x"), at(1, "x")]), null, "a stamped publish may go back on purpose");
+  assert.equal(staleMap([at(1, "Publish map: s1_1"), at(1, "Restore"), at(2, "x"), at(1, "x")]), null, "so may a restore by hand");
+});
+
+test("a shared change is one publish with the person's own stage, and survives an old tab right after", async () => {
+  const web = server(), io = web.io(), ann = browser();
   await ann.open(io);
-  const newer = clone(SHARED); newer.monsters[0].size = 48;
-  web.push({ s1_1: stage("s1_1", 0, newer) }, "Publish map: s1_1");
-  await assert.rejects(ann.publish(io, "s1_2"), /有人正在發布/);
-  const later = await readOnline({ ...web.io() });
-  assert.equal(later.busy, false); assert.equal(later.shared.monsters[0].size, 48, "a cut-short publish continues from its newest settings");
+  ann.docs.s1_2.layout.platforms[0].x = 12; ann.shared.monsters[0].size = 48;
+  await ann.publish(io, "s1_2");
+  assert.deepEqual([web.posts, web.deploys], [["s1_2"], 1]);
+  assert.equal((await readOnline(io)).shared.monsters[0].size, 48, "counts before the repair step ran");
+  web.settle();
+  for (const label of STAGES) oldTab(web, label, stage(label, STAGES.indexOf(label)));
+  assert.equal(sharedOnline(web).monsters[0].size, 48); assert.equal(groundX(web, "s1_2"), 12);
+});
+
+test("shared settings changed with no stage of one's own travel in one stage file", async () => {
+  const web = server(), io = web.io(), ann = browser();
+  await ann.open(io);
+  ann.shared.monsters[0].size = 48;
+  await ann.publish(io, "camp");
+  assert.deepEqual(web.posts, ["camp", "s1_1"]); assert.equal(groundX(web, "s1_1"), 0);
+  assert.equal(sharedOnline(web).monsters[0].size, 48);
+});
+
+test("the same shared field changed at the same moment in two different stages is asked about", async () => {
+  for (const answer of ["mine", "online"]) {
+    const web = server(), io = web.io(), ann = browser(), bo = browser();
+    await ann.open(io); await bo.open(io);
+    ann.shared.monsters[0].size = 48; bo.shared.monsters[0].size = 64;
+    web.beforePost = async () => { web.beforePost = null; await bo.publish(io, "s1_2"); };
+    ann.answer = conflicts => all(conflicts, answer);
+    await ann.publish(io, "s1_1");
+    assert.deepEqual(ann.asked, [["monsters:mob_1elite"]]);
+    assert.equal(sharedOnline(web).monsters[0].size, answer === "mine" ? 48 : 64);
+  }
+});
+
+test("an interrupted publish of several maps keeps the rest for next time", async () => {
+  const web = server(), io = web.io(), ann = browser();
+  let pending = null; ann.editor.sending = labels => { pending = labels; };
+  await ann.open(io);
+  for (const label of STAGES) ann.docs[label].layout.platforms[0].x += 40;
+  web.beforePost = document => document.mapId === "s1_2" ? new Promise(() => {}) : null; // the phone stops the tab here
+  ann.publish(io); await new Promise(resolve => setTimeout(resolve, 20));
+  assert.deepEqual([web.posts, pending], [["s1_1"], STAGES]);
+  web.beforePost = null; await ann.open(io);
+  assert.deepEqual(Object.keys(ann.editor.mine({ docs: ann.base.docs }).maps), ["s1_2", "s3_3"]);
+  web.posts.length = 0; await ann.publish(io);
+  assert.deepEqual([web.posts, pending], [["s1_2", "s3_3"], null]);
+});
+
+test("a tab older than the publishing rules cannot publish", async () => {
+  const web = server(), io = { ...web.io(), outdated: async () => "20990101" }, ann = browser();
+  await ann.open(io); ann.docs.s1_1.layout.platforms[0].x = 11;
+  await assert.rejects(ann.publish(io, "s1_1"), /重新整理/); assert.deepEqual(web.posts, []);
+});
+
+test("two equal stamps are merged, the later one wins where they disagree", () => {
+  const a = clone(SHARED), b = clone(SHARED); a.monsters[0].size = 48; a.monsters[1].size = 50; b.monsters[1].size = 64;
+  const doc = (label, shared) => ({ ...stage(label, 0, shared), layout: { sharedRevision: 2 } });
+  const { shared, revision } = resolveShared({ revision: 1, customContent: SHARED }, { s1_2: doc("s1_2", a), s1_1: doc("s1_1", b) });
+  assert.deepEqual([revision, shared.monsters[0].size, shared.monsters[1].size], [2, 48, 64]);
 });
 
 test("a draft from before bases existed asks about every difference and sends nothing by itself", async () => {
@@ -203,15 +289,14 @@ test("a failed stage stays in the draft and goes out next time", async () => {
   assert.deepEqual(web.posts, ["s1_2"]); assert.equal(groundX(web, "s1_2"), 12);
 });
 
-test("a shared change keeps prices in step and drops menu entries for dishes that are gone", () => {
+test("the repair step keeps prices in step and drops menu entries for dishes that are gone", () => {
   const shared = { ...clone(SHARED), dishes: [{ id: "roast_pork", name: "烤豬", deliveryValue: 65 }] };
   const doc = stage("s1_1", 0, SHARED, { roast_pork: 2, dish_gone: 3, herb: 4 });
   doc.stageConfig.deliveryValues = { roast_pork: 50, dish_gone: 70 }; doc.stageConfig.reserveGoals = { dish_gone: 1 };
-  const [item] = planPublish({ online: { docs: { s1_1: doc } }, mine: { maps: {}, shared }, scope: new Set() });
-  assert.equal(item.catalogOnly, true);
-  assert.deepEqual(item.document.stageConfig.goals, { roast_pork: 2, herb: 4 });
-  assert.deepEqual(item.document.stageConfig.deliveryValues, { roast_pork: 65 });
-  assert.deepEqual(item.document.stageConfig.reserveGoals, {});
+  const { stageConfig } = settle({ file: { revision: 1, customContent: shared }, docs: { s1_1: doc }, versions: () => [{ message: "x", document: doc }] }).docs.s1_1;
+  assert.deepEqual([stageConfig.goals, stageConfig.deliveryValues, stageConfig.reserveGoals], [{ roast_pork: 2, herb: 4 }, { roast_pork: 65 }, {}]);
+  const [item] = planPublish({ online: { docs: { s1_1: doc }, shared: SHARED, revision: 4 }, mine: { maps: {}, shared }, scope: new Set() });
+  assert.deepEqual([item.label, item.catalogOnly, item.document.layout.sharedRevision], ["s1_1", true, 5]);
 });
 
 test("field merge: both sides' different fields survive, order follows online", () => {

@@ -1,0 +1,42 @@
+name: Settle shared settings
+
+# Each publish is a push; one run may cover several. See scripts/settle-published.mjs.
+on:
+  push:
+    branches: [main]
+    paths: ["published/camp.json", "published/stages/**", "published/shared.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: settle-published
+  cancel-in-progress: false
+
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Settle and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node scripts/settle-published.mjs
+            git diff --quiet -- published && exit 0
+            git commit -qam "Settle shared settings after a publish"
+            git push -q origin HEAD:main && exit 0
+            sleep $((attempt * 2))
+          done
+          exit 1

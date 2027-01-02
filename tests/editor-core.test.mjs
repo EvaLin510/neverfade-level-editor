@@ -632,8 +632,8 @@ test("publish triggers Lab deploy exactly once: single publish, or publish-all w
   assert.equal(shouldTriggerLabDeploy("all", [{ ok: false }]), false);
   assert.equal(shouldTriggerLabDeploy("all", []), false);
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.ok(!html.includes("deployLab:true"), "no Lab build before the published result was read back");
-  assert.equal(html.split("action:'deploy-lab'").length, 2, "one Lab build after every publish");
+  assert.match(html, /JSON\.stringify\(deploy\?\{document,deployLab:true\}:\{document\}\)/, "the last map asks for the Lab build in the same request, so a stopped tab cannot skip it");
+  assert.equal(html.split("action:'deploy-lab'").length, 2, "asked for separately only when that last map failed");
   assert.ok(!html.includes("neverfade.eva5107911.workers.dev"), "editor must not auto-deploy production");
 });
 test("lab deploy message tells user Lab is deploying with link, or warns on failure", () => {
