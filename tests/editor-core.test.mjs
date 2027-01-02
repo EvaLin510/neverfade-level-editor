@@ -407,8 +407,7 @@ test("published resource spawn spots retain the selected resource mode",()=>{
 test("monster activity range inspector supports specific, random, and disabled monster modes",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
  assert.match(html,/id="objRangeMonsterType"/);
- assert.match(html,/id="objRangeMonsterType"><option value="__random__"[^>]*>隨機</);
- assert.match(html,/<option value="__disabled__" '\+\(o\.monsterTypeId[^>]*>關閉</);
+ assert.match(html,/rangeMonsterChoices\(defaultWorld\.gameContent\.monsters\|\|\[\],stageMeta\?\.enemies\|\|\[\],o\.monsterTypeId\)/);
  assert.match(html,/o\.monsterTypeId=\$\('objRangeMonsterType'\)\.value/);
  assert.match(html,/publishedMapObjects\(doc\)/);
 });

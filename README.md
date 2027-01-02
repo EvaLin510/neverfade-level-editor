@@ -86,7 +86,7 @@ Pictures live beside the maps in `published/backgrounds/`: one PNG per entry of 
 Use the layer controls above the canvas to independently show or hide five object groups:
 
 - **採集點**: resource gathering points.
-- **怪物**: monster spawn markers and monster patrol / activity ranges.
+- **怪物**: monster spawn markers and monster patrol / activity ranges. A range's 種類 menu lists only 隨機, 關閉 and the monsters switched on in this stage (user decision, 2027-01-02). Switching a monster off returns its ranges to 隨機; a stage saved earlier with such a range shows it as 未開啟 and is not changed until someone picks another choice.
 - **土地**: fixed platforms, moving platforms, and ladders.
 - **設施**: processing stations, delivery points, long tables, trash cans, bonfires, tents, and mirrors / stage entrances.
 - **玩家出生點**: player spawn markers.

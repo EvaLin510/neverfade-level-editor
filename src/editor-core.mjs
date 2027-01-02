@@ -762,6 +762,33 @@ export function exportEnemyRanges(objects=[], platformIdFor=(o=>String(o.id))) {
   });
 }
 
+// An activity range may only name a monster this stage has switched on: the
+// game spawns nothing in a range whose monster is off.
+export function stageMonsterIds(enemies=[]) {
+  return new Set((enemies||[]).filter(e=>Number(e?.count)>0).map(e=>String(e.id)));
+}
+
+// Choices for a range's 種類 select. A range saved earlier with a monster that
+// is now off keeps showing it, marked and not selectable, so opening an old
+// stage never changes its data on its own.
+export function rangeMonsterChoices(monsters=[], enemies=[], current="__random__") {
+  const on=stageMonsterIds(enemies),value=String(current||"__random__");
+  const choices=[{value:"__random__",label:"隨機"},{value:"__disabled__",label:"關閉"},
+    ...(monsters||[]).filter(m=>on.has(String(m.id))).map(m=>({value:String(m.id),label:monsterDisplayName(m,monsters)}))];
+  if(!choices.some(c=>c.value===value)){
+    const known=(monsters||[]).find(m=>String(m.id)===value);
+    choices.push({value,label:(known?monsterDisplayName(known,monsters):value)+"（未開啟）",unavailable:true});
+  }
+  return choices.map(c=>({...c,selected:c.value===value}));
+}
+
+// Switching a monster off hands its ranges back to 隨機. Returns how many changed.
+export function releaseMonsterRanges(objects=[], monsterId="") {
+  const ranges=(objects||[]).filter(o=>o.type==="monsterRange"&&o.monsterTypeId===monsterId);
+  for(const range of ranges)range.monsterTypeId="__random__";
+  return ranges.length;
+}
+
 export function publishedRangeObject(range={}) {
   const surfaceY=Number(range.y);
   return {type:"monsterRange",x:range.minX,
