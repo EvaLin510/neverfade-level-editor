@@ -4,7 +4,7 @@
 //   - what only I changed,
 //   - what only changed online,
 //   - and asks when both changed the same thing.
-import { mapContentChanged, sameDocument, stableStringify, withGlobalCatalog } from "./editor-core.mjs?v=20270102k";
+import { mapContentChanged, sameDocument, stableStringify, withGlobalCatalog } from "./editor-core.mjs?v=20270102l";
 
 const SHARED_LISTS = { ingredients: "原料", nodeTypes: "採集點", monsters: "怪物", dishes: "菜色", backgrounds: "背景" };
 const FIELD_NAMES = { name: "名稱", drops: "掉落", size: "大小", color: "顏色", deliveryValue: "售價", recipe: "配方", weight: "重量", smoke: "冒煙", outputs: "產出", hp: "生命", atk: "攻擊", def: "防禦", speed: "速度", exp: "經驗", music: "音樂", controls: "操作鈕" };

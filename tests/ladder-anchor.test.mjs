@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { normalizeObjectsToLand, anchorLadders } from "../src/editor-core.mjs";
+import { normalizeObjectsToLand, anchorLadders, LADDER_WIDTH, exportLadders, publishedMapObjects } from "../src/editor-core.mjs";
 
 const scene = () => ([
   { id: "ground", type: "platform", label: "主地面", x: 0, y: 360, w: 1200, h: 50 },
@@ -85,4 +85,15 @@ test("within one drag, height cap restores shortening caused by guide snap", () 
   assert.equal(end.y, 210);
   assert.equal(end.h, 97, "same drag restores up to the drag-start height, never beyond");
   assert.equal(end.y + end.h, 307, "hangs above the ground");
+});
+
+test("ladder width is locked at 28 everywhere (user 2027-01-02)", () => {
+  assert.equal(LADDER_WIDTH, 28);
+  const exported = exportLadders([{ id: 1, type: "ladder", x: 100, y: 240, w: 64, h: 120 }]);
+  assert.equal(exported[0].w, 28, "publish export forces 28");
+  const loaded = publishedMapObjects({ layout: { ladders: [{ id: "9", x: 100, y: 240, w: 32, h: 120 }] } });
+  assert.equal(loaded.find(o => o.type === "ladder").w, 28, "loading a published map normalizes to 28");
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(html, /\['ladder','🪜','梯子',28,128\]/, "new ladders are created 28 wide");
+  assert.match(html, /梯子寬度鎖定 28/, "inspector width field is disabled for ladders");
 });

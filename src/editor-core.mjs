@@ -155,6 +155,43 @@ export function isLandObject(object) {
 // so the next publish exports 360. Height stays as authored.
 export const GROUND_LOCKED_Y = 360;
 
+// Ladder width lock (user decision 2027-01-02): every ladder is 28 wide.
+// The inspector width field is disabled, new ladders are created at 28,
+// loading a published map normalizes to 28 and publish exports 28, so a
+// wider ladder can never round-trip back in.
+export const LADDER_WIDTH = 28;
+
+// Facility placement zones (user decision 2027-01-02): on a phone in
+// landscape the left dpad and right action pad cover the lower corners of
+// the 1200x410 view (camera clamped at the map edges), so processing
+// stations and long tables may not sit there. A processing station also
+// may not stand on a surface higher than 4x jump height above the ground
+// (360 - 4*60 = 120), or its materials/amounts leave the top of the view.
+// The delivery box only avoids the interact button itself, not the whole
+// right pad. Dragging shows these as translucent grey zones and a drop
+// inside one is rejected.
+export function facilityForbiddenZones(type, stageWidth = 1200) {
+  const width = Math.max(1, Number(stageWidth) || 1200);
+  if (type === "delivery") return [{ x: width - 118, y: 284, w: 97, h: 97, label: "互動鈕" }];
+  if (type !== "processing" && type !== "longtable") return [];
+  const zones = [
+    { x: 0, y: 200, w: 185, h: 210, label: "手機左操作區" },
+    { x: width - 185, y: 200, w: 185, h: 210, label: "手機右操作區" },
+  ];
+  if (type === "processing") zones.push({ x: 0, y: 0, w: width, h: 72, label: "太高：加工材料會超出畫面" });
+  return zones;
+}
+
+export function facilityPlacementForbidden(object, stageWidth = 1200) {
+  if (!object) return null;
+  const x = Number(object.x) || 0, y = Number(object.y) || 0;
+  const w = Math.max(1, Number(object.w) || 1), h = Math.max(1, Number(object.h) || 1);
+  for (const zone of facilityForbiddenZones(object.type, stageWidth)) {
+    if (x < zone.x + zone.w && x + w > zone.x && y < zone.y + zone.h && y + h > zone.y) return zone;
+  }
+  return null;
+}
+
 export function isGroundObject(object) {
   return object?.type === "platform" && (
     object.id === "ground" || object.publishedId === "ground" ||
@@ -711,7 +748,7 @@ export function exportLadders(objects=[], fallbackBottomY=360) {
   return (objects||[]).filter(o=>o.type==="ladder").map(o=>{
     const below=plats.filter(pl=>o.x+o.w>pl.x&&o.x<pl.x+pl.w&&Number(pl.y)>Number(o.y)+1).map(pl=>Number(pl.y));
     const limit=below.length?Math.min(...below):Number(fallbackBottomY);
-    return {id:String(o.id),x:Math.round(o.x),y:Math.round(o.y),w:Math.round(o.w),
+    return {id:String(o.id),x:Math.round(o.x),y:Math.round(o.y),w:LADDER_WIDTH,
       h:Math.min(Math.round(o.h),Math.max(8,Math.round(limit)-Math.round(o.y)))};
   });
 }
@@ -821,7 +858,7 @@ export function publishedMapObjects(doc) {
     endX: mp.endX ?? mp.x, endY: mp.endY ?? mp.y, speed: mp.speed ?? 80, dwell: mp.dwell ?? 1,
     moveMode: mp.moveMode || 'pingpong', label: mp.label || '移動地面',
     ...(mp.id ? { publishedId: String(mp.id) } : {}) }));
-  (L.ladders || []).forEach(la => add({ type: 'ladder', x: la.x, y: la.y, w: la.w, h: la.h, label: '梯子' }));
+  (L.ladders || []).forEach(la => add({ type: 'ladder', x: la.x, y: la.y, w: LADDER_WIDTH, h: la.h, label: '梯子' }));
   (L.nodeSpots || []).forEach(n => add({ type: 'resource', x: n.x - 24, y: n.y - 24, w: 48, h: 48, label: '資源點', nodeTypeId: n.resourceTypeId || '__random__' }));
   (L.enemyRanges || []).forEach(r => add(publishedRangeObject(r)));
   (L.props || []).forEach(pr => {
@@ -831,7 +868,7 @@ export function publishedMapObjects(doc) {
   (doc?.processingStations || L.processingStations || []).forEach(st => add({ type: 'processing', x: st.x - 32, y: st.y - 48, w: 64, h: 48, label: '加工台', ...(Number(st.minPartySize) === 4 ? { fourPlayerOnly: true } : {}) }));
   if (L.deliveryBox) add({ type: 'delivery', x: L.deliveryBox.x - 32, y: L.deliveryBox.y - 48, w: 64, h: 48, label: '交付台' });
   if (L.playerSpawn) add({ type: 'spawn', x: L.playerSpawn.x - 16, y: L.playerSpawn.y - 32, w: 32, h: 32, label: '玩家出生點' });
-  (L.objects || []).forEach(o => add({ ...o }));
+  (L.objects || []).forEach(o => add(o.type === 'ladder' ? { ...o, w: LADDER_WIDTH } : { ...o }));
   return doc?.stageConfig ? settleMonsterRanges(objs, doc.stageConfig.enemies) : objs;
 }
 

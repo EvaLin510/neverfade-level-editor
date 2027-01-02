@@ -1,6 +1,6 @@
 // Pre-publish stage check. One report feeds both the side panel and the publish
 // dialog, and a stage that fails any line cannot be published.
-import { enemyCountForParty } from "./editor-core.mjs?v=20270102k";
+import { enemyCountForParty } from "./editor-core.mjs?v=20270102l";
 
 // Must match the game (docs/spec.md section 10, balance config.partyScaling).
 const PARTY_RESPAWN = { 2: 1, 3: 0.6667, 4: 0.5 };
