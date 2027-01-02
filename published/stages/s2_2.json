@@ -14,77 +14,77 @@
         "h": 50
       },
       {
-        "id": "editor_platform_889",
+        "id": "editor_platform_3806",
         "x": 498,
         "y": 300,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_890",
+        "id": "editor_platform_3807",
         "x": 96,
         "y": 300,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_891",
+        "id": "editor_platform_3808",
         "x": 844,
         "y": 300,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_892",
+        "id": "editor_platform_3809",
         "x": 1025,
         "y": 270,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_893",
+        "id": "editor_platform_3810",
         "x": 307,
         "y": 240,
         "w": 191,
         "h": 14
       },
       {
-        "id": "editor_platform_894",
+        "id": "editor_platform_3811",
         "x": 657,
         "y": 240,
         "w": 100,
         "h": 14
       },
       {
-        "id": "editor_platform_895",
+        "id": "editor_platform_3812",
         "x": 814,
         "y": 180,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_896",
+        "id": "editor_platform_3813",
         "x": 125,
         "y": 180,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_897",
+        "id": "editor_platform_3814",
         "x": 493,
         "y": 180,
         "w": 80,
         "h": 24
       },
       {
-        "id": "editor_platform_898",
+        "id": "editor_platform_3815",
         "x": 1009,
         "y": 120,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_899",
+        "id": "editor_platform_3816",
         "x": 714,
         "y": 90,
         "w": 101,
@@ -175,9 +175,9 @@
     ],
     "props": [
       {
-        "id": "long_table_926",
+        "id": "long_table_3846",
         "type": "table",
-        "x": 782,
+        "x": 829,
         "y": 360,
         "width": 108,
         "slots": 4,
@@ -185,66 +185,66 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_927",
+        "id": "trash_can_3847",
         "type": "trash",
-        "x": 1143,
+        "x": 1152,
         "y": 360,
         "interactionRadius": 36
       }
     ],
     "enemyRanges": [
       {
-        "minX": 76,
-        "maxX": 236,
+        "minX": 4,
+        "maxX": 164,
         "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 574,
-        "maxX": 794,
+        "minX": 616,
+        "maxX": 766,
         "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 360,
-        "maxX": 500,
+        "minX": 422,
+        "maxX": 562,
         "y": 360,
         "platformId": "ground",
         "monsterTypeId": "mob_1elite"
       },
       {
-        "minX": 860,
-        "maxX": 1200,
+        "minX": 959,
+        "maxX": 1109,
         "y": 360,
         "platformId": "ground",
-        "monsterTypeId": "mob_1elite"
+        "monsterTypeId": "mob_1a"
       },
       {
         "minX": 614,
         "maxX": 754,
         "y": 240,
-        "platformId": "editor_platform_894",
+        "platformId": "editor_platform_3811",
         "monsterTypeId": "mob_1elite"
       },
       {
         "minX": 842,
         "maxX": 997,
         "y": 300,
-        "platformId": "editor_platform_891",
+        "platformId": "editor_platform_3808",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 869,
         "maxX": 973,
         "y": 180,
-        "platformId": "editor_platform_895",
+        "platformId": "editor_platform_3812",
         "monsterTypeId": "mob_1elite"
       },
       {
-        "minX": 237,
-        "maxX": 376,
+        "minX": 197,
+        "maxX": 336,
         "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
@@ -253,50 +253,50 @@
         "minX": 98,
         "maxX": 258,
         "y": 300,
-        "platformId": "editor_platform_890",
+        "platformId": "editor_platform_3807",
         "monsterTypeId": "mob_1elite"
       },
       {
-        "minX": 306,
-        "maxX": 498,
+        "minX": 302,
+        "maxX": 494,
         "y": 240,
-        "platformId": "editor_platform_893",
+        "platformId": "editor_platform_3810",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 493,
         "maxX": 629,
         "y": 300,
-        "platformId": "editor_platform_889",
+        "platformId": "editor_platform_3806",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 1021,
         "maxX": 1181,
         "y": 270,
-        "platformId": "editor_platform_892",
+        "platformId": "editor_platform_3809",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 132,
         "maxX": 236,
         "y": 180,
-        "platformId": "editor_platform_896",
+        "platformId": "editor_platform_3813",
         "monsterTypeId": "mob_1elite"
       },
       {
-        "minX": 1036,
-        "maxX": 1140,
+        "minX": 1032,
+        "maxX": 1136,
         "y": 120,
-        "platformId": "editor_platform_898",
+        "platformId": "editor_platform_3815",
         "monsterTypeId": "mob_1elite"
       },
       {
         "minX": 713,
         "maxX": 817,
         "y": 90,
-        "platformId": "editor_platform_899",
-        "monsterTypeId": "mob_1elite"
+        "platformId": "editor_platform_3816",
+        "monsterTypeId": "__random__"
       }
     ],
     "ladders": [],
@@ -306,15 +306,15 @@
       "interactionRadius": 58
     },
     "playerSpawn": {
-      "x": 537,
+      "x": 589,
       "y": 360
     },
-    "sharedRevision": 2
+    "sharedRevision": 5
   },
   "processingStations": [
     {
       "id": "station_1",
-      "x": 442,
+      "x": 390,
       "y": 360,
       "interactionRadius": 58
     },
@@ -368,7 +368,7 @@
     "processingStations": [
       {
         "id": "station_1",
-        "x": 442,
+        "x": 390,
         "y": 360,
         "interactionRadius": 58
       },
