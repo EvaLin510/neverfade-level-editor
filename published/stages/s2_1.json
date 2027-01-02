@@ -4,6 +4,7 @@
   "mapId": "s2_1",
   "kind": "stage",
   "layout": {
+    "background": "pyramid",
     "platforms": [
       {
         "id": "ground",
@@ -13,84 +14,77 @@
         "h": 50
       },
       {
-        "id": "editor_platform_346",
+        "id": "editor_platform_6983",
+        "x": 468,
+        "y": 354,
+        "w": 160,
+        "h": 24
+      },
+      {
+        "id": "editor_platform_6974",
         "x": 1032,
         "y": 328,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_347",
+        "id": "editor_platform_6975",
         "x": 496,
         "y": 270,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_348",
+        "id": "editor_platform_6976",
         "x": 89,
         "y": 270,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_392",
+        "id": "editor_platform_6977",
         "x": 1040,
         "y": 270,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_349",
-        "x": 825,
+        "id": "editor_platform_6978",
+        "x": 788,
         "y": 268,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_393",
+        "id": "editor_platform_6979",
         "x": 1015,
         "y": 210,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_350",
-        "x": 1047,
-        "y": 208,
-        "w": 101,
-        "h": 14
-      },
-      {
-        "id": "editor_platform_351",
+        "id": "editor_platform_6980",
         "x": 327,
         "y": 150,
         "w": 191,
         "h": 14
       },
       {
-        "id": "editor_platform_391",
+        "id": "editor_platform_6981",
         "x": 870,
         "y": 150,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_386",
+        "id": "editor_platform_6982",
         "x": 106,
         "y": 90,
         "w": 160,
         "h": 24
       },
       {
-        "id": "editor_platform_395",
-        "x": 585,
-        "y": 90,
-        "w": 160,
-        "h": 24
-      },
-      {
-        "id": "editor_platform_390",
+        "id": "editor_platform_6984",
         "x": 1040,
         "y": 60,
         "w": 160,
@@ -117,11 +111,24 @@
         "y": 210,
         "w": 60,
         "h": 24,
-        "endX": 732,
-        "endY": 90,
+        "endX": 791,
+        "endY": 150,
         "speed": 80,
         "dwell": 1,
         "moveMode": "pingpong",
+        "label": "移動地面"
+      },
+      {
+        "id": "editor_moving_platform_7024",
+        "x": 566,
+        "y": 120,
+        "w": 128,
+        "h": 24,
+        "endX": 508,
+        "endY": 60,
+        "speed": 80,
+        "dwell": 2,
+        "moveMode": "loop",
         "label": "移動地面"
       }
     ],
@@ -130,11 +137,6 @@
         "x": 210,
         "y": 246,
         "resourceTypeId": "berry"
-      },
-      {
-        "x": 319,
-        "y": 336,
-        "resourceTypeId": "__random__"
       },
       {
         "x": 464,
@@ -147,7 +149,7 @@
         "resourceTypeId": "berry"
       },
       {
-        "x": 857,
+        "x": 820,
         "y": 244,
         "resourceTypeId": "berry"
       },
@@ -164,7 +166,7 @@
       {
         "x": 898,
         "y": 126,
-        "resourceTypeId": "__random__"
+        "resourceTypeId": "berry"
       },
       {
         "x": 134,
@@ -190,11 +192,16 @@
         "x": 631,
         "y": 246,
         "resourceTypeId": "__random__"
+      },
+      {
+        "x": 1110,
+        "y": 186,
+        "resourceTypeId": "herb"
       }
     ],
     "props": [
       {
-        "id": "long_table_380",
+        "id": "long_table_7017",
         "type": "table",
         "x": 700,
         "y": 360,
@@ -204,7 +211,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_381",
+        "id": "trash_can_7018",
         "type": "trash",
         "x": 963,
         "y": 360,
@@ -227,8 +234,8 @@
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 360,
-        "maxX": 500,
+        "minX": 494,
+        "maxX": 634,
         "y": 360,
         "platformId": "ground",
         "monsterTypeId": "__random__"
@@ -244,207 +251,192 @@
         "minX": 494,
         "maxX": 634,
         "y": 270,
-        "platformId": "editor_platform_347",
+        "platformId": "editor_platform_6975",
         "monsterTypeId": "__random__"
       },
       {
-        "minX": 823,
-        "maxX": 978,
+        "minX": 786,
+        "maxX": 941,
         "y": 268,
-        "platformId": "editor_platform_349",
+        "platformId": "editor_platform_6978",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 925,
         "maxX": 1029,
         "y": 150,
-        "platformId": "editor_platform_391",
-        "monsterTypeId": "__random__"
-      },
-      {
-        "minX": 237,
-        "maxX": 376,
-        "y": 360,
-        "platformId": "ground",
+        "platformId": "editor_platform_6981",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 91,
         "maxX": 251,
         "y": 270,
-        "platformId": "editor_platform_348",
+        "platformId": "editor_platform_6976",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 326,
         "maxX": 518,
         "y": 150,
-        "platformId": "editor_platform_351",
-        "monsterTypeId": "__random__"
-      },
-      {
-        "minX": 500,
-        "maxX": 636,
-        "y": 360,
-        "platformId": "ground",
+        "platformId": "editor_platform_6980",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 1091,
         "maxX": 1251,
         "y": 270,
-        "platformId": "editor_platform_392",
+        "platformId": "editor_platform_6977",
         "monsterTypeId": "__random__"
       },
       {
         "minX": 107,
         "maxX": 267,
         "y": 90,
-        "platformId": "editor_platform_386",
-        "monsterTypeId": "mob_1elite"
+        "platformId": "editor_platform_6982",
+        "monsterTypeId": "__random__"
       }
     ],
     "ladders": [
       {
-        "id": "354",
+        "id": "6987",
         "x": 98,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "355",
+        "id": "6988",
         "x": 822,
-        "y": 268,
+        "y": 360,
         "w": 28,
-        "h": 92
+        "h": 8
       },
       {
-        "id": "356",
+        "id": "6989",
         "x": 611,
         "y": 270,
         "w": 28,
-        "h": 90
+        "h": 84
       },
       {
-        "id": "357",
+        "id": "6990",
         "x": 1035,
         "y": 328,
         "w": 28,
         "h": 32
       },
       {
-        "id": "387",
+        "id": "6991",
         "x": 148,
         "y": 90,
-        "w": 32,
+        "w": 28,
         "h": 128
       },
       {
-        "id": "388",
+        "id": "6992",
         "x": 378,
         "y": 360,
-        "w": 32,
+        "w": 28,
         "h": 8
       },
       {
-        "id": "394",
+        "id": "6993",
         "x": 434,
         "y": 150,
-        "w": 32,
+        "w": 28,
         "h": 128
+      },
+      {
+        "id": "7023",
+        "x": 892,
+        "y": 268,
+        "w": 28,
+        "h": 92
       }
     ],
     "deliveryBox": {
-      "x": 667,
-      "y": 90,
+      "x": 550,
+      "y": 354,
       "interactionRadius": 58
     },
     "playerSpawn": {
       "x": 1060,
       "y": 60
-    }
+    },
+    "sharedRevision": 5
   },
   "processingStations": [
     {
       "id": "station_1",
-      "x": 467,
+      "x": 364,
       "y": 360,
-      "interactionRadius": 58
+      "interactionRadius": 58,
+      "minPartySize": 4
     },
     {
       "id": "station_2",
-      "x": 922,
+      "x": 912,
       "y": 268,
       "interactionRadius": 58
-    },
-    {
-      "id": "station_3",
-      "x": 972,
-      "y": 150,
-      "interactionRadius": 58,
-      "minPartySize": 4
     }
   ],
   "stageConfig": {
     "timeSec": 420,
-    "enemyWaveIntervalSec": 80,
+    "enemyWaveIntervalSec": 95,
     "nodeRespawnSec": 50,
     "goals": {
-      "stewed_chicken": 5,
-      "roast_pork": 1,
-      "roast_beef": 2
+      "stewed_chicken": 4,
+      "roast_pork": 2,
+      "roast_beef": 2,
+      "dish_mye68tux": 1
     },
     "reserveGoals": {
       "stewed_chicken": 1,
       "roast_pork": 1,
-      "roast_beef": 1
+      "roast_beef": 1,
+      "dish_mye68tux": 1
     },
     "nodes": {
       "berry": 3,
-      "herb": 2,
+      "herb": 0,
       "ore": 0
     },
     "enemies": [
       {
         "id": "mob_1a",
-        "count": 6
+        "count": 4.5
       },
       {
         "id": "mob_1b",
-        "count": 7
+        "count": 5
       }
     ],
     "processingStations": [
       {
         "id": "station_1",
-        "x": 467,
+        "x": 364,
         "y": 360,
-        "interactionRadius": 58
+        "interactionRadius": 58,
+        "minPartySize": 4
       },
       {
         "id": "station_2",
-        "x": 922,
+        "x": 912,
         "y": 268,
         "interactionRadius": 58
-      },
-      {
-        "id": "station_3",
-        "x": 972,
-        "y": 150,
-        "interactionRadius": 58,
-        "minPartySize": 4
       }
     ],
     "deliveryStarThresholds": [
-      195,
-      277,
-      358
+      211,
+      299,
+      387
     ],
     "deliveryValues": {
       "stewed_chicken": 25,
       "roast_pork": 50,
-      "roast_beef": 75
+      "roast_beef": 75,
+      "dish_mye68tux": 1
     },
     "customContent": {
       "ingredients": [
@@ -1139,6 +1131,35 @@
               "qty": 1
             }
           ]
+        },
+        {
+          "id": "dish_mye68tux",
+          "name": "花好月圓",
+          "deliveryValue": 1,
+          "weight": 1,
+          "smoke": true,
+          "recipe": [
+            {
+              "ingredient": "果實",
+              "qty": 2
+            },
+            {
+              "ingredient": "獸肉",
+              "qty": 1
+            },
+            {
+              "ingredient": "草藥",
+              "qty": 3
+            }
+          ]
+        },
+        {
+          "id": "dish_mye6efiz",
+          "name": "新成品",
+          "deliveryValue": 0,
+          "weight": 1,
+          "smoke": true,
+          "recipe": []
         }
       ]
     }
