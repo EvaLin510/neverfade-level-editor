@@ -15,70 +15,70 @@
         "h": 50
       },
       {
-        "id": "editor_platform_87",
+        "id": "editor_platform_82",
         "x": 1032,
         "y": 328,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_89",
+        "id": "editor_platform_84",
         "x": 30,
         "y": 300,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_88",
+        "id": "editor_platform_83",
         "x": 496,
         "y": 270,
         "w": 140,
         "h": 14
       },
       {
-        "id": "editor_platform_90",
+        "id": "editor_platform_85",
         "x": 1070,
         "y": 268,
         "w": 120,
         "h": 14
       },
       {
-        "id": "editor_platform_91",
+        "id": "editor_platform_86",
         "x": 825,
         "y": 268,
         "w": 155,
         "h": 14
       },
       {
-        "id": "editor_platform_92",
+        "id": "editor_platform_87",
         "x": 1013,
         "y": 208,
         "w": 101,
         "h": 14
       },
       {
-        "id": "editor_platform_93",
+        "id": "editor_platform_88",
         "x": 75,
         "y": 180,
         "w": 191,
         "h": 14
       },
       {
-        "id": "editor_platform_94",
+        "id": "editor_platform_89",
         "x": 917,
         "y": 148,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_95",
+        "id": "editor_platform_90",
         "x": 1,
         "y": 120,
         "w": 160,
         "h": 14
       },
       {
-        "id": "editor_platform_96",
+        "id": "editor_platform_91",
         "x": 1040,
         "y": 90,
         "w": 160,
@@ -167,7 +167,7 @@
     ],
     "props": [
       {
-        "id": "long_table_120",
+        "id": "long_table_110",
         "type": "table",
         "x": 697,
         "y": 360,
@@ -177,14 +177,14 @@
         "interactionRadius": 28
       },
       {
-        "id": "trash_can_121",
+        "id": "trash_can_111",
         "type": "trash",
         "x": 963,
         "y": 360,
         "interactionRadius": 36
       },
       {
-        "id": "long_table_126",
+        "id": "long_table_116",
         "type": "table",
         "x": 570,
         "y": 270,
@@ -194,7 +194,7 @@
         "interactionRadius": 28
       },
       {
-        "id": "long_table_127",
+        "id": "long_table_117",
         "type": "table",
         "x": 504,
         "y": 360,
@@ -215,35 +215,35 @@
     ],
     "ladders": [
       {
-        "id": "99",
+        "id": "94",
         "x": 98,
         "y": 300,
         "w": 28,
         "h": 60
       },
       {
-        "id": "100",
+        "id": "95",
         "x": 907,
         "y": 268,
         "w": 28,
         "h": 92
       },
       {
-        "id": "101",
+        "id": "96",
         "x": 595,
         "y": 270,
         "w": 28,
         "h": 90
       },
       {
-        "id": "102",
+        "id": "97",
         "x": 1035,
         "y": 328,
         "w": 28,
         "h": 32
       },
       {
-        "id": "103",
+        "id": "98",
         "x": 953,
         "y": 148,
         "w": 32,
@@ -403,6 +403,86 @@
           "source": "首領掉落",
           "color": "#c39a43",
           "glyph": "卷"
+        },
+        {
+          "id": "material_myd5z2kb_vdn",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5z3rp_94b",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5z4fh_mqm",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5zfu2_q0f",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5zgh2_qan",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd5zvn4_e7x",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd602dz_dni",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd7hwtt_7w7",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd7hx89_ovr",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
+        },
+        {
+          "id": "material_myd7hxmj_1b2",
+          "name": "新原料",
+          "type": "mat",
+          "stack": 100,
+          "color": "#629b56",
+          "glyph": "料"
         }
       ],
       "nodeTypes": [
@@ -509,9 +589,19 @@
           "meatYield": 1,
           "drops": [
             {
+              "item": "leather",
+              "itemName": "獸皮",
+              "rate": 0
+            },
+            {
+              "item": "meat",
+              "itemName": "獸肉",
+              "rate": 1
+            },
+            {
               "item": "crystal",
               "itemName": "魔晶",
-              "rate": 1
+              "rate": 0.55
             }
           ],
           "color": "#8c7b55",
@@ -533,12 +623,46 @@
             {
               "item": "meat",
               "itemName": "獸肉",
-              "rate": 1,
-              "quantity": 8
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
+            },
+            {
+              "item": "meat",
+              "itemName": "新原料",
+              "rate": 1
             }
           ],
           "color": "#7b6ab1",
-          "size": 32
+          "size": 64
         },
         {
           "id": "mob_2a",
@@ -985,27 +1109,6 @@
             }
           ],
           "smoke": true
-        },
-        {
-          "id": "dish_myd6ri4y",
-          "name": "魔法果醬",
-          "deliveryValue": 70,
-          "weight": 1,
-          "smoke": true,
-          "recipe": [
-            {
-              "ingredient": "果實",
-              "qty": 3
-            },
-            {
-              "ingredient": "草藥",
-              "qty": 2
-            },
-            {
-              "ingredient": "魔晶",
-              "qty": 1
-            }
-          ]
         }
       ]
     }
