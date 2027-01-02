@@ -223,7 +223,8 @@
     "playerSpawn": {
       "x": 600,
       "y": 360
-    }
+    },
+    "sharedRevision": 2
   },
   "processingStations": [
     {
