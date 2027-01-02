@@ -23,24 +23,25 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 
 - Blue = affects only the selected stage; orange = shared by every stage.
 - Left panel: data shared by every stage only (dishes, monsters, gathering points, ingredients).
-- Right panel: **放置物件** (stays open while you place several objects), **選取物件**, **本關設定** and **菜單與星級** (this stage).
+- Right panel: **放置** (stays open while you place several objects), **選取**, **設定** and **菜單** (this stage).
 - **全域資訊欄** and **關卡資訊欄** above the canvas fold the left and right panels: **−** means open, **＋** means folded.
+- Second row: panel toggles, undo/redo, **複製**, **鎖定**, **預覽**, **圖層** (layer visibility, names, grid, guide lines), zoom (tap the percentage to fit the width) and **全螢幕**.
+- Keep labels short and add no standing instructions; the two rows must each fit about 770px, a phone held sideways. Explanations go in `title`. Hold Shift to lock the drag direction; Delete removes the selected object.
 - Every collapsible section starts folded each time the editor opens; what you open stays open until you reload. A failed map in the publish check still opens by itself.
-- Header: the stage picker and **關卡操作** (copy/paste a stage, new draft, clear).
-- Above the canvas, so they also work in fullscreen: **儲存草稿**, **載入線上版本**, **線上自動發布此關卡** and **線上自動發布全部關卡** (each map is checked before it is sent). There is no local import or export.
+- Two rows above the canvas, both inside the part that goes fullscreen. First row: the stage picker, **操作** (copy/paste a stage, new draft, load everything from online, clear), **儲存**, **載入線上**, **發布本關** and **發布全部** (each map is checked before it is sent). There is no local import or export.
 
 ## Processing stations
 
-Select a station and tick **只在四人時出現** in **選取物件** to show it only in four-player games. It is saved as `minPartySize: 4`; every stage needs at least one station without it.
+Select a station and tick **只在四人時出現** in **選取** to show it only in four-player games. It is saved as `minPartySize: 4`; every stage needs at least one station without it.
 
 ## Monster counts
 
-- **本關設定 → 怪物** shows and accepts the real number per wave for **two players**. The published file keeps the game's solo baseline; `enemyCountForParty` and `storedEnemyCountFromDuo` in `src/editor-core.mjs` convert between them. Do not put two-player numbers into published files directly.
+- **設定 → 怪物** shows and accepts the real number per wave for **two players**. The published file keeps the game's solo baseline; `enemyCountForParty` and `storedEnemyCountFromDuo` in `src/editor-core.mjs` convert between them. Do not put two-player numbers into published files directly.
 - **Bosses scale by strength, never by number** (user decision, 2027-01-01). Every party size meets the authored number of bosses; the game raises their HP and attack. Normal and elite monsters still scale by number. The game repository's `docs/spec.md`, section 10, holds the multipliers.
 
 ## Publish check
 
-`src/stage-check.mjs` makes one report, shown in **菜單與星級 → 發布檢查** and in the publish dialog. A stage that fails any line cannot be published; publishing everything sends nothing while one changed map fails (user decision, 2027-01-01). Maps that only receive shared definitions are not held back.
+`src/stage-check.mjs` makes one report, shown in **菜單 → 發布檢查** and in the publish dialog. A stage that fails any line cannot be published; publishing everything sends nothing while one changed map fails (user decision, 2027-01-01). Maps that only receive shared definitions are not held back.
 
 - **Resources**: what each ingredient needs for two to four players against what the map supplies. The limit (65% of the theoretical supply) comes from stage 1 with two and three players, the play-tested baseline kept in `tests/fixtures/stage-1-baseline.json`.
 - **Four-player station**: at least one with **只在四人時出現**.
@@ -50,7 +51,7 @@ Respawn multipliers and jump physics are copies of the game's; change them toget
 
 ## Backgrounds
 
-**本關設定 → 背景** chooses the picture behind the camp or the selected stage. It is saved as `layout.background` in the published map; an empty choice means the game default (forest in camp, plain night sky in a stage). Terrain and objects are unaffected.
+**設定 → 背景與操作鈕** chooses the picture behind the camp or the selected stage. It is saved as `layout.background` in the published map; an empty choice means the game default (forest in camp, plain night sky in a stage). Terrain and objects are unaffected.
 
 Under the pictures, **操作鈕** picks the look of the touch keys on that one map, previewed on the chosen background: **暗背景版** (default, nothing published) or **亮背景版** (labels and arrows outlined; published as `layout.controls: "bright"`). It is never shared between stages; copying a whole stage carries it.
 
@@ -117,7 +118,7 @@ The public `published/` directory contains only production map configuration con
 The private game's CI checks out this public repository read-only, validates the manifest, camp schema, and every allow-listed stage JSON, then imports them into `data/balance.json` and embedded `DEFAULT_DATA` before tests/build. Stage JSON can now be published individually for any existing stage and updates only `config.stageLayouts[stageId]` and that stage's `processingStations`. Unlisted stages continue using the legacy shared layout. The CI artifact includes `published-map-version.json`, which records the exact public repository commit and imported stage map paths.
 
 
-The editor publishes maps directly through a dedicated Cloudflare Worker. Enter the publisher password above the canvas and press **線上自動發布此關卡**, or **線上自動發布全部關卡** to send the camp and every stage. The Worker validates the map type and ID, writes the map JSON to the correct path, then updates `published/manifest.json`. No local download or manual upload is involved. The publisher password is held only in the current page session and is never saved to browser storage.
+The editor publishes maps directly through a dedicated Cloudflare Worker. Enter the publisher password above the canvas and press **發布本關**, or **發布全部** to send the camp and every stage. The Worker validates the map type and ID, writes the map JSON to the correct path, then updates `published/manifest.json`. No local download or manual upload is involved. The publisher password is held only in the current page session and is never saved to browser storage.
 
 The GitHub fine-grained token and publisher password are stored as Cloudflare Worker Secrets; neither is embedded in the public editor. The GitHub token should be restricted to this repository with **Contents: Read and write**. The Worker accepts requests only from the published GitHub Pages origin and only writes the supported map paths. Configure these Worker Secrets before publishing:
 - `GITHUB_TOKEN`: fine-grained token with Contents read/write access to this repository.

@@ -85,7 +85,7 @@ test("editor UI splits global dish definition from per-stage counts", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const left = html.split('<aside class="panel">')[1].split('<section class="workspace">')[0];
   const right = html.split('<aside class="panel right">')[1].split("</aside>")[0];
-  assert.ok(left.includes("菜色定義"), "left column owns global dish definitions");
+  assert.ok(left.includes("<h3>菜色</h3>"), "left column owns global dish definitions");
   assert.ok(left.includes("globalDishList"), "global dish editor lives in the left column");
   assert.ok(right.includes("本關菜單"), "right column only picks per-stage counts");
   assert.ok(!right.includes("冒煙"), "smoke toggle is not per-stage");

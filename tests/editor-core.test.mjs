@@ -54,9 +54,9 @@ test("automatic delivery star thresholds match the 60/85/110 percent policy",()=
     {target:2,price:120},{target:2,price:180},{target:2,price:220}
   ]),[624,884,1144]);
   const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
-  assert.match(html,/自動計算（雙人目標全額的 60%／85%／110%）/);
-  assert.match(html,/通關與星級標準（雙人門檻）/);
-  assert.match(html,/此門檻為雙人基準：雙人原值、3 人 ×1\.5、4 人 ×2/);
+  assert.match(html,/自動（總售價的 60／85／110%）/);
+  assert.match(html,/星級門檻（2 人）/);
+  assert.match(html,/3 人 ×1\.5、4 人 ×2，1 人依可搬量計算/);
   assert.doesNotMatch(html,/60%／85%／100%/);
 });
 
@@ -195,7 +195,7 @@ test("the editor exposes stage copy/paste (no duplicate-stage button) and loads 
   assert.match(html,/id="pasteStageBtn"/);
   assert.match(html,/new URL\('\.\/data\/game-content\.json',import\.meta\.url\)/);
   assert.match(html,/migratePresetCatalog\(preset,key\)/);
-  assert.match(html,/配額合計/);
+  assert.match(html,/地圖可用位置/);
 });
 
 
@@ -234,9 +234,9 @@ test("the editor exposes selected-part duplication and configurable jump guides"
 
 test("maps go online straight from the toolbar; no local upload or download path",()=>{
   const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
-  const bar=html.slice(html.indexOf('<div class="bar save-bar">'),html.indexOf('id="publishPath"'));
+  const bar=html.slice(html.indexOf("<header>"),html.indexOf('id="publishPath"'));
   const online=bar.slice(bar.indexOf('<div class="online"'));
-  for(const label of ["載入線上版本","線上自動發布此關卡","線上自動發布全部關卡"])assert.ok(online.includes(">"+label+"</button>"),label);
+  for(const label of ["儲存","載入線上","發布本關","發布全部"])assert.ok(online.includes(">"+label+"</button>"),label);
   assert.ok(!online.includes("<details"),"online buttons are not hidden in a menu");
   assert.doesNotMatch(html,/type="file"|\.download=|createObjectURL|importBtn|exportBtn|batchExport/i);
   assert.match(html,/finally\{\s*activatePreset\(originalPreset\)/);
@@ -274,7 +274,7 @@ test("editor module parses at startup and keeps selected parts visibly highlight
   assert.match(html,/\.item\.selected\{outline:3px solid #ff3b30/);
   assert.match(html,/\.item\.selected \.tag\{background:#c62828/);
   assert.match(html,/function initializeEditor\(\)/);
-  assert.match(html,/正在讀取正式關卡資料/);
+  assert.match(html,/讀取中…/);
   assert.match(html,/正式配置載入失敗/);
 });
 
@@ -369,13 +369,13 @@ test("per-stage generation counts have exactly one entry (right stage panel)",()
  assert.doesNotMatch(html,/data-monster-drop-glyph/);
  // hierarchy (2026-12-24 user): left = global definitions, right = this stage
  const rightAt=html.indexOf('class="panel right"');
- assert.ok(html.indexOf("原料定義")<rightAt,"ingredient definitions must be in left panel");
- assert.ok(html.indexOf("採集點種類（含產出原料）")<rightAt,"node types must be in left panel");
- assert.ok(html.indexOf("怪物種類（含掉落原料）")<rightAt,"monster types must be in left panel");
- assert.ok(html.indexOf("菜色定義（含配方與冒煙）")<rightAt,"dish definitions (recipe/smoke) are global, left panel");
- assert.ok(html.indexOf("本關菜單（出現／備用道數）")>rightAt,"stage menu counts must be in right panel");
+ assert.ok(html.indexOf("<h3>原料</h3>")<rightAt,"ingredient definitions must be in left panel");
+ assert.ok(html.indexOf("<h3>採集點</h3>")<rightAt,"node types must be in left panel");
+ assert.ok(html.indexOf("<h3>怪物</h3>")<rightAt,"monster types must be in left panel");
+ assert.ok(html.indexOf("<h3>菜色</h3>")<rightAt,"dish definitions (recipe/smoke) are global, left panel");
+ assert.ok(html.indexOf("<h3>本關菜單</h3>")>rightAt,"stage menu counts must be in right panel");
  assert.ok(html.indexOf("本關生成與參數")>rightAt,"stage generation must be in right panel");
- assert.ok(html.indexOf("<h3>選取物件")>rightAt,"inspector must be in right panel");
+ assert.ok(html.indexOf(">選取物件</h3>")>rightAt,"inspector must be in right panel");
 });
 test("monster catalog supports inline drop ingredient and percentage editing",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
@@ -387,15 +387,15 @@ test("monster catalog supports inline drop ingredient and percentage editing",()
 test("resource inspector exposes random and disabled collection modes",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
  assert.match(html,/value="__random__"/);
- assert.match(html,/隨機生成（本關啟用的採集點種類）/);
+ assert.match(html,/id="objNodeType">'\+'<option value="__random__"[^>]*>隨機</);
  assert.match(html,/value="__disabled__"/);
- assert.match(html,/關閉採集點（保留位置、不產出）/);
+ assert.match(html,/<option value="__disabled__" '\+\(o\.nodeTypeId[^>]*>關閉</);
  assert.match(html,/o\.nodeTypeId=\$\('objNodeType'\)\.value/);
 });
 test("right inspector uses collapsible sections",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
- assert.match(html,/data-pane="object"[^>]*><h3>選取物件/);
- assert.match(html,/<details class="section"><summary><h3>採集點種類/);
+ assert.match(html,/data-pane="object"[^>]*><h3 class="sr">選取物件/);
+ assert.match(html,/<details class="section"><summary><h3>採集點</);
 });
 
 test("published resource spawn spots retain the selected resource mode",()=>{
@@ -406,8 +406,8 @@ test("published resource spawn spots retain the selected resource mode",()=>{
 test("monster activity range inspector supports specific, random, and disabled monster modes",()=>{
  const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
  assert.match(html,/id="objRangeMonsterType"/);
- assert.match(html,/隨機生成（本關啟用的怪物種類）/);
- assert.match(html,/關閉怪物（保留活動範圍、不產出）/);
+ assert.match(html,/id="objRangeMonsterType"><option value="__random__"[^>]*>隨機</);
+ assert.match(html,/<option value="__disabled__" '\+\(o\.monsterTypeId[^>]*>關閉</);
  assert.match(html,/o\.monsterTypeId=\$\('objRangeMonsterType'\)\.value/);
  assert.match(html,/publishedMapObjects\(doc\)/);
 });
@@ -442,18 +442,18 @@ test("right panel UI density and catalog fields contract", () => {
 
 test("catalog cards group node/monster settings above outputs/drops", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  // Node card: 採集點設定 heading, then name/harvests/enabled/count, then 產出原料
+  // Node card: name/harvests, then 產出
   const nodeCard = html.slice(html.indexOf("function renderNodeCatalog"), html.indexOf("function renderMonsterCatalog"));
-  const nodeOrder = ["採集點設定", "data-node-name", "data-node-harvests", "產出原料", "data-node-output-ingredient"];
+  const nodeOrder = ["data-node-name", "data-node-harvests", "<b>產出</b>", "data-node-output-ingredient"];
   let pos = -1;
   for (const marker of nodeOrder) {
     const next = nodeCard.indexOf(marker, pos + 1);
     assert.ok(next > pos, `node card order: ${marker} must come after previous group`);
     pos = next;
   }
-  // Monster card: 怪物設定 heading, then id/name/enabled/count, then 掉落物
+  // Monster card: id/name, then 掉落
   const monsterCard = html.slice(html.indexOf("function renderMonsterCatalog"));
-  const monsterOrder = ["怪物設定", "data-monster-id", "掉落物與掉落機率", "data-monster-drop-item"];
+  const monsterOrder = ["data-monster-id", "<b>掉落</b>", "data-monster-drop-item"];
   pos = -1;
   for (const marker of monsterOrder) {
     const next = monsterCard.indexOf(marker, pos + 1);
@@ -472,7 +472,7 @@ test("stage selector is always visible in header, single entry outside collapsib
   assert.ok(header.includes('id="presetSelect"'), "presetSelect must be in header");
   assert.ok(header.includes('id="currentStageLabel"'), "header must show current stage id/name");
   // not inside the collapsible 關卡設定 section, and old label gone
-  const stageSettings = html.slice(html.indexOf("<h3>關卡設定</h3>"), html.indexOf("<h3>本關生成與參數</h3>"));
+  const stageSettings = html.slice(html.indexOf("<h3>名稱與尺寸</h3>"), html.indexOf("<h3>本關生成與參數</h3>"));
   assert.ok(!stageSettings.includes("presetSelect"), "selector must not be duplicated in 關卡設定");
   assert.ok(!html.includes("載入既有配置"), "old hidden label must be gone");
   // 關卡設定 keeps id/name/size/grid
@@ -486,7 +486,7 @@ test("left panel holds only shared data; the palette is 3 compact columns on the
   const left = html.slice(html.indexOf('<aside class="panel">'), html.indexOf('<section class="workspace">'));
   // 2027-01-02: the palette moved to the right, so the left is shared data only.
   assert.doesNotMatch(left, /只影響這一關|地圖物件|class="tabs"/);
-  const order = ["影響全部關卡", "菜色定義", "怪物種類", "採集點種類", "原料定義"];
+  const order = ["全部關卡共用", "<h3>菜色</h3>", "<h3>怪物</h3>", "<h3>採集點</h3>", "<h3>原料</h3>"];
   let pos = -1;
   for (const marker of order) {
     const next = left.indexOf(marker, pos + 1);
@@ -548,9 +548,9 @@ test("stage id is a dropdown of legal ids, synced with header selector", async (
 
 test("stage generation labels state quota and wave semantics",()=>{
   const html=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
-  assert.match(html,/同時存在數量（採完原地重生）/);
-  assert.match(html,/2 人遊玩時每波實際隻數（開場＋每波次間隔一波）/);
-  assert.match(html,/怪物波次間隔（秒）[\s\S]{0,200}開場一批/);
+  assert.match(html,/<b>採集點數量<\/b>/);
+  assert.match(html,/<b>每波怪物（2 人）<\/b>/);
+  assert.match(html,/怪物每波<\/label>[\s\S]{0,200}開場一批/);
 });
 
 test("batch export target derives from preset key, not desynced stageId dropdown", async () => {

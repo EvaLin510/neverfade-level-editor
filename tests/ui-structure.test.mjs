@@ -4,7 +4,7 @@ import fs from "node:fs";
 
 const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const script = html.slice(html.indexOf('<script type="module">'));
-const markup = html.slice(html.indexOf("<header>"), html.indexOf('<script type="module">'));
+const markup = html.slice(html.indexOf("<body>"), html.indexOf('<script type="module">'));
 
 test("every element the script looks up by id exists exactly once", () => {
   const generated = new Set([...script.matchAll(/id="([\w-]+)"/g)].map(m => m[1]));
@@ -19,8 +19,7 @@ test("each settings area says whether it affects one stage or all of them", () =
   const left = markup.slice(markup.indexOf('<aside class="panel">'), markup.indexOf('<section class="workspace">'));
   const right = markup.slice(markup.indexOf('<aside class="panel right">'));
   const shared = left.slice(left.indexOf('data-pane="shared"'));
-  assert.match(shared, /class="scope global"><b>影響全部關卡/);
-  assert.match(right, /<b>只影響這一關<\/b>/);
+  assert.match(shared, /class="panel-title">全部關卡共用/);
   for (const id of ["globalDishList", "monsterCatalog", "nodeCatalog", "ingredientCatalog"]) assert.ok(shared.includes(`id="${id}"`), id);
   for (const id of ["palette", "inspector", "stageMetaEditor", "menuList", "starThresholdEditor"]) assert.ok(right.includes(`id="${id}"`), id);
 });
@@ -30,7 +29,7 @@ test("catalog rows render their remove buttons instead of NaN", () => {
 });
 
 test("the side panels fold with named buttons that keep their name and swap + for −", () => {
-  const bar = markup.slice(markup.indexOf('<section class="workspace">'), markup.indexOf('id="layerToolbar"'));
+  const bar = markup.slice(markup.indexOf('<section class="workspace">'), markup.indexOf('<div class="stage-sizer">'));
   assert.match(bar, /<div class="bar"><button class="btn fold" id="fsLeftBtn"[^>]*aria-expanded="true">全域資訊欄<span class="sign" aria-hidden="true">−<\/span><\/button>/);
   assert.match(bar, /id="fsRightBtn"[^>]*aria-expanded="true">關卡資訊欄<span class="sign" aria-hidden="true">−<\/span><\/button><\/div>/);
   assert.match(script, /\.sign'\)\.textContent=shown\?'−':'＋'/);
@@ -46,11 +45,21 @@ test("every menu starts folded; only a failed publish check opens by itself", ()
 test("everything needed to save and publish stays reachable in fullscreen", () => {
   // .workspace is the element that goes fullscreen; anything outside it disappears.
   const workspace = markup.slice(markup.indexOf('<section class="workspace">'), markup.indexOf("</section>"));
-  for (const id of ["draftStatus", "saveBtn", "fetchPublishedBtn", "publishPassword", "publishBtn", "publishAllBtn", "publishPath", "toast"]) assert.ok(workspace.includes(`id="${id}"`), id);
+  for (const id of ["presetSelect", "copyStageBtn", "draftStatus", "saveBtn", "fetchPublishedBtn", "publishPassword", "publishBtn", "publishAllBtn", "publishPath", "toast"]) assert.ok(workspace.includes(`id="${id}"`), id);
 });
 
 test("placing an object keeps the palette open; picking one on the map shows its settings", () => {
-  assert.match(markup, /data-tab="place" aria-selected="true">放置物件/);
+  assert.match(markup, /data-tab="place" aria-selected="true">放置</);
   assert.match(script, /select\(o\.id,true\)/);
   assert.match(script, /if\(id!==null&&!keepTab\)showTab\('right','object'\)/);
+});
+
+test("the map keeps the room: two toolbar rows, no standing instructions", () => {
+  const workspace = markup.slice(markup.indexOf('<section class="workspace">'), markup.indexOf('<div class="stage-sizer">'));
+  assert.equal(workspace.split('<header>').length + workspace.split('<div class="bar').length - 2, 2);
+  assert.doesNotMatch(markup, /<p class="hint"/);
+  // Long labels wrap the rows on a phone held sideways (about 770px of room).
+  for (const [, label] of workspace.matchAll(/<button class="btn(?! fold)[^>]*>([^<]*)</g)) assert.ok([...label].length <= 7, label);
+  const rows = [...workspace.replace(/<div class="menu-pop[\s\S]*?<\/details>/g, "").matchAll(/<button class="btn(?! fold)[^>]*>([^<]*)</g)];
+  for (const [, label] of rows) assert.ok([...label].length <= 4, label);
 });
