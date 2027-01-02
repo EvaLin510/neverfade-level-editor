@@ -1,6 +1,6 @@
 // Pre-publish stage check. One report feeds both the side panel and the publish
 // dialog, and a stage that fails any line cannot be published.
-import { enemyCountForParty } from "./editor-core.mjs?v=20270102e";
+import { enemyCountForParty } from "./editor-core.mjs?v=20270102f";
 
 // Must match the game (docs/spec.md section 10, balance config.partyScaling).
 const PARTY_RESPAWN = { 2: 1, 3: 0.6667, 4: 0.5 };
@@ -46,6 +46,7 @@ function demand(orders, catalog, party) {
   return need;
 }
 
+// Every line is in portions: what the map gives in one game against what the menu uses.
 function checkSupply(document) {
   const config = document.stageConfig || {}, catalog = config.customContent || {}, spots = document.layout?.nodeSpots || [];
   const nodeTypes = catalog.nodeTypes || [], monsters = catalog.monsters || [];
@@ -55,35 +56,41 @@ function checkSupply(document) {
   // Solo play has the duo menu or less, so two players and up cover it.
   for (const party of [2, 3, 4]) {
     const normal = demand(config.goals, catalog, party), reserve = demand(config.reserveGoals, catalog, party);
+    const respawn = Math.max(1, Math.round((count(config.nodeRespawnSec) || 55) * PARTY_RESPAWN[party]));
+    const harvests = type => Math.min(count(type.harvestsPerNode) || Infinity, Math.floor((seconds + respawn) / (HARVEST_SEC + respawn)));
     for (const id of new Set([...Object.keys(normal), ...Object.keys(reserve)])) {
       const name = (catalog.ingredients || []).find(item => item.id === id)?.name || id;
-      const type = nodeTypes.find(node => (node.outputs || []).some(output => output.ingredient === id));
-      let row;
-      if (type) {
-        const respawn = Math.max(1, Math.round((count(config.nodeRespawnSec) || 55) * PARTY_RESPAWN[party]));
-        const harvests = Math.min(count(type.harvestsPerNode) || Infinity, Math.floor((seconds + respawn) / (HARVEST_SEC + respawn)));
-        const each = harvests * count(type.outputs.find(output => output.ingredient === id).qty);
-        const total = (normal[id] || 0) + (reserve[id] || 0);
-        row = { id, name, unit: "個採集點", party, have: made[type.id] || 0, need: Math.max(1, Math.ceil(total / (SUPPLY_LOAD * each) - 1e-9)) };
-      } else {
-        const per = (config.enemies || []).reduce((sum, entry) => {
-          const monster = monsters.find(item => item.id === entry.id), each = (monster?.drops || []).filter(drop => drop.item === id).reduce((total, drop) => total + count(drop.rate) * (count(drop.quantity) || 1), 0);
-          return sum + enemyCountForParty(entry.count, party, monster?.rank) * each;
-        }, 0);
-        if (!per && !normal[id]) continue; // reserve dishes are a bonus
-        row = { id, name, unit: "份掉落", party, have: Math.floor(per * waves), need: Math.ceil((normal[id] || 0) / SUPPLY_LOAD - 1e-9) };
-      }
-      const worst = rows.get(id);
-      if (!worst || row.need - row.have > worst.need - worst.have) rows.set(id, row);
+      // The game drops whole portions, at least one per output.
+      const perNode = type => harvests(type) * (type.outputs || []).reduce((sum, output) => sum + (output.ingredient === id ? Math.max(1, Math.floor(count(output.qty))) : 0), 0);
+      const types = nodeTypes.filter(type => (type.outputs || []).some(output => output.ingredient === id));
+      const type = types.find(item => made[item.id]) || types[0];
+      const gathered = types.reduce((sum, item) => sum + (made[item.id] || 0) * perNode(item), 0);
+      const perKill = monster => (monster?.drops || []).filter(drop => drop.item === id).reduce((total, drop) => total + count(drop.rate) * (count(drop.quantity) || 1), 0);
+      const dropped = waves * (config.enemies || []).reduce((sum, entry) => {
+        const monster = monsters.find(item => item.id === entry.id);
+        return sum + enemyCountForParty(entry.count, party, monster?.rank) * perKill(monster);
+      }, 0);
+      // Reserve dishes count for gathering; for monster drops they are a bonus.
+      const gathers = gathered > 0 || type && !dropped;
+      const wanted = (normal[id] || 0) + (gathers ? reserve[id] || 0 : 0), none = !gathered && !dropped;
+      const warn = none && !type && !wanted; // only reserve dishes ask for something this stage never gives
+      const have = Math.floor(gathered + dropped), need = Math.ceil((warn ? reserve[id] : wanted) / SUPPLY_LOAD - 1e-9);
+      if (warn && !need) continue;
+      const unit = gathers ? (dropped ? "份採集＋掉落" : "份採集") : dropped || monsters.some(perKill) ? "份掉落" : "份";
+      const nodes = type && need > have ? Math.ceil((need - have) / perNode(type)) : 0;
+      const worst = rows.get(id), row = { name, type: gathers ? type : null, unit, party, have, need, none, warn, nodes: Math.max(nodes, worst?.nodes || 0) };
+      if (!worst || need - have > worst.need - worst.have) rows.set(id, row); else worst.nodes = row.nodes;
     }
   }
   const spare = spots.filter(spot => spot.resourceTypeId === "__disabled__").length;
-  return [...rows.values()].map(row => {
-    const short = row.need - row.have;
-    const fix = short <= 0 ? "" : row.unit === "個採集點"
-      ? "少 " + short + " 個：" + (spare ? "把停用的採集點改成「" + row.name + "」（地圖上有 " + spare + " 個停用）" : "再放 " + short + " 個「" + row.name + "」採集點")
-      : "少 " + short + " 份：增加每波怪物，或減少菜單道數";
-    return { ok: short <= 0, label: row.name, have: row.have, need: row.need, unit: row.unit, party: row.party, text: fix };
+  return [...rows.values()].map(({ name, type, unit, party, have, need, none, warn, nodes }) => {
+    const short = need - have, missing = none ? "這關沒有來源，" : "";
+    const fix = warn ? "只有備用菜用到，這關沒有來源；不影響發布"
+      : short <= 0 ? ""
+      : missing + "少 " + short + " 份：" + (!type ? (none ? "加入會掉「" + name + "」的怪物" : "增加每波怪物") + "，或減少菜單道數"
+        : !Number.isFinite(nodes) ? "關卡時間太短，採不到一次"
+        : "再放 " + nodes + " 個「" + (type.name || name) + "」" + (spare ? "，或改用停用的點（有 " + spare + " 個）" : ""));
+    return { ok: warn || short <= 0, warn, label: name, have, need, unit, party, text: fix };
   });
 }
 
@@ -122,7 +129,7 @@ export function unreachablePlatforms(layout = {}) {
   });
 }
 
-// { ok, supply: [{ok,label,have,need,unit,party,text}], lines: [{ok,label,text}] }
+// { ok, supply: [{ok,warn,label,have,need,unit,party,text}], lines: [{ok,label,text}] }
 export function checkStage(document = {}) {
   const config = document.stageConfig || {}, supply = checkSupply(document), blocked = unreachablePlatforms(document.layout);
   const four = (document.processingStations || []).filter(station => Number(station.minPartySize) === 4).length;

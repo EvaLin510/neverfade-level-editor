@@ -19,11 +19,51 @@ const stage = ({ herbs = 3, wolves = 2, stew = 6, layout = {}, stations = [{ id:
 
 test("a stage with enough of everything passes", () => assert.equal(checkStage(stage()).ok, true));
 
-test("too few gathering points is refused with the number to reserve", () => {
+const herbRow = document => checkStage(document).supply.find(x => x.label === "草藥");
+
+// 420s with 28s respawn (four players) gives 13 harvests a point; the menu uses 20 herbs, 65% of 31.
+test("gathering is compared in portions, like monster drops; too little is refused with the points to add", () => {
+  const row = herbRow(stage({ herbs: 2 }));
+  assert.deepEqual([row.ok, row.have, row.need, row.unit, row.party], [false, 26, 31, "份採集", 4]);
+  assert.equal(row.text, "少 5 份：再放 1 個「草藥」");
   const layout = { nodeSpots: [{ resourceTypeId: "herb" }, { resourceTypeId: "herb" }, { resourceTypeId: "__disabled__" }] };
-  const row = checkStage({ ...stage({ herbs: 2, layout }) }).supply.find(x => x.label === "草藥");
-  assert.deepEqual([row.ok, row.have, row.need], [false, 2, 3]);
-  assert.match(row.text, /少 1 個.*停用的採集點改成「草藥」（地圖上有 1 個停用）/);
+  assert.match(herbRow(stage({ herbs: 2, layout })).text, /或改用停用的點（有 1 個）/);
+  assert.equal(herbRow(stage({ herbs: 3 })).ok, true);
+});
+
+const only = (goals, custom = {}, config = {}) => {
+  const base = stage({ herbs: 1 });
+  return { ...base, stageConfig: { ...base.stageConfig, goals, reserveGoals: {}, ...config, customContent: { ...catalog, ...custom } } };
+};
+
+test("exactly enough portions passes, one more serving does not", () => {
+  const nodeTypes = [{ id: "herb", harvestsPerNode: 4, outputs: [{ ingredient: "herb", qty: 5 }] }];
+  const row = (servings, herbs) => herbRow({ ...only({ herb: servings }, { nodeTypes }), layout: { platforms: [ground], nodeSpots: Array.from({ length: herbs }, () => ({ resourceTypeId: "herb" })) } });
+  assert.deepEqual([row(13, 2).have, row(13, 2).need, row(13, 2).ok], [40, 40, true]);
+  assert.deepEqual([row(14, 2).have, row(14, 2).need, row(14, 2).ok], [40, 44, false]);
+});
+
+test("every source of an ingredient adds up: several kinds of point and monster drops", () => {
+  const nodeTypes = [...catalog.nodeTypes, { id: "bush", name: "草叢", outputs: [{ ingredient: "herb", qty: 2 }] }];
+  const base = only({ herb: 12 }, { nodeTypes });
+  const both = { ...base, layout: { ...base.layout, nodeSpots: [{ resourceTypeId: "herb" }, { resourceTypeId: "bush" }] } };
+  assert.deepEqual([herbRow(base).ok, herbRow(both).ok, herbRow(both).have], [false, true, 21]);
+  const monsters = [{ id: "wolf", rank: "normal", drops: [{ item: "herb", rate: 1 }] }];
+  const mixed = herbRow({ ...both, stageConfig: { ...both.stageConfig, customContent: { ...catalog, nodeTypes, monsters } } });
+  assert.deepEqual([mixed.ok, mixed.unit, mixed.have > 21], [true, "份採集＋掉落", true]);
+});
+
+test("an ingredient without any source is named: refused on the menu, a reminder when only reserve dishes use it", () => {
+  const ingredients = [...catalog.ingredients, { id: "ore", name: "礦石" }];
+  const nowhere = report => report.supply.find(x => x.label === "礦石");
+  const refused = checkStage(only({ ore: 2 }, { ingredients }));
+  assert.deepEqual([refused.ok, nowhere(refused).ok, nowhere(refused).have], [false, false, 0]);
+  assert.match(nowhere(refused).text, /^這關沒有來源，少 \d+ 份/);
+  const reminded = checkStage(only({ herb: 1 }, { ingredients }, { reserveGoals: { ore: 2 } }));
+  assert.deepEqual([reminded.ok, nowhere(reminded).ok, nowhere(reminded).warn], [true, true, true]);
+  assert.match(nowhere(reminded).text, /只有備用菜用到.*不影響發布/);
+  const unplaced = herbRow(stage({ herbs: 0 }));
+  assert.match(unplaced.text, /^這關沒有來源，少 31 份：再放 3 個/);
 });
 
 test("too few monsters for the meat on the menu is refused", () => {

@@ -67,7 +67,7 @@ Select a station and tick **只在四人時出現** in **選取** to show it onl
 
 `src/stage-check.mjs` makes one report, shown in **菜單 → 發布檢查** and in the publish dialog. A stage that fails any line cannot be published; publishing everything sends nothing while one changed map fails (user decision, 2027-01-01). Maps that only receive shared definitions are not held back.
 
-- **Resources**: what each ingredient needs for two to four players against what the map supplies. The limit (65% of the theoretical supply) comes from stage 1 with two and three players, the play-tested baseline kept in `tests/fixtures/stage-1-baseline.json`.
+- **Resources**: what each ingredient needs for two to four players against what the map supplies. The limit (65% of the theoretical supply) comes from stage 1 with two and three players, the play-tested baseline kept in `tests/fixtures/stage-1-baseline.json`. Gathering (`份採集`) and monster drops (`份掉落`) are both counted in portions, and every source of an ingredient adds up; a gathering point gives (stage time + respawn) ÷ (5s + respawn) harvests. Reserve dishes count for gathering but not for drops. An ingredient with no source is refused when the menu uses it, and only a reminder when reserve dishes alone do.
 - **Four-player station**: at least one with **只在四人時出現**.
 - **Platforms**: every one must be reachable from the player spawn by the game's 60px jump, its ladders or a moving platform.
 
