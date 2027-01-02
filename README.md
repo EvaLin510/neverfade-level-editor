@@ -23,7 +23,7 @@ Use the **載入既有配置** selector to switch between the camp and any stage
 
 - Blue = affects only the selected stage; orange = shared by every stage.
 - Left panel: data shared by every stage only (dishes, monsters, gathering points, ingredients).
-- Right panel: **放置** (stays open while you place several objects), **選取**, **設定** and **菜單** (this stage).
+- Right panel: **放置** (stays open while you place several objects), **選取** and **菜單與設定** (this stage: menu, star thresholds, spawning, publish check, then looks and size; the camp shows only the last two).
 - **全域資訊欄** and **關卡資訊欄** above the canvas fold the left and right panels: **−** means open, **＋** means folded. Between 761 and 1000px wide both start folded and only one opens at a time.
 - Second row: panel toggles, undo/redo, **複製**, **鎖定**, **預覽**, **圖層** (layer visibility, names, grid, guide lines), zoom (tap the percentage to fit the width) and **全螢幕**.
 - Keep labels short and add no standing instructions; the two rows must each fit about 770px, a phone held sideways. Explanations go in `title`. Hold Shift to lock the drag direction; Delete removes the selected object.
@@ -60,12 +60,12 @@ Select a station and tick **只在四人時出現** in **選取** to show it onl
 
 ## Monster counts
 
-- **設定 → 怪物** shows and accepts the real number per wave for **two players**. The published file keeps the game's solo baseline; `enemyCountForParty` and `storedEnemyCountFromDuo` in `src/editor-core.mjs` convert between them. Do not put two-player numbers into published files directly.
+- **菜單與設定 → 怪物** shows and accepts the real number per wave for **two players**. The published file keeps the game's solo baseline; `enemyCountForParty` and `storedEnemyCountFromDuo` in `src/editor-core.mjs` convert between them. Do not put two-player numbers into published files directly.
 - **Bosses scale by strength, never by number** (user decision, 2027-01-01). Every party size meets the authored number of bosses; the game raises their HP and attack. Normal and elite monsters still scale by number. The game repository's `docs/spec.md`, section 10, holds the multipliers.
 
 ## Publish check
 
-`src/stage-check.mjs` makes one report, shown in **菜單 → 發布檢查** and in the publish dialog. A stage that fails any line cannot be published; publishing everything sends nothing while one changed map fails (user decision, 2027-01-01). Maps that only receive shared definitions are not held back.
+`src/stage-check.mjs` makes one report, shown in **菜單與設定 → 發布檢查** and in the publish dialog. A stage that fails any line cannot be published; publishing everything sends nothing while one changed map fails (user decision, 2027-01-01). Maps that only receive shared definitions are not held back.
 
 - **Resources**: what each ingredient needs for two to four players against what the map supplies. The limit (65% of the theoretical supply) comes from stage 1 with two and three players, the play-tested baseline kept in `tests/fixtures/stage-1-baseline.json`. Gathering (`份採集`) and monster drops (`份掉落`) are both counted in portions, and every source of an ingredient adds up; a gathering point gives (stage time + respawn) ÷ (5s + respawn) harvests. Each ingredient is one line: `標準` (normal menu), `加上備用` (normal and reserve menus together) and `現有`, for the party size that is worst off. Gathering must cover `加上備用`; drops must cover `標準`, and being short for the reserve dishes is a reminder only. An ingredient with no source is refused when the menu uses it, and only a reminder when reserve dishes alone do.
 - **Four-player station**: at least one with **只在四人時出現**.
@@ -75,7 +75,7 @@ Respawn multipliers and jump physics are copies of the game's; change them toget
 
 ## Backgrounds
 
-**設定 → 背景與操作鈕** chooses the picture behind the camp or the selected stage. It is saved as `layout.background` in the published map; an empty choice means the game default (forest in camp, plain night sky in a stage). Terrain and objects are unaffected.
+**菜單與設定 → 背景與操作鈕** chooses the picture behind the camp or the selected stage. It is saved as `layout.background` in the published map; an empty choice means the game default (forest in camp, plain night sky in a stage). Terrain and objects are unaffected.
 
 Under the pictures, **操作鈕** picks the look of the touch keys on that one map, previewed on the chosen background: **暗背景版** (default, nothing published) or **亮背景版** (labels and arrows outlined; published as `layout.controls: "bright"`). It is never shared between stages; copying a whole stage carries it.
 

@@ -473,7 +473,7 @@ test("stage selector is always visible in header, single entry outside collapsib
   assert.ok(header.includes('id="presetSelect"'), "presetSelect must be in header");
   assert.ok(header.includes('id="currentStageLabel"'), "header must show current stage id/name");
   // not inside the collapsible 關卡設定 section, and old label gone
-  const stageSettings = html.slice(html.indexOf("<h3>名稱與尺寸</h3>"), html.indexOf("<h3>本關生成與參數</h3>"));
+  const stageSettings = html.slice(html.indexOf("<h3>名稱與尺寸</h3>"), html.indexOf("</details>", html.indexOf("<h3>名稱與尺寸</h3>")));
   assert.ok(!stageSettings.includes("presetSelect"), "selector must not be duplicated in 關卡設定");
   assert.ok(!html.includes("載入既有配置"), "old hidden label must be gone");
   // 關卡設定 keeps id/name/size/grid
