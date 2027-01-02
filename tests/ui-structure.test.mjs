@@ -68,3 +68,11 @@ test("a phone held sideways starts with both panels folded and opens one at a ti
   assert.match(script, /matchMedia\('\(min-width:761px\) and \(max-width:1000px\)'\)/);
   assert.match(script, /if\(tight\.matches&&!isOpen\(side\)&&isOpen\(other\)\)togglePanel/);
 });
+
+test("every module import carries the same version, so a browser never mixes an old file with new ones", () => {
+  const src = new URL("../src/", import.meta.url), versions = new Set();
+  for (const text of [html, ...fs.readdirSync(src).map(file => fs.readFileSync(new URL(file, src), "utf8"))]) {
+    for (const [, path] of text.matchAll(/^import [^\n]* from ['"](\.[^'"]+)['"]/gm)) versions.add(path.split("?v=")[1]);
+  }
+  assert.equal(versions.size, 1, [...versions].join(", ")); assert.ok(![...versions].includes(undefined));
+});
